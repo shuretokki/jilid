@@ -72,4 +72,8 @@
 # - github.token    → use GITHUB_TOKEN env var instead
 
 sync:
-    remote: "git+https://github.com/shuretokki/jilid.git"
+    # remote: "git+https://github.com/shuretokki/jilid.git"
+export:
+    auto: true
+dolt:
+    local-only: true

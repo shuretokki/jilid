@@ -23,7 +23,7 @@ TYP_PATHS := (
 )
 
 # The files that ship in the package.
-# The docs/ files that the README links to also ship.
+# Include the docs/ files linked from the README.
 PACKAGE_FILES := "LICENSE README.md typst.toml thumbnail.png lib.typ src template"
 
 # A sparse checkout of https://github.com/typst/packages.

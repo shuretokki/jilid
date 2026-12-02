@@ -22,8 +22,7 @@ TYP_PATHS := (
     "docs"
 )
 
-# The files that ship in the package.
-# Include the docs/ files linked from the README.
+# Ship only these paths and docs linked from README.md.
 PACKAGE_FILES := "LICENSE README.md typst.toml thumbnail.png lib.typ src template"
 
 # A sparse checkout of https://github.com/typst/packages.
@@ -43,7 +42,7 @@ PACKAGES := env("JILID_PACKAGES", "../typst-packages")
 @watch file="template/main.typ":
     just _typst watch {{ file }}
 
-# Print a CHANGELOG.md draft for the commits since the last tag
+# Draft CHANGELOG.md entries for commits since the last tag.
 [group("release")]
 @changelog:
     git-cliff --unreleased --tag "v$(just _version)" 2>/dev/null
@@ -72,7 +71,7 @@ bump version:
     echo "$old -> $new in typst.toml $files"
     echo "next: write the CHANGELOG.md section for $new (just changelog prints a draft)"
 
-# Tag the version in typst.toml, push it and create the GitHub Release
+# Publish a GitHub release for the version in typst.toml.
 [group("release")]
 [script("bash")]
 release *flags:
@@ -88,7 +87,7 @@ release *flags:
     git rev-parse -q --verify "refs/tags/$tag" >/dev/null && fail "the tag $tag already exists"
     [ -z "$(git ls-remote --tags origin "$tag")" ] || fail "the tag $tag already exists on origin"
 
-    # The release notes are the CHANGELOG.md section for this version.
+    # Use reviewed notes from CHANGELOG.md for this version.
     notes=$(mktemp)
     trap 'rm -f "$notes"' EXIT
     awk -v v="$version" '
@@ -120,7 +119,7 @@ release *flags:
     gh release create "$tag" --verify-tag --title "jilid $version" --notes-file "$notes"
     echo "next: just package"
 
-# Test the package built from the last commit, without touching the packages repo
+# Test a package from HEAD without touching the packages repository.
 [group("release")]
 [script("bash")]
 test-package:
@@ -134,7 +133,7 @@ test-package:
     just _stage "$tmp/package"
     just _try-init "$tmp/package"
 
-# Copy the package into the packages repo and commit it for a pull request
+# Stage a package update for a Typst Universe pull request.
 [group("release")]
 [script("bash")]
 package:
@@ -166,8 +165,7 @@ package:
       exit 1
     fi
 
-    # Compare with the latest upstream main.
-    # Without a network connection, compare with the local main.
+    # Prefer upstream main and fall back to local main when offline.
     if git -C "$p" fetch -q --depth 1 upstream main 2>/dev/null; then
       base=upstream/main
     else
@@ -209,7 +207,7 @@ package:
       git -C "$p" commit -q --amend -m "$(git -C "$p" log -1 --format=%s)" -m "$source"
       echo "amended $(git -C "$p" log -1 --format=%s) on $branch"
     else
-      # Name the shipped changes since the last packaged commit.
+      # List changes since the last packaged commit.
       prev=$(git -C "$p" log -1 --format=%b | sed -nE 's/.*@([0-9a-f]{40}).*/\1/p')
       changes=""
       if [ -n "$prev" ] && git merge-base --is-ancestor "$prev" HEAD 2>/dev/null; then
@@ -275,14 +273,14 @@ docs-check:
     keys=$(typst eval --root . 'import "/src/config.typ": defaults; defaults.pairs().map(((g, d)) => d.keys().map(k => g + " " + k).join("\n")).join("\n")' \
       | sed -e 's/^"//' -e 's/"$//' -e 's/\\n/\n/g')
     for group in $(cut -d' ' -f1 <<<"$keys" | sort -u); do
-      # The README section of the group, from its heading to the next heading.
+      # Read each option group up to its next heading.
       section=$(awk -v h="### \`$group\`" '$0 == h { on = 1; next } /^#/ { on = 0 } on' README.md)
       if [ -z "$section" ]; then
         echo "README.md has no \"### \`$group\`\" section"
         status=1
         continue
       fi
-      # The option names at the start of each list item, such as "- `top`\".
+      # Read option names from list item labels.
       listed=$(grep -E '^- `' <<<"$section" | grep -oE '`[a-z0-9-]+`' | tr -d '`' | sort -u)
       for key in $(awk -v g="$group" '$1 == g { print $2 }' <<<"$keys"); do
         grep -qx "$key" <<<"$listed" || { echo "README.md: \`$group.$key\` is missing"; status=1; }
@@ -364,8 +362,7 @@ _typst command *args:
 @_version:
     grep -m1 '^version' typst.toml | cut -d'"' -f2
 
-# The docs/ files that the README links to.
-# They ship with the package.
+# Keep README asset links working in the published package.
 @_docs:
     grep -o '](docs/[^)#]*' README.md | cut -c3- | sort -u | tr '\n' ' '
 
@@ -404,8 +401,7 @@ _validate:
       fail "README.md must not reference thumbnail.png"
     fi
 
-    # Every typ code block in the README must parse.
-    # The Universe bot checks this too.
+    # Match the Universe bot's README code check.
     blocks=$(mktemp -d)
     trap 'rm -rf "$blocks"' EXIT
     awk -v d="$blocks" '/^```typ$/ { n++; on = 1; next } /^```/ { on = 0 } on { print > (d "/block" n ".typ") }' README.md
@@ -433,8 +429,7 @@ _stage dest:
     mkdir -p "{{ dest }}"
     git archive HEAD {{ PACKAGE_FILES }} $(just _docs) | tar -x -C "{{ dest }}"
 
-# Run `typst init` on the package in `root` and compile the new project.
-# Fail on errors and on warnings, without system fonts, like the web app does.
+# Test the starter document without system fonts to match web app behavior.
 [script("bash")]
 _try-init root:
     set -euo pipefail

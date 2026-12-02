@@ -1,6 +1,5 @@
 # https://git-cliff.org/docs/configuration
-# `just changelog` prints a draft for the next version.
-# Rewrite the draft as plain sentences, then put it in CHANGELOG.md.
+# Edit the `just changelog` draft before adding it to CHANGELOG.md.
 
 [changelog]
 body = """

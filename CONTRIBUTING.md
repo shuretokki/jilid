@@ -20,6 +20,21 @@ just example        # regenerate docs/example.pdf
 A plain `typst compile template/main.typ` uses the published version of jilid.
 Use `just watch` to see your changes.
 
+## Specifications
+
+Use the SpecScore CLI from the Nix development shell. Run `just specscore-lint`
+from the repository root to check the workspace under `docs/specscore/`.
+Pull requests run this check alongside `just check`.
+
+To install the skills that match the pinned CLI, pass the skills directory
+used by your agent. The first command previews the changes. The second writes
+them. CI does not install skills.
+
+```sh
+just specscore-skills /path/to/skills
+just specscore-skills /path/to/skills apply
+```
+
 ## Releasing (maintainer)
 
 Typst Universe takes updates only from the author of the first release, so only

@@ -70,10 +70,13 @@ alias t := test
 @package:
     bash scripts/package.sh
 
-# run Jilid's checks in parallel
+# run Jilid's checks
 [group("checks")]
+typst-check: _example-check docs-check _typst-parallel-checks
+
+# run these after `_example-check` and `docs-check` fill Typst's package cache. parallel downloads of one package can fail.
 [parallel]
-typst-check: presets-check typst-format-check shellcheck typst-lint docs-check _example-check test
+_typst-parallel-checks: presets-check typst-format-check shellcheck typst-lint test
 
 # regenerate presets/mod.typ from bundled preset files
 [group("typst")]

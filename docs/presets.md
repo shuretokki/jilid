@@ -9,11 +9,11 @@ Bahasa Indonesia: [Tambahkan kampus Anda](./presets.id.md)
 
 You need your campus guide as a public link and a GitHub account. You do not need to edit `src/`.
 
-1. **Copy a preset.** [Set up your tools](../.github/CONTRIBUTING.md#tools). Copy `presets/unmul-fkip-2025.typ` to `presets/<campus>-<year>.typ`, using your guide's year. If a faculty publishes its own guide, use `<campus>-<faculty>-<year>`.
-2. **Fill it in.** Replace every value in `meta`, `options` and `locks`. Read your guide page by page, and leave out options that it does not mention. README lists [every option](../README.md#configuration).
+1. **Create a preset.** [Set up your tools](../.github/CONTRIBUTING.md#tools). Run `just new-preset <campus>-<year>` using your guide's year. For a faculty guide, use `<campus>-<faculty>-<year>` as your preset name.
+2. **Fill it in.** Set `meta.contributor` to your GitHub username and `options.university` to your university name. Add your guide URL and leave out layout options your guide does not mention. README lists [every option](../README.md#configuration).
 3. **Lock exact rules.** Add a lock only where your guide states an exact value. Give each lock a short reason and a printed page number from your guide.
-4. **Test it.** Run `just presets`. Copy `tests/preset-unmul-fkip/test.typ` to `tests/preset-<name>/test.typ` and select your preset there. Run `just test-update preset-<name>`, look at each image in its `ref` folder, then run `just check`.
-5. **Open a pull request.** Add a row to [bundled presets](../README.md#bundled-presets). Link your guide, and list every value that you chose yourself because your guide leaves it open or contradicts itself.
+4. **Test it.** Run `just presets` to update `presets/mod.typ` and README's [bundled presets table](../README.md#bundled-presets). Run `just test-update preset-<name>` and review each image in its `ref` folder. Run `just check`.
+5. **Open a pull request.** Link your guide and list every value you chose because your guide leaves it open or contradicts itself.
 
 If you cannot write Typst, open a feature request with a link to your guide.
 
@@ -30,6 +30,7 @@ If you cannot write Typst, open a feature request with a link to your guide.
     min-version: "0.3.0",
   ),
   options: (
+    university: "Example University",
     paper: "a4",
     text: (font: "Times New Roman", size: 12pt),
     chapter: (size: 14pt),

@@ -205,7 +205,7 @@ To override a preset setting, pass only that setting in its group.
 
 These presets are unofficial. They follow published guides, and no university has reviewed or endorsed them.
 Check your current guide and ask your supervisor before you submit.
-A `guide-based` preset was compared with its guide by a maintainer. To add your campus, see [how to contribute](https://github.com/shuretokki/jilid/blob/main/.github/CONTRIBUTING.md).
+A `guide-based` preset was compared with its guide by a maintainer. To add your campus, read `docs/presets.md` in [Jilid's repository](https://github.com/shuretokki/jilid).
 A preset covers layout only. Write approval pages, statements and inner covers yourself, and add your university's logo.
 
 `iain-curup-2023` fills in values that its guide leaves open:

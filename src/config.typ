@@ -1,50 +1,11 @@
+#import "cover-options.typ": (
+  check-cover-order, cover-defaults, cover-id-position-rule, cover-rules,
+  cover-text-args, cover-text-styles,
+)
+#import "utils.typ": hook, one-of
+
 #let defaults = (
-  cover: (
-    top: 2cm,
-    logo-width: 8cm,
-    // "top" puts `kind` above the title.
-    // "bottom" puts it below the title.
-    kind-pos: "bottom",
-    // The space between the course, lecturer and student blocks.
-    gap: 0.2cm,
-    // The space above the institution block.
-    gap-institution: 1cm,
-    // The space above and below the logo.
-    gap-logo: 0.5cm,
-    // The number of student columns.
-    // auto uses the fewest columns, up to 3, that fit on the page.
-    student-columns: auto,
-    // "right" puts the student ID beside the name.
-    // "below" puts it under the name.
-    student-id-pos: "right",
-    // The text styles of the cover texts below.
-    // Each style takes any `text` argument, plus `upper` and `underline`.
-    title: (size: 18pt, weight: "bold", upper: true),
-    kind: (size: 14pt, weight: "bold", upper: true),
-    subtitle: (size: 18pt, weight: "bold", upper: true),
-    details: (size: 14pt, weight: "bold"),
-    label: (:),
-    course: (weight: "bold"),
-    lecturer-name: (:),
-    student-name: (:),
-    // The "NIP ..." and "NIM ..." lines.
-    id: (:),
-    // The university, faculty, department, program and year.
-    institution: (weight: "bold", upper: true),
-    // The institution lines, from top to bottom.
-    // If you leave a key out, jilid hides its line.
-    institution-order: (
-      "university",
-      "faculty",
-      "department",
-      "program",
-      "year",
-    ),
-    // A function that draws the institution block from its lines.
-    institution-render: auto,
-    // A function that draws the whole cover from its data.
-    render: auto,
-  ),
+  cover: cover-defaults,
   footer: (
     enabled: true,
     left: none,
@@ -151,36 +112,20 @@
   ),
 )
 
-// Accept only the values in the list.
-// Any other value fails.
-#let one-of(..values) = (
-  check: v => v in values.pos(),
-  message: "must be one of " + values.pos().map(repr).join(", "),
-)
-#let hook = (
-  check: v => v == auto or type(v) == function,
-  message: "must be auto or a function, e.g. `it => [...]`",
-)
-
 // The values that each option accepts.
 #let rules = (
-  "cover.kind-pos": one-of("top", "bottom"),
-  "cover.student-id-pos": one-of("right", "below"),
-  "cover.student-columns": (
+  ..cover-rules,
+  "cover.logo.width": (
+    check: v => v == auto or type(v) in (length, relative, ratio),
+    message: "must be auto or an image width",
+  ),
+  "cover.lecturers.id-pos": cover-id-position-rule,
+  "cover.students.id-pos": cover-id-position-rule,
+  "cover.students.columns": (
     check: v => v == auto or (type(v) == int and v >= 1),
     message: "must be auto or a whole number of 1 or more, e.g. `2`",
   ),
   "cover.render": hook,
-  "cover.institution-render": hook,
-  "cover.institution-order": (
-    check: v => (
-      type(v) == array
-        and v.all(k => (
-          k in ("university", "faculty", "department", "program", "year")
-        ))
-    ),
-    message: "must be a list of \"university\", \"faculty\", \"department\", \"program\" and \"year\", e.g. `(\"university\", \"program\", \"year\")`",
-  ),
   "footer.render": hook,
   "typography.caption": hook,
   "numbering.back": one-of("body", "front"),
@@ -199,16 +144,6 @@
 // Options that take any `text` argument, plus `upper` and `underline`.
 // jilid does not check their keys, and a user key replaces only that key.
 #let text-styles = (
-  "cover.title",
-  "cover.kind",
-  "cover.subtitle",
-  "cover.details",
-  "cover.label",
-  "cover.course",
-  "cover.lecturer-name",
-  "cover.student-name",
-  "cover.id",
-  "cover.institution",
   "footer.text",
   "typography.url",
   "outlines.h1",
@@ -234,20 +169,26 @@
   let prefix = if source == none { "jilid: " } else {
     "jilid: " + source + ": "
   }
+  let choices = schema.keys()
+  if path in cover-text-styles {
+    choices += cover-text-args.filter(k => k not in schema)
+  }
   for (key, value) in user {
     let name = if path == "" { key } else { path + "." + key }
     assert(
-      key in schema,
+      key in choices,
       message: prefix
         + "unknown option `"
         + name
         + "`. Valid options here: "
-        + schema.keys().map(k => "`" + k + "`").join(", ")
+        + choices.map(k => "`" + k + "`").join(", ")
         + ".",
     )
-    let default = schema.at(key)
+    let default = schema.at(key, default: none)
     if type(default) == dictionary {
-      let example = if name in text-styles { "size" } else {
+      let example = if name in text-styles or name in cover-text-styles {
+        "size"
+      } else {
         default.keys().first()
       }
       assert(
@@ -266,6 +207,7 @@
         merge(prior, value, schema: default, path: name, source: source)
       })
     } else {
+      if name == "cover.order" { check-cover-order(value, prefix) }
       if name in rules {
         let rule = rules.at(name)
         assert(

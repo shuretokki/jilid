@@ -49,3 +49,14 @@
   if line { body = underline(body) }
   text(..args, body)
 }
+
+// Accept only the values in the list.
+// Any other value fails.
+#let one-of(..values) = (
+  check: v => v in values.pos(),
+  message: "must be one of " + values.pos().map(repr).join(", "),
+)
+#let hook = (
+  check: v => v == auto or type(v) == function,
+  message: "must be auto or a function, e.g. `it => [...]`",
+)

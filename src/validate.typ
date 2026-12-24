@@ -1,5 +1,51 @@
 #import "config.typ": margin-presets
 
+#let replaced-cover-options = (
+  "cover.top": "set `above` on your first visible block",
+  "cover.logo-width": "use `cover.logo.width`",
+  "cover.kind-pos": "move `kind` in `cover.order`",
+  "cover.gap": "set `cover.course.above`, `cover.lecturers.above` or `cover.students.above`",
+  "cover.gap-institution": "set `above` on your first visible institution block",
+  "cover.gap-logo": "set `cover.logo.above` and `above` on your next visible block",
+  "cover.student-columns": "use `cover.students.columns`",
+  "cover.student-id-pos": "use `cover.students.id-pos`",
+  "cover.details": "use `cover.cover-details`",
+  "cover.label": "set `size` on each labeled block or style its `label` content",
+  "cover.lecturer-name": "use `cover.lecturers`",
+  "cover.student-name": "use `cover.students`",
+  "cover.id": "set `size` on `cover.lecturers` or `cover.students` for IDs",
+  "cover.institution": "style `cover.university`, `cover.faculty`, `cover.department`, `cover.program` and `cover.year` individually",
+  "cover.institution-order": "use `cover.order` for all blocks, including institution lines",
+  "cover.institution-render": "insert your institution content in `cover.order` or use `cover.render`",
+  "labels.course": "use `cover.course.label`",
+  "labels.lecturer": "use `cover.lecturers.label`",
+  "labels.lecturer-id": "use `cover.lecturers.id-label`",
+  "labels.students": "use `cover.students.label`",
+  "labels.student-id": "use `cover.students.id-label`",
+  "labels.faculty": "use `cover.faculty.label`",
+  "labels.department": "use `cover.department.label`",
+  "labels.program": "use `cover.program.label`",
+)
+
+#let check-replaced-cover-options(options, source: none) = {
+  let prefix = if source == none { "jilid: " } else {
+    "jilid: " + source + ": "
+  }
+  for (path, replacement) in replaced-cover-options {
+    let (group, key) = path.split(".")
+    let opts = options.at(group, default: none)
+    assert(
+      type(opts) != dictionary or key not in opts,
+      message: prefix
+        + "`"
+        + path
+        + "` was replaced. Please "
+        + replacement
+        + ".",
+    )
+  }
+}
+
 // Turn one person or a list of people into a list.
 // `option` is the argument name that errors show.
 #let people(value, option) = {

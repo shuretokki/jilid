@@ -20,7 +20,7 @@
         ..it.students.map(s => (s.name, s.id)).flatten(),
       )
       #v(1fr)
-      #it.university \ #it.faculty \ #it.year
+      #it.university \ FAKULTAS #it.faculty \ #it.year
     ],
   ),
   footer: (

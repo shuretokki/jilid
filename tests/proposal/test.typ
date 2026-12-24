@@ -14,14 +14,15 @@
   logo: image("/tests/assets/logo.svg"),
   footer: (left: [Proposal Kerja Praktik 2026], text: (style: "italic")),
   cover: (
-    logo-width: 5cm,
+    logo: (width: 5cm),
     title: (size: 12pt),
     kind: (size: 12pt),
     subtitle: (size: 12pt),
-    details: (size: 12pt),
+    cover-details: (size: 12pt),
+    students: (label: [*Penyusun*]),
   ),
   typography: (font-size: 11pt, table-size: 11pt),
-  labels: (students: [*Penyusun*], figure: "Gbr."),
+  labels: (figure: "Gbr."),
   bibliography: bibliography(
     "/tests/assets/refs.bib",
     style: "harvard-cite-them-right",

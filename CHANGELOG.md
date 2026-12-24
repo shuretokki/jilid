@@ -13,6 +13,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Explicit arguments override preset values, and option groups merge by key.
   Presets can lock options, and `unlock` permits overrides by path.
 
+### Changed
+
+- **Breaking:** Configure cover blocks by name and use `cover.order` to reorder,
+  hide, or insert content between blocks. Jilid reports covers that exceed one page.
+- **Breaking:** Set cover labels and ID labels inside their blocks. Custom
+  `cover.render` functions receive raw cover data keyed by argument name.
+- **Breaking:** Cover defaults use group-based spacing, bold lecturer names,
+  and bold uppercase detail values. See [Migrating from 0.2][cover-migration].
+
 ## [0.2.0] - 2026-10-06
 
 This release changes how you write front matter and appendices, and it changes some default
@@ -63,5 +72,6 @@ to update a document.
   a bibliography and appendices for reports, proposals and theses at Indonesian universities.
 
 [Unreleased]: https://github.com/shuretokki/jilid/compare/v0.2.0...HEAD
+[cover-migration]: README.md#migrating-from-02
 [0.2.0]: https://github.com/shuretokki/jilid/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/shuretokki/jilid/releases/tag/v0.1.0

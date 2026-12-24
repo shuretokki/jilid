@@ -1,12 +1,27 @@
+#let cover-labels = (
+  id: (
+    "course.label": "Mata Kuliah :",
+    "lecturers.label": "Dosen Pengampu :",
+    "lecturers.id-label": "NIP",
+    "students.label": [Disusun oleh :],
+    "students.id-label": "NIM",
+    "faculty.label": "FAKULTAS",
+    "department.label": "JURUSAN",
+    "program.label": "PROGRAM STUDI",
+  ),
+  en: (
+    "course.label": "Course :",
+    "lecturers.label": "Lecturer :",
+    "lecturers.id-label": "NIP",
+    "students.label": "Prepared by :",
+    "students.id-label": "NIM",
+    "faculty.label": "FACULTY OF",
+    "department.label": "DEPARTMENT OF",
+    "program.label": "STUDY PROGRAM OF",
+  ),
+)
+
 #let strings = (
-  course: (id: "Mata Kuliah :", en: "Course :"),
-  lecturer: (id: "Dosen Pengampu :", en: "Lecturer :"),
-  students: (id: [Disusun oleh :], en: "Prepared by :"),
-  student-id: (id: "NIM", en: "NIM"),
-  lecturer-id: (id: "NIP", en: "NIP"),
-  program: (id: "PROGRAM STUDI", en: "STUDY PROGRAM OF"),
-  faculty: (id: "FAKULTAS", en: "FACULTY OF"),
-  department: (id: "JURUSAN", en: "DEPARTMENT OF"),
   toc: (id: [DAFTAR ISI], en: [TABLE OF CONTENTS]),
   lof: (id: [DAFTAR GAMBAR], en: [LIST OF FIGURES]),
   lot: (id: [DAFTAR TABEL], en: [LIST OF TABLES]),

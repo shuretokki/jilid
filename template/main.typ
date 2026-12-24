@@ -18,6 +18,15 @@
   // Hapus tanda // di depan baris yang ingin dipakai.
   // logo: image("logo.png"),
   // cover-details: (([Mitra], [Nama Mitra]),),
+  // cover: (
+  //   order: (
+  //     "kind", "title", "subtitle", "cover-details", "logo", "course",
+  //     "lecturers", "students", "university", "faculty", "department", "program", "year",
+  //   ),
+  //   title: (size: 16pt),
+  //   logo: (width: 5cm),
+  //   students: (id-pos: "below"),
+  // ),
   // typography: (font-family: "Times New Roman"),
   // margin: "print",
   // numbering: (position: "top"),

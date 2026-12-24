@@ -1,6 +1,5 @@
 // A cover with a logo and 20 students under "Disusun oleh :".
 // Automatic columns and 10pt student text keep the cover on one page.
-// The institution lines are on one row.
 #import "/lib.typ": *
 #show: jilid.with(
   title: [Sistem Informasi Manajemen Data Kegiatan Kemahasiswaan Berbasis Web],
@@ -17,12 +16,9 @@
   year: "2026",
   logo: image("/tests/assets/logo.svg"),
   cover: (
-    logo-width: 4cm,
-    student-name: (size: 10pt),
-    id: (size: 10pt),
-    institution-render: it => text(weight: "bold", it.lines.join(" · ")),
+    logo: (width: 4cm),
+    students: (size: 10pt, label: [Disusun oleh : \ Kelompok 3]),
   ),
-  labels: (students: [Disusun oleh : \ Kelompok 3]),
   outlines: (toc: false),
 )
 

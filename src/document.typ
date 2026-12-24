@@ -1,4 +1,4 @@
-#import "config.typ": margin-presets
+#import "config.typ": defaults, margin-presets
 #import "preset.typ": not-set, resolve-options
 #import "../presets/mod.typ": registry
 #import "validate.typ": check-args, people
@@ -35,7 +35,6 @@
 /// Each option group takes a dictionary with only the keys that you change, such as `footer: (left: [Laporan Akhir])`.
 /// These are the keys of each group:
 ///
-/// / cover: `top`, `logo-width`, `kind-pos`, `gap`, `gap-institution`, `gap-logo`, `student-columns`, `student-id-pos`, `title`, `kind`, `subtitle`, `details`, `label`, `course`, `lecturer-name`, `student-name`, `id`, `institution`, `institution-order`, `institution-render`, `render`
 /// / footer: `enabled`, `left`, `show-page-number`, `page-number-align`, `text`, `render`
 /// / typography: `font-family`, `font-size`, `caption-size`, `caption-gap`, `table-size`, `url`, `caption`
 /// / paragraph: `justify`, `indent`, `leading`, `spacing`, `list-indent`, `marker-width`
@@ -68,7 +67,6 @@
 /// - include-cover (bool, auto): If `auto`, jilid makes a cover when `title` is not empty.
 /// - preset (none, str, dictionary): Select a bundled name or pass a local dictionary.
 /// - unlock (array): List paths for locked options you want to override.
-/// - cover (dictionary): The cover layout and text styles.
 /// - footer (dictionary): The footer text and page number.
 /// - typography (dictionary): The fonts and text sizes.
 /// - paragraph (dictionary): The paragraph and list layout.
@@ -121,8 +119,7 @@
   preset: none,
   /// List paths for locked options you want to override.
   unlock: (),
-  /// The cover layout and text styles.
-  cover: (:),
+  cover: defaults.cover,
   /// The footer text and page number.
   footer: (:),
   /// The fonts and text sizes.
@@ -184,7 +181,6 @@
     cfg
       + (
         lang: lang,
-        t: resolve-labels(labels, lang),
         info: (
           title: title,
           kind: kind,
@@ -202,6 +198,11 @@
         ),
       )
   )
+  let shown = if include-cover == auto { title not in ("", none) } else {
+    include-cover
+  }
+  let cover-content = if shown { cover-page(cfg) }
+  cfg += (t: resolve-labels(labels, lang))
 
   // Turn the student names into plain text for the PDF metadata.
   set document(title: title, author: students.map(s => plain(s.name)))
@@ -221,10 +222,7 @@
   show: ref-rules.with(cfg)
 
   show: it => {
-    let with-cover = if include-cover == auto { title not in ("", none) } else {
-      include-cover
-    }
-    if with-cover { cover-page(cfg) }
+    cover-content
     flow(cfg, it)
   }
 

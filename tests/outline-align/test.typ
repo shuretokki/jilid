@@ -3,7 +3,7 @@
 // Daftar Gambar has Gambar 1.1 to 1.11, with the default `align-titles: "each"`.
 // Daftar Lampiran has Lampiran 1 to 11.
 #import "/lib.typ": *
-#show: jilid.with(headings: (h1: (pagebreak: false)))
+#show: jilid.with(chapter: (page-break: false))
 
 = Bab dengan judul yang sangat panjang sehingga baris judulnya terlipat ke baris berikutnya
 

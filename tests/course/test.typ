@@ -40,7 +40,7 @@
   faculty: "Fakultas Teknik",
   program: "Program Studi Teknik Informatika",
   year: "2026",
-  headings: (h1: (size: 14pt, above: 0pt, below: 12pt, pagebreak: false)),
+  chapter: (size: 14pt, above: 0pt, below: 12pt, page-break: false),
   code: (zebraw: false),
   outlines: (toc-indent: auto),
 )

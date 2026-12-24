@@ -1,6 +1,6 @@
 #import "config.typ": defaults, merge
 #import "labels.typ": strings
-#import "validate.typ": check-args, check-replaced-cover-options
+#import "validate.typ": check-args, check-replaced-options
 
 #let not-set = () => none
 #let scalar-defaults = (
@@ -157,7 +157,7 @@
     options = entry.options
     locks = entry.locks
     source = "preset " + repr(entry.meta.name)
-    check-replaced-cover-options(options, source: source)
+    check-replaced-options(options, source: source)
     let msg = "jilid: " + source + " "
     let groups = options
     labels = groups.remove("labels", default: (:))
@@ -182,21 +182,17 @@
     cfg = merge(defaults, groups, source: source)
   }
 
-  check-replaced-cover-options(user)
-  if user.at("cover", default: none) == defaults.cover {
-    let _ = user.remove("cover")
+  check-replaced-options(user)
+  for (key, val) in defaults {
+    if user.at(key, default: not-set) == val { let _ = user.remove(key) }
   }
   let base = cfg + scalars + (labels: labels)
   let given = user.remove("labels", default: (:))
-  if preset == none or labels.len() == 0 {
-    labels = given
-  } else if given != () {
-    assert(
-      type(given) == dictionary,
-      message: "jilid: `labels` must be a dictionary.",
-    )
-    labels += given
-  }
+  assert(
+    type(given) == dictionary,
+    message: "jilid: `labels` must be a dictionary.",
+  )
+  labels += given
   for key in scalar-defaults.keys() {
     let val = user.remove(key, default: not-set)
     if val != not-set { scalars.insert(key, val) }

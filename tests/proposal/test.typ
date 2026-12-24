@@ -21,7 +21,8 @@
     cover-details: (size: 12pt),
     students: (label: [*Penyusun*]),
   ),
-  typography: (font-size: 11pt, table-size: 11pt),
+  text: (size: 11pt),
+  typography: (table-size: 11pt),
   labels: (figure: "Gbr."),
   bibliography: bibliography(
     "/tests/assets/refs.bib",

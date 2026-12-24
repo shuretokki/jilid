@@ -10,7 +10,12 @@
     kind: (style: "italic"),
     students: (style: "normal", underline: false, upper: true, label: [By]),
   ),
-  labels: (appendix-short: ""),
+  appendix: (
+    short-label: "",
+    numbering: "A",
+    show-number: false,
+    weight: "bold",
+  ),
   lang: "en",
   students: (
     (name: "Student Name", id: "10000000001"),
@@ -37,8 +42,6 @@
   ),
   numbering: (
     back: "front",
-    appendix: "A",
-    appendix-prefix: false,
     position: "top",
   ),
   outlines: (depth: 4, toc-appendices: true, toc-indent: 1cm),

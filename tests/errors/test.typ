@@ -3,9 +3,12 @@
 // Valid options that set only some keys compile.
 #import "/lib.typ": appendices, appendix, frontmatter, jilid, signatures
 #import "/src/config.typ": defaults
-#import "/src/labels.typ": strings
+#import "/src/labels.typ": resolve, strings
 #import "/src/pages/cover.typ": cover-entries, fit-cover
-#import "/src/validate.typ": replaced-cover-options
+#import "/src/pages/outlines.typ": heading-prefix
+#import "/src/state.typ": sections
+#import "/src/utils.typ": heading-number, plain
+#import "/src/validate.typ": replaced-options
 
 #let assert-error(run, ..parts) = {
   let msg = catch(run)
@@ -20,9 +23,28 @@
 }
 
 #fails-with("unknown option `cover.titel-size`", cover: (titel-size: 20pt))
-#fails-with("unknown option `headings.h1.sise`", headings: (h1: (sise: 14pt)))
-#fails-with("`headings.h1` expects a dictionary", headings: (h1: auto))
-#fails-with("language `de` is not built in", lang: "de")
+#fails-with("unknown option `chapter.sise`", "`size`", chapter: (sise: 14pt))
+#fails-with("`chapter` expects a dictionary", chapter: auto)
+#fails-with("unknown option `chapters`", chapters: (:))
+#for group in defaults.keys() {
+  let args = ((group, (sise: 12pt)),).to-dict()
+  fails-with(
+    "unknown option `" + group + ".sise`",
+    "Valid options here",
+    ..args,
+  )
+}
+#fails-with(
+  "language `de` is not built in",
+  "`chapter.label`",
+  "`section.label`",
+  "`appendix.label`",
+  "`appendix.short-label`",
+  "`appendix.group-title`",
+  "`code.label`",
+  "`labels.figure`",
+  lang: "de",
+)
 #fails-with(
   "cover labels for language",
   "`cover.course.label`",
@@ -86,9 +108,12 @@
   lecturers: (id-pos: true),
 ))
 #fails-with("`cover.render` must be auto or a function", cover: (render: [x]))
-#for (path, replacement) in replaced-cover-options {
-  let (group, key) = path.split(".")
-  let args = ((group, ((key, none),).to-dict()),).to-dict()
+#for (path, replacement) in replaced-options {
+  let keys = path.split(".")
+  let val = if keys.len() == 1 { none } else {
+    ((keys.last(), none),).to-dict()
+  }
+  let args = ((keys.first(), val),).to-dict()
   fails-with("`" + path + "` was replaced", replacement, ..args)
 }
 #fails-with("move `kind` in `cover.order`", cover: (kind-pos: "top"))
@@ -130,13 +155,17 @@
 
 
 // Valid options that set only some keys must not stop with an error.
-#assert.eq(catch(() => jilid(headings: (h1: (size: 14pt)), [])), none)
+#assert.eq(catch(() => jilid(chapter: (size: 14pt, tracking: 0.5pt), [])), none)
 #assert.eq(catch(() => jilid(labels: (toc: [ISI]), [])), none)
 #assert.eq(catch(() => jilid(students: (name: [Budi *S*], id: "1"), [])), none)
 #assert.eq(catch(() => jilid(lecturers: (name: "Dosen"), [])), none)
 #assert.eq(
   catch(() => jilid(
     lang: "de",
+    chapter: (label: "Kapitel"),
+    section: (label: "Abschnitt"),
+    appendix: (label: "Anhang", short-label: "A", group-title: "Anhänge"),
+    code: (label: none),
     labels: strings.pairs().map(((key, entry)) => (key, entry.en)).to-dict(),
     [],
   )),
@@ -208,6 +237,67 @@
   assert(kind.y < own.y and own.y < title.y)
   assert.eq(query(<hidden-year>), ())
 }
+
+#let chapter-options = (label: "BAGIAN", numbering: "1", size: 14pt)
+#let heading-options = (
+  chapter: defaults.chapter + chapter-options,
+  section: defaults.section + (numbering: "A."),
+  subsection: defaults.subsection + (numbering: "1."),
+  subsubsection: defaults.subsubsection
+    + (numbering: (..nums) => nums.pos().map(str).join("/")),
+)
+#let heading-config = resolve(defaults + heading-options + (lang: "id"), (:))
+#let default-config = resolve(defaults + (lang: "id"), (:))
+#assert.eq(
+  plain([#heading-number(default-config, sections.main, (2, 1, 3, 4, 5))]),
+  "2.1.3.4.5.",
+)
+#assert.eq(
+  heading-number(heading-config + (section: (numbering: none)), sections.main, (
+    2,
+    1,
+  )),
+  none,
+)
+
+#{
+  show link: it => [#metadata(plain(it.body)) <option-group-link>#it]
+  show: jilid.with(
+    chapter: chapter-options,
+    section: (numbering: "A."),
+    subsection: (numbering: "1."),
+    subsubsection: heading-options.subsubsection,
+    outlines: (depth: 5),
+  )
+
+  [
+    = First
+    = Second <option-group-chapter>
+    == Letters <option-group-section>
+    === Local numbers <option-group-subsection>
+    ==== Function <option-group-subsubsection>
+    ===== Deeper <option-group-deep>
+    @option-group-chapter @option-group-section @option-group-subsection
+  ]
+
+  context {
+    for (id, want) in (
+      (<option-group-chapter>, plain([BAGIAN 2])),
+      (<option-group-section>, "A."),
+      (<option-group-subsection>, "1."),
+      (<option-group-subsubsection>, "2/1/1/1"),
+      (<option-group-deep>, "2/1/1/1/1"),
+    ) {
+      assert.eq(plain(heading-prefix(heading-config, query(id).first())), want)
+    }
+    let refs = query(<option-group-link>).map(m => m.value)
+    for want in (plain([BAGIAN 2]), "Bagian\u{a0}A", "Bagian\u{a0}1") {
+      assert(want in refs, message: "missing reference " + repr(want))
+    }
+  }
+}
+
+#assert.eq(plain([Budi #[Santoso]]), "Budi Santoso")
 
 #context {
   let entries = ((above: 2cm, draw: cols => block(height: (7 - cols) * 1cm)[]),)

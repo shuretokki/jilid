@@ -26,6 +26,8 @@
   ),
   cover-details: (([Detail], [Tambahan]),),
   bibliography: bibliography("refs.bib", style: "ieee"),
+  // section: (numbering: "A."),
+  // subsection: (numbering: "1."),
   numbering: (
     position: "top",
   ),

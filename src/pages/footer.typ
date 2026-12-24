@@ -11,7 +11,7 @@
     ))
 )
 
-#let page-number(cfg, sec) = text(size: cfg.typography.font-size, numbering(
+#let page-number(cfg, sec) = text(size: cfg.text.size, numbering(
   page-format(cfg, sec),
   counter(page).get().first(),
 ))

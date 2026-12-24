@@ -28,26 +28,38 @@
   loc: (id: [DAFTAR KODE], en: [LIST OF CODES]),
   appendix-list: (id: [DAFTAR LAMPIRAN], en: [LIST OF APPENDICES]),
   bibliography: (id: [DAFTAR PUSTAKA], en: [BIBLIOGRAPHY]),
-  appendices: (id: [LAMPIRAN-LAMPIRAN], en: [APPENDICES]),
-  appendix: (id: "Lampiran", en: "Appendix"),
-  appendix-short: (id: "L", en: "A"),
-  chapter: (id: "BAB", en: "CHAPTER"),
   figure: (id: "Gambar", en: "Figure"),
   table: (id: "Tabel", en: "Table"),
-  code: (id: "Kode", en: "Code"),
   equation: (id: "Persamaan", en: "Equation"),
-  section: (id: "Bagian", en: "Section"),
   page: (id: "halaman", en: "page"),
 )
 
-// Pick every word for `lang`.
-// Then put the words of the user over them.
-#let resolve(overrides, lang) = {
+#let group-labels = (
+  id: (
+    "chapter.label": "BAB",
+    "section.label": "Bagian",
+    "appendix.label": "Lampiran",
+    "appendix.short-label": "L",
+    "appendix.group-title": [LAMPIRAN-LAMPIRAN],
+    "code.label": "Kode",
+  ),
+  en: (
+    "chapter.label": "CHAPTER",
+    "section.label": "Section",
+    "appendix.label": "Appendix",
+    "appendix.short-label": "A",
+    "appendix.group-title": [APPENDICES],
+    "code.label": "Code",
+  ),
+)
+
+#let resolve(cfg, overrides) = {
+  let lang = cfg.lang
   let out = (:)
   let missing = ()
   for (key, entry) in strings {
     if lang in entry { out.insert(key, entry.at(lang)) } else {
-      missing.push(key)
+      if key not in overrides { missing.push("labels." + key) }
     }
   }
   for (key, value) in overrides {
@@ -69,14 +81,23 @@
     )
     out.insert(key, value)
   }
-  missing = missing.filter(key => key not in overrides)
+  let words = group-labels.at(lang, default: (:))
+  for path in group-labels.en.keys() {
+    let (group, key) = path.split(".")
+    let opts = cfg.at(group)
+    if opts.at(key) != auto { continue }
+    if path not in words { missing.push(path) } else {
+      opts.insert(key, words.at(path))
+      cfg.insert(group, opts)
+    }
+  }
   assert(
     missing.len() == 0,
     message: "jilid: language `"
       + lang
-      + "` is not built in (built in: `id`, `en`). Provide it through `labels` for: "
+      + "` is not built in (built in: `id`, `en`). Set values for: "
       + missing.map(k => "`" + k + "`").join(", ")
       + ".",
   )
-  out
+  cfg + (t: out)
 }

@@ -54,7 +54,7 @@ project, add the following show rule to the top of your file.
   bibliography: bibliography("refs.bib", style: "apa"),
   // logo: image("logo.png"),
   // cover-details: (([Mitra], [Nama Mitra]),),
-  // typography: (font-family: "Times New Roman"),
+  // text: (font: "Times New Roman"),
   // margin: "print",
   // numbering: (position: "top"),
 )
@@ -74,7 +74,7 @@ ask for Times New Roman. Install it locally or upload the font files to your
 web app project. Then set the font as shown below.
 
 ```typ
-#show: jilid.with(typography: (font-family: "Times New Roman"))
+#show: jilid.with(text: (font: "Times New Roman"))
 ```
 
 ## Packages used
@@ -164,7 +164,7 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
 - `lang`\
   type: [str]\
   default: `"id"`\
-  description: `"id"` or `"en"`. For other languages, set `labels` and supply any visible cover labels.
+  description: `"id"` or `"en"`. For other languages, set each word named in Jilid's error message.
 
 - `paper`\
   type: [str]\
@@ -196,8 +196,8 @@ Jilid starts with its defaults, applies your preset, then applies arguments
 you pass. Option groups and labels merge by key. Explicit defaults such as
 `margin: "digital"` still override preset values. Use `margin: auto` for
 Typst's automatic margin. `university` and `faculty` supply cover text.
-A `cover` dictionary equal to Jilid's full cover default leaves preset values in place.
-To override a preset cover setting, pass only its block and setting.
+A group dictionary equal to its full default leaves preset values in place.
+To override a preset setting, pass only that setting in its group.
 
 #### Use a local preset
 
@@ -213,7 +213,7 @@ and a chapter title size of 14 pt.
     contributor: "Your name",
     min-version: "0.2.0",
   ),
-  options: (paper: "a4", headings: (h1: (size: 14pt))),
+  options: (paper: "a4", chapter: (size: 14pt)),
   locks: (:),
 )
 ```
@@ -235,7 +235,7 @@ which Jilid version your preset requires. Presets can set `lang`, `paper`,
 details such as `title`, `students`, or `logo` in your report.
 
 To lock a setting, set its value in `options` and add its path to `locks`.
-For example, use `"headings.h1.size": (reason: "Chapter titles use 14 pt", page: 11)`.
+For example, use `"chapter.size": (reason: "Chapter titles use 14 pt", page: 11)`.
 Jilid reports this reason and guide page if an override changes that value.
 
 ### `cover`
@@ -307,40 +307,19 @@ In your show rule, set `cover` to move your kind above your title and style indi
 
 ### `typography`
 
-- `font-family`\
-  type: [str], [array] or [auto]\
-  default: `auto`\
-  description: Body font, or a list of fonts to try in order. `auto` uses Typst's bundled Libertinus Serif.
-
-- `font-size`\
-  type: [length]\
-  default: `12pt`\
-  description: Body text size.
-
-- `caption-size`\
-  type: [length]\
-  default: `10pt`\
-  description: Figure and table caption size.
-
-- `caption-gap`\
-  type: [length]\
-  default: `1em`\
-  description: Space between a figure and its caption.
-
 - `table-size`\
   type: [length]\
   default: `10pt`\
   description: Text size inside tables.
 
-- `url`\
-  type: [dictionary]\
-  default: `(font: auto, size: 0.85em, fill: blue.darken(20%), underline: true)`\
-  description: Text style of web links. `font: auto` uses the code font. for example, `url: (font: "Libertinus Serif", size: 1em)` writes links in the body font.
+### `text`
 
-- `caption`\
-  type: [function] or [auto]\
-  default: `auto`\
-  description: Draws each caption yourself. The function gets one dictionary with `supplement` ("Gambar"), `number` ("3.1", "L1.1" in appendices), `body` and `kind`. `caption-size` still applies. for example, `caption: it => strong[#it.supplement #it.number. #it.body]`.
+- `font`\
+  Body font or an array of fonts to try in order. `auto` uses Typst's default font.
+- `size`\
+  Body text size, `12pt` by default.
+
+Groups that style text accept extra named [`text`][text] settings such as `tracking` and `style`.
 
 ### `paragraph`
 
@@ -364,7 +343,9 @@ In your show rule, set `cover` to move your kind above your title and style indi
   default: `1.15em`\
   description: Space between paragraphs.
 
-- `list-indent`\
+### `list`
+
+- `indent`\
   type: [length]\
   default: `0cm`\
   description: Space before numbered and bullet markers.
@@ -372,7 +353,7 @@ In your show rule, set `cover` to move your kind above your title and style indi
 - `marker-width`\
   type: [length]\
   default: `0.75cm`\
-  description: Width of the marker column. List text starts after it.
+  description: Marker column width. List text starts after this column.
 
 ### `numbering`
 
@@ -391,52 +372,79 @@ In your show rule, set `cover` to move your kind above your title and style indi
   default: `"bottom"`\
   description: `"top"` puts chapter and appendix page numbers at the top right, except on pages that open a chapter. Front matter stays at the bottom.
 
-- `chapter`\
-  type: [str]\
-  default: `"I"`\
-  description: Chapter number style. `"I"` gives BAB I, `"1"` gives BAB 1.
+### `chapter`
 
-- `appendix`\
-  type: [str]\
-  default: `"1"`\
-  description: Appendix number style. `"1"` gives Lampiran 1, `"A"` gives Lampiran A.
+- `label`\
+  Defaults to `auto` (BAB or CHAPTER). Pass `none` to hide this word.
+- `numbering`\
+  Defaults to `"I"`. Use `"1"` for BAB 1 or `none` to omit its number and label.
+- `size`, `weight`, `upper`\
+  Defaults to `(size: 12pt, weight: "bold", upper: true)`. Uppercase also applies to contents titles.
+- `above`, `below`\
+  Space around titles, `24pt` above and `18pt` below by default.
+- `page-break`\
+  Defaults to `true`. Set `false` to let a chapter start on an existing page.
 
-- `heading`\
-  type: [str]\
-  default: `"1.1."`\
-  description: Section number style inside a chapter.
+Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above your title.
 
-- `appendix-prefix`\
-  type: [bool]\
-  default: `true`\
-  description: Put "Lampiran 1." before each appendix title.
+### `section`
 
-### `headings`
+- `label`\
+  Reference word for level 2 and deeper. `auto` uses Bagian or Section. Use `none` for a reference with only its number.
+- `numbering`\
+  Defaults to `"1.1."`. A pattern with one counting symbol uses only this level's number, as in `"A."`.
+  A pattern with several counting symbols includes parent levels. A function gets all level numbers as positional arguments.
+  Use `none` to omit this level's number.
+  References leave out a closing full stop, as in Bagian 1.2.
+- `size`, `weight`, `upper`\
+  Defaults to `(size: 12pt, weight: "bold", upper: false)`.
+- `above`, `below`, `indent`\
+  Defaults to `(above: 24pt, below: 18pt, indent: 0cm)`.
 
-- `h1`\
-  type: [dictionary]\
-  default: `(size: 12pt, above: 24pt, below: 18pt, pagebreak: true, uppercase: true)`\
-  description: Chapter and front matter titles. `pagebreak` starts each chapter on a new page. `uppercase` writes the title in capitals, on the page and in DAFTAR ISI.
+### `subsection`
 
-- `h2`\
-  type: [dictionary]\
-  default: `(size: 12pt, above: 24pt, below: 18pt, indent: 0cm)`\
-  description: Level-2 headings.
+- `numbering`\
+  Defaults to `"1.1.1."`. Use `"1."` for independent subsection numbers.
+- `size`, `weight`, `upper`\
+  Defaults to `(size: 12pt, weight: "bold", upper: false)`.
+- `above`, `below`, `indent`\
+  Defaults to `(above: 14pt, below: 18pt, indent: 0cm)`.
 
-- `h3`\
-  type: [dictionary]\
-  default: `(size: 12pt, above: 14pt, below: 18pt, indent: 0cm)`\
-  description: Level-3 headings.
+### `subsubsection`
 
-- `h4`\
-  type: [dictionary]\
-  default: `(size: 12pt, above: 12pt, below: 18pt, indent: 0cm)`\
-  description: Level-4 headings and deeper.
+- `numbering`\
+  Defaults to `"1.1.1.1."`. This group styles level 4 and deeper.
+- `size`, `weight`, `upper`\
+  Defaults to `(size: 12pt, weight: "bold", upper: false)`.
+- `above`, `below`, `indent`\
+  Defaults to `(above: 12pt, below: 18pt, indent: 0cm)`.
 
-- `appendix`\
-  type: [dictionary]\
-  default: `(uppercase: false)`\
-  description: Numbered appendix titles, e.g. "Lampiran 1. Hasil Wawancara".
+### `appendix`
+
+- `label`, `short-label`, `group-title`\
+  Default to `auto`. Indonesian uses Lampiran, L, and LAMPIRAN-LAMPIRAN. English uses Appendix, A, and APPENDICES.
+  Your own content replaces each word. `none` hides that word.
+- `numbering`\
+  Defaults to `"1"`. Use `"A"` for lettered appendices.
+- `show-number`\
+  Defaults to `true`. Use `false` to hide number prefixes in appendix titles and lists. References retain their numbers.
+- `weight`, `upper`\
+  Defaults to `(weight: "regular", upper: false)` for appendix titles.
+
+### `caption`
+
+- `size`, `gap`\
+  Defaults to `(size: 10pt, gap: 1em)`. Gap sets space between a figure and its caption.
+- `render`\
+  Defaults to `auto`. Pass a function that receives `supplement`, `number`, `body`, and `kind` in one dictionary.
+  For example, use `render: it => strong[#it.supplement #it.number. #it.body]`.
+
+### `link`
+
+- `font`\
+  Defaults to `auto`, which uses your code font for web links.
+- `size`, `fill`, `underline`\
+  Defaults to `(size: 0.85em, fill: blue.darken(20%), underline: true)`.
 
 ### `outlines`
 
@@ -531,6 +539,9 @@ footer: (
 
 ### `code`
 
+- `label`\
+  Defaults to `auto` (Kode or Code) for code captions, lists and references. Use `none` to hide this word.
+
 - `zebraw`\
   type: [bool] or [dictionary]\
   default: `true`\
@@ -571,13 +582,12 @@ labels: (
 Keys, with their `id` and `en` defaults:
 
 - `toc`, `lof`, `lot`, `loc`, `appendix-list`: DAFTAR ISI, GAMBAR, TABEL, KODE, LAMPIRAN / TABLE OF CONTENTS, LIST OF FIGURES, TABLES, CODES, APPENDICES
-- `bibliography`, `appendices`, `appendix`, `chapter`: DAFTAR PUSTAKA, LAMPIRAN-LAMPIRAN, Lampiran, BAB / BIBLIOGRAPHY, APPENDICES, Appendix, CHAPTER
-- `appendix-short`: L / A, before figure numbers in appendices, e.g. "Gambar L1.2"
-- `figure`, `table`, `code`, `equation`, `section`: Gambar, Tabel, Kode, Persamaan, Bagian / Figure, Table, Code, Equation, Section
+- `bibliography`: DAFTAR PUSTAKA / BIBLIOGRAPHY
+- `figure`, `table`, `equation`: Gambar, Tabel, Persamaan / Figure, Table, Equation
 - `page`: halaman / page
 
-For a language other than `id` or `en`, set `lang` and provide every key.
-An error message lists any missing keys.
+For a language other than `id` or `en`, supply these words and any words that option groups require.
+Jilid reports each missing option path.
 
 ## Functions
 
@@ -623,6 +633,18 @@ An error message lists any missing keys.
 | `labels.lecturer-id`, `labels.student-id` | `cover.lecturers.id-label`, `cover.students.id-label` |
 | `labels.faculty`, `labels.department`, `labels.program` | `cover.faculty.label`, `cover.department.label`, `cover.program.label` |
 | `cover.render` callback data | Use `it.cover-details` and supply any labels or institution prefixes in your function. |
+| `typography.font-family`, `typography.font-size` | `text.font`, `text.size` |
+| `typography.caption-size`, `typography.caption-gap`, `typography.caption` | `caption.size`, `caption.gap`, `caption.render` |
+| `typography.url` | `link` |
+| `paragraph.list-indent`, `paragraph.marker-width` | `list.indent`, `list.marker-width` |
+| `headings.h1`, `headings.h2`, `headings.h3`, `headings.h4` | `chapter`, `section`, `subsection`, `subsubsection` |
+| `headings.appendix` | `appendix` |
+| `headings.h1.pagebreak`, `headings.h1.uppercase`, `headings.appendix.uppercase` | `chapter.page-break`, `chapter.upper`, `appendix.upper` |
+| `numbering.chapter`, `numbering.appendix` | `chapter.numbering`, `appendix.numbering` |
+| `numbering.heading` | Set `numbering` on `section`, `subsection`, and `subsubsection`. Include parent counting symbols in each pattern that needs them. |
+| `numbering.appendix-prefix` | `appendix.show-number`. Set `appendix.weight: "bold"` if you previously hid numbers and want to keep bold titles. |
+| `labels.chapter`, `labels.section`, `labels.code` | `chapter.label`, `section.label`, `code.label` |
+| `labels.appendix`, `labels.appendix-short`, `labels.appendices` | `appendix.label`, `appendix.short-label`, `appendix.group-title` |
 
 ## Migrating from 0.1
 

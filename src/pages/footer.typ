@@ -1,6 +1,5 @@
 #import "../state.typ": (
-  appendix-group-start, bibliography-heading, footer-text, page-format, section,
-  sections,
+  appendix-group-start, footer-text, page-format, section, sections,
 )
 #import "../utils.typ": styled
 
@@ -26,10 +25,7 @@
   let opens = if sec == sections.back {
     query(appendix-group-start).any(m => m.location().page() == page)
   } else {
-    query(heading.where(level: 1)).any(h => (
-      h.location().page() == page
-        and h.at("label", default: none) != bibliography-heading
-    ))
+    query(heading.where(level: 1)).any(h => h.location().page() == page)
   }
   if opens { opts.chapter-start } else { pos }
 }

@@ -4,7 +4,6 @@
 // A typo such as `sections.mian` fails.
 #let sections = (cover: "cover", front: "front", main: "main", back: "back")
 #let section = state("jilid-section", sections.front)
-#let bibliography-heading = <jilid-bibliography-heading>
 #let appendix-group-start = <jilid-section-back>
 
 // The text from `set-footer-text`.

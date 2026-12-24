@@ -373,7 +373,7 @@ Groups that style text accept extra named [`text`][text] settings such as `track
 ### `page-numbers`
 
 - `front`, `body`, `chapter-start`\
-  Default to `bottom + center`. `chapter-start` applies to pages that open a chapter or your appendix group.
+  Default to `bottom + center`. `chapter-start` applies to pages that open a chapter, your bibliography or your appendix group.
 - `appendix`\
   Defaults to `auto` and follows `body` on other appendix pages.
 - `front-numbering`\

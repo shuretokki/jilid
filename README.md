@@ -401,6 +401,7 @@ Set a position to `none` to hide its page number. For example, `page-numbers: (b
   Space around titles, `24pt` above and `18pt` below by default.
 - `page-break`\
   Defaults to `true`. Set `false` to let a chapter start on an existing page.
+  Set `"odd"` for double-sided printing. Each chapter, bibliography and appendix group then opens on a right-hand page, and an added blank page has no number or footer.
 
 Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above your title.
 
@@ -456,6 +457,11 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
   Defaults to `auto`. Pass a function that receives `supplement`, `number`, `body`, and `kind` in one dictionary.
   For example, use `render: it => strong[#it.supplement #it.number. #it.body]`.
 
+### `footnote`
+
+- `size`\
+  Defaults to `auto`, which prints footnotes slightly smaller than body text. Use a size such as `10pt`.
+
 ### `link`
 
 - `font`\
@@ -471,6 +477,8 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
   Set options for each list, for example `outlines: (contents: (title: [ISI]))`.
 - `contents.title`, `tables.title`, `figures.title`, `code.title`, `appendices.title`\
   Default to `auto`, which uses a built-in title. For Indonesian, these are DAFTAR ISI, DAFTAR TABEL, DAFTAR GAMBAR, DAFTAR KODE, and DAFTAR LAMPIRAN. Set `none` to show a list without its title.
+- `tables.min-items`, `figures.min-items`, `code.min-items`, `appendices.min-items`\
+  Default to `1`. A list prints only when it has at least this many entries. For a guide that asks for a table list above five tables, use `outlines: (tables: (min-items: 6))`.
 - `leading`, `spacing`\
   Each list accepts both keys. `leading` sets space between lines within a row, and `spacing` sets space between rows.
   Both default to `auto` and apply at every level in your contents list.

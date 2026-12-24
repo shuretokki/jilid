@@ -2,6 +2,7 @@
   appendix-group-start, footer-text, page-format, section, sections,
 )
 #import "../utils.typ": styled
+#import "breaks.typ": is-blank
 
 #let footer-gap-em = 0.2em
 #let footer-line-gap-em = 0.6em
@@ -36,6 +37,7 @@
 )
 
 #let page-header(cfg) = context {
+  if is-blank(cfg) { return none }
   let sec = section.get()
   let pos = number-position(cfg, sec)
   if pos != none and pos.y == top {
@@ -86,7 +88,7 @@
 
 #let page-footer(cfg) = context {
   let sec = section.get()
-  if sec == sections.cover { return none }
+  if sec == sections.cover or is-blank(cfg) { return none }
   set par(first-line-indent: 0pt)
 
   let pos = number-position(cfg, sec)

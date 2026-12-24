@@ -37,6 +37,7 @@ Default output SHALL stay identical to output before this feature, page by page.
 | `subsubsection` | As `subsection`, with `numbering: "1.1.1.1."` and `above: 12pt`. It covers every deeper level. |
 | `appendix` | `label: auto`, `short-label: auto`, `group-title: auto`, `numbering: "1"`, `show-number: true`, `weight: "regular"`, `upper: false` |
 | `caption` | `size: 10pt`, `gap: 1em`, `render: auto` |
+| `footnote` | `size: auto` |
 | `link` | `font: auto`, `size: 0.85em`, `fill: blue.darken(20%)`, `underline: true` |
 | `code` | `label: auto`, `font: auto`, `size: 10pt`, `fill: luma(240)`, `zebraw: true` |
 | `figure` | `label: auto`, `above: auto`, `below: auto` |
@@ -70,6 +71,17 @@ Every position defaults to `bottom + center`. `appendix: auto` follows `body`.
 `edge` SHALL measure from a page's top edge to a top number's upper edge or from a page's bottom edge to a bottom number's lower edge.
 `auto` keeps standard placement. A bottom number SHALL share a row with footer text when its place there is free, at footer text size. Otherwise it goes below that row. `footer.line` draws a thin line above both. A custom footer renderer controls its own layout.
 
+### Double-sided printing
+
+`chapter.page-break` accepts `true`, `false`, and `"odd"`.
+`"odd"` SHALL open each chapter, a bibliography, and an appendix group on an odd sheet side, counted from a document's first page.
+A blank page added for this purpose SHALL print no page number and no footer. It still counts as a page.
+Front matter pages and single appendices SHALL start on their next page, whichever side it is.
+
+### Footnotes
+
+`footnote.size` SHALL set footnote text size. `auto` keeps Typst's size, relative to body text.
+
 ### Tables
 
 `table.breakable` SHALL let a table figure continue on its next page.
@@ -86,6 +98,7 @@ Each list accepts `title: auto`. `contents` also accepts `depth: 3`, `indent: "t
 Each list SHALL accept `leading` for space between lines in a row and `spacing` for space between rows.
 Both settings SHALL apply to chapter rows and lower levels in `contents`.
 A list without entries SHALL print nothing.
+`tables`, `figures`, `code`, and `appendices` accept `min-items: 1`. A list with fewer entries SHALL print nothing.
 
 ### References
 
@@ -144,6 +157,16 @@ Second: `figure`, `equation`, `table`, `page-numbers`, `footer`, `outlines`, `re
 
 - **WHEN** a user sets `table: (breakable: true)` and a table exceeds one page.
 - **THEN** it continues on its next page.
+
+### Chapters on right-hand pages
+
+- **WHEN** a user sets `chapter: (page-break: "odd")` and chapter one ends on an odd page.
+- **THEN** a blank page without number or footer follows, and chapter two opens on an odd page.
+
+### Short table list
+
+- **WHEN** a user sets `outlines: (tables: (min-items: 6))` and a document has five tables.
+- **THEN** no table list prints. A sixth table brings it back.
 
 ### Third language
 

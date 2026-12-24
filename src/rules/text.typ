@@ -5,6 +5,10 @@
   if style.font == auto { let _ = style.remove("font") }
   set text(..((lang: cfg.lang) + style))
 
+  show footnote.entry: set text(size: cfg.footnote.size) if (
+    cfg.footnote.size != auto
+  )
+
   show link: it => {
     if type(it.dest) == str {
       let style = cfg.link

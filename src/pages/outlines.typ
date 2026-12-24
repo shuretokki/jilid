@@ -222,9 +222,10 @@
 // DAFTAR TABEL, GAMBAR and KODE.
 #let figure-list(kind, opts) = context {
   let target = figure.where(kind: kind)
-  if query(target).any(f => (
+  let items = query(target).filter(f => (
     f.outlined and (f.caption != none or f.numbering != none)
-  )) {
+  ))
+  if items.len() >= opts.min-items {
     pagebreak(weak: true)
     if opts.title != none { heading(level: 1, numbering: none)[#opts.title] }
     outline-spacing(opts, outline(title: none, target: target))
@@ -237,10 +238,10 @@
     return
   }
   let target = heading.where(level: 1).after(appendices-start)
-  if not query(target).any(h => h.outlined) { return }
+  let opts = cfg.outlines.appendices
+  if query(target).filter(h => h.outlined).len() < opts.min-items { return }
 
   pagebreak(weak: true)
-  let opts = cfg.outlines.appendices
   if opts.title != none { heading(level: 1, numbering: none)[#opts.title] }
   show outline.entry: it => context dotted-row(
     cfg,

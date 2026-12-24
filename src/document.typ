@@ -8,6 +8,7 @@
 #import "rules/figures.typ": figure-rules
 #import "rules/tables.typ": table-rules
 #import "rules/refs.typ": ref-rules
+#import "state.typ": bibliography-start
 #import "pages/breaks.typ": opening-break
 #import "pages/cover.typ": cover-layout, cover-page
 #import "pages/footer.typ": page-footer, page-header
@@ -259,6 +260,7 @@
 
   if bibliography != none {
     opening-break(cfg)
+    [#metadata(none)#bibliography-start]
     let refs = cfg.references
     if refs.title != none {
       heading(

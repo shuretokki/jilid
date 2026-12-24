@@ -249,6 +249,21 @@ package:
 alias check := full-check
 alias fc := full-check
 
+[group("checks")]
+specscore-lint:
+    specscore --no-telemetry spec lint --project docs/specscore
+
+[group("checks")]
+[positional-arguments]
+[script("bash")]
+specscore-skills destination mode="preview":
+    set -euo pipefail
+    case "$2" in
+      preview) specscore --no-telemetry skills sync --dir "$1" --dry-run ;;
+      apply) specscore --no-telemetry skills sync --dir "$1" ;;
+      *) printf 'Expected preview or apply.\n' >&2; exit 2 ;;
+    esac
+
 # Check that every .typ file is typstyle-formatted
 [group("checks")]
 @fmt-check:

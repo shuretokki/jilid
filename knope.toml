@@ -1,0 +1,58 @@
+[package]
+changelog = "CHANGELOG.md"
+versioned_files = [
+  { path = "typst.toml", regex = '(?m)^version = "(?<version>\d+\.\d+\.\d+)"' },
+  { path = "README.md", regex = '(?:@preview/jilid:|jilid/blob/v|min-version: ")(?<version>\d+\.\d+\.\d+)' },
+  { path = "template/main.typ", regex = '@preview/jilid:(?<version>\d+\.\d+\.\d+)' },
+  { path = "docs/example.typ", regex = '@preview/jilid:(?<version>\d+\.\d+\.\d+)' },
+]
+
+[[workflows]]
+name = "prepare-release"
+
+[[workflows.steps]]
+type = "Command"
+command = "git switch -c release"
+
+[[workflows.steps]]
+type = "PrepareRelease"
+
+[[workflows.steps]]
+type = "Command"
+command = "git commit -m \"chore: release $version\""
+
+[workflows.steps.variables]
+"$version" = "Version"
+
+[[workflows.steps]]
+type = "Command"
+command = "git push --force --set-upstream origin release"
+
+[[workflows.steps]]
+type = "CreatePullRequest"
+base = "main"
+
+[workflows.steps.title]
+template = "chore: release $version"
+variables = { "$version" = "Version" }
+
+[workflows.steps.body]
+template = "Merging this pull request creates a release.\n\n$changelog"
+variables = { "$changelog" = "ChangelogEntry" }
+
+[[workflows]]
+name = "release"
+
+[[workflows.steps]]
+type = "Release"
+
+[[workflows]]
+name = "document-change"
+help_text = "Create a new change file to be included in the next release"
+
+[[workflows.steps]]
+type = "CreateChangeFile"
+
+[github]
+owner = "shuretokki"
+repo = "jilid"

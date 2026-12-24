@@ -40,26 +40,6 @@ alias t := test
 @watch file="template/main.typ":
     just _typst watch "$1"
 
-# draft CHANGELOG.md entries for unreleased commits
-[group("release")]
-[script("bash", "-euo", "pipefail")]
-@changelog:
-    git-cliff --unreleased --tag "v$(just _version)" 2>/dev/null
-
-# set a new version in typst.toml and update matching imports and links
-[group("release")]
-[positional-arguments]
-[script("bash", "-euo", "pipefail")]
-@bump version:
-    bash scripts/bump.sh "$1"
-
-# publish a GitHub release for a version in typst.toml
-[group("release")]
-[positional-arguments]
-[script("bash", "-euo", "pipefail")]
-@release *flags:
-    bash scripts/release.sh "$@"
-
 # test a package from HEAD without touching a packages checkout
 [group("release")]
 @test-package:

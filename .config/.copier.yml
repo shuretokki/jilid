@@ -6,12 +6,12 @@ copyright_holder: Tri Rianto Utomo
 description: Report, proposal, and thesis template for Indonesian universities.
 docker_development: false
 framework: none
+github_repo: shuretokki/jilid
 languages: []
 management_tools: true
 platforms:
 - linux
 - windows
 project_name: jilid
-release: false
+release: true
 renovate: false
-

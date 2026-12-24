@@ -2,25 +2,38 @@
 
 A Typst template for Indonesian university reports.
 
-See the [example.pdf](docs/example.pdf) file to see how it looks.
+Preview the [example report](docs/example.pdf).
 
-## Usage
+## Table of Contents
+
+- [Install](#install)
+- [Usage](#usage)
+- [Fonts](#fonts)
+- [Packages used](#packages-used)
+- [Document structure](#document-structure)
+- [Configuration](#configuration)
+- [Functions](#functions)
+- [Migrating from 0.1](#migrating-from-01)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Install
 
 You can use this template in the Typst web app by clicking "Start from
 template" on the dashboard and searching for `jilid`.
 
-Alternatively, you can use the CLI to kick this project off using the
-command
+From the CLI, create a project with:
 
 ```sh
 typst init @preview/jilid
 ```
 
-Typst will create a new directory with all the files needed to get you
-started.
+Typst creates a directory with the starter files.
 
-The template initializes your project with a sample call to the `jilid`
-function in a show rule. If you want to change an existing project to use this template, add a show rule like this at the top of your file:
+## Usage
+
+New projects include a sample show rule that calls `jilid`. In an existing
+project, add the following show rule to the top of your file.
 
 ```typ
 #import "@preview/jilid:0.2.0": jilid, frontmatter, appendix
@@ -55,7 +68,9 @@ function in a show rule. If you want to change an existing project to use this t
 
 ## Fonts
 
-The body font is Typst's bundled Libertinus Serif. Most campus guidelines ask for Times New Roman. To use it, install it or upload the font files to your web app project, then set:
+Typst bundles Libertinus Serif, the default body font. Most campus guidelines
+ask for Times New Roman. Install it locally or upload the font files to your
+web app project. Then set the font as shown below.
 
 ```typ
 #show: jilid.with(typography: (font-family: "Times New Roman"))
@@ -64,8 +79,8 @@ The body font is Typst's bundled Libertinus Serif. Most campus guidelines ask fo
 ## Packages used
 
 - [zebraw](https://typst.app/universe/package/zebraw): code blocks with
-  line numbers (turn off with `code: (zebraw: false)`). Re-exported, so
-  `#import "@preview/jilid:0.2.0": zebraw` gives you its full API.
+  line numbers (turn off with `code: (zebraw: false)`). Jilid re-exports
+  the full API through `#import "@preview/jilid:0.2.0": zebraw`.
 
 ## Document structure
 
@@ -432,7 +447,7 @@ for example:
 - `toc-indent`\
   type: [str], [auto] or [length]\
   default: `"title"`\
-  description: Where titles start in DAFTAR ISI. `"title"` lines up the chapter titles and starts each row below chapter level under the title of the level above, so "1.1" sits under "PENDAHULUAN". A length such as `1cm` also lines up the chapter titles and moves each lower level by that length, and `0cm` puts those rows at the left. `auto` puts each title right after its number and uses the Typst default for the rows below.
+  description: Where titles start in DAFTAR ISI. `"title"` aligns chapter titles and puts each lower-level row under its parent title. For example, "1.1" sits under "PENDAHULUAN". A length such as `1cm` aligns chapter titles and indents each lower level by that length. `0cm` puts those rows at the left. `auto` puts each title right after its number and uses the Typst default for the rows below.
 
 ### `footer`
 
@@ -529,8 +544,8 @@ Keys, with their `id` and `en` defaults:
 - `figure`, `table`, `code`, `equation`, `section`: Gambar, Tabel, Kode, Persamaan, Bagian / Figure, Table, Code, Equation, Section
 - `page`: halaman / page
 
-For a language other than `id` or `en`, set `lang` and provide every key;
-the error message lists the missing ones.
+For a language other than `id` or `en`, set `lang` and provide every key.
+An error message lists any missing keys.
 
 ## Functions
 
@@ -563,15 +578,17 @@ the error message lists the missing ones.
 
 ## Contributing
 
-Bug reports and requests for campus rules jilid does not support yet are
-welcome as [GitHub issues](https://github.com/shuretokki/jilid/issues). See
-[CONTRIBUTING.md](https://github.com/shuretokki/jilid/blob/v0.2.0/CONTRIBUTING.md)
-for development.
+Open a [GitHub issue](https://github.com/shuretokki/jilid/issues) to ask a question,
+report a bug, or request a campus rule. Pull requests are welcome. See the
+[contributor guide](https://github.com/shuretokki/jilid/blob/v0.2.0/CONTRIBUTING.md)
+for setup and checks.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The files in `template/`, which become your
-own document, are MIT-0: use them without attribution.
+Jilid is licensed under **MIT**. Files in `template/` are licensed under
+**MIT-0** and can be used without attribution. See [LICENSE](LICENSE).
+
+Copyright © 2026 Tri Rianto Utomo
 
 [alignment]: https://typst.app/docs/reference/layout/alignment/
 [array]: https://typst.app/docs/reference/foundations/array/

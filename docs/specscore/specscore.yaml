@@ -1,0 +1,10 @@
+# SpecScore Repo Config Schema: https://specscore.md/repo-config
+
+project:
+    title: Jilid
+    host: github.com
+    org: shuretokki
+    repo: jilid
+
+# Required before using Plan commands; may point to this repository.
+# plans_repo: owner/repository

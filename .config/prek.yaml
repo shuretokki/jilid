@@ -1,0 +1,37 @@
+repos:
+  - repo: local
+    hooks:
+      - id: reuse
+        name: REUSE
+        language: system
+        entry: just reuse
+        pass_filenames: false
+      - id: typos
+        name: typos
+        language: system
+        entry: typos --config .config/text/typos.toml --force-exclude --
+        types: [text]
+        exclude: '^\.beads/'
+      - id: actionlint
+        name: actionlint
+        language: system
+        entry: actionlint --
+        files: '^\.github/workflows/'
+        types: [yaml]
+      - id: yamllint
+        name: yamllint
+        language: system
+        entry: yamllint --strict --config-file .config/text/yamllint.yaml --
+        types: [yaml]
+      - id: rumdl
+        name: rumdl
+        language: system
+        entry: rumdl check --
+        files: '\.md$'
+        require_serial: true
+      - id: gitleaks
+        name: Gitleaks
+        language: system
+        entry: gitleaks git --config .config/security/gitleaks.toml --pre-commit --redact --staged --verbose
+        pass_filenames: false
+        always_run: true

@@ -1,0 +1,17 @@
+_commit: v0.1.37
+_src_path: gh:shuretokki/scaffolder
+agent_setup: false
+conduct_contact: https://github.com/shuretokki/jilid/security
+copyright_holder: Tri Rianto Utomo
+description: Report, proposal, and thesis template for Indonesian universities.
+docker_development: false
+framework: none
+languages: []
+management_tools: true
+platforms:
+- linux
+- windows
+project_name: jilid
+release: false
+renovate: false
+

@@ -16,7 +16,7 @@ just _validate
 
 p=$(realpath -m "$PACKAGES")
 if ! git -C "$p" rev-parse --git-dir >/dev/null 2>&1; then
-  echo "error: no packages checkout at $p, see CONTRIBUTING.md or set JILID_PACKAGES" >&2
+  echo "error: no packages checkout at $p, see .github/CONTRIBUTING.md or set JILID_PACKAGES" >&2
   exit 1
 fi
 if [ "$(git -C "$p" config --bool core.sparseCheckout || true)" = true ]; then

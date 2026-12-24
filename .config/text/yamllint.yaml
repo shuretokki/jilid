@@ -1,0 +1,17 @@
+extends: default
+
+ignore: |
+  .config/.copier.yml
+  .mise/
+  node_modules/
+
+rules:
+  line-length:
+    max: 120
+    allow-non-breakable-words: true
+  comments:
+    require-starting-space: false
+    min-spaces-from-content: 1
+  document-start: disable
+  truthy:
+    check-keys: false

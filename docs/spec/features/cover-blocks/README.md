@@ -148,4 +148,5 @@ Presets SHALL set and lock cover settings by path, such as `cover.title.size` or
 None at this time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+
+This document follows <https://specscore.md/feature-specification>.

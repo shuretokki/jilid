@@ -270,7 +270,6 @@ Use `cover: none` to hide your cover. Use `title: []` for a cover without a titl
   Defaults to `auto`. To draw your own cover, provide a function that takes one dictionary.
   Its keys match `jilid`'s cover data arguments, including `cover-details`.
   Institution values are raw, and people are arrays of dictionaries. Your function controls styling, order, and labels.
-
 - `size`, `weight`, `upper`, `underline`\
   Style any text block, as in `title: (size: 14pt)`.
 - `above`\
@@ -629,9 +628,8 @@ Use this show rule to add “Halaman” before each footer number.
 ## Contributing
 
 Open a [GitHub issue](https://github.com/shuretokki/jilid/issues) to ask a question,
-report a bug, or request a campus rule. Pull requests are welcome. See the
-[contributor guide](https://github.com/shuretokki/jilid/blob/v0.2.0/CONTRIBUTING.md)
-for setup and checks.
+report a bug, or request a campus rule. Pull requests are welcome. In your
+checkout, see `.github/CONTRIBUTING.md` for setup and checks.
 
 ## License
 
@@ -648,8 +646,6 @@ Copyright © 2026 Tri Rianto Utomo
 [color]: https://typst.app/docs/reference/visualize/color/
 [content]: https://typst.app/docs/reference/foundations/content/
 [dictionary]: https://typst.app/docs/reference/foundations/dictionary/
-[function]: https://typst.app/docs/reference/foundations/function/
-[int]: https://typst.app/docs/reference/foundations/int/
 [length]: https://typst.app/docs/reference/layout/length/
 [page margin]: https://typst.app/docs/reference/layout/page/#parameters-margin
 [paper size string]: https://typst.app/docs/reference/layout/page/#parameters-paper

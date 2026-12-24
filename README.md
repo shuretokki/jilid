@@ -200,13 +200,21 @@ To override a preset setting, pass only that setting in its group.
 
 | Name | For | Guide |
 | --- | --- | --- |
+| `iain-curup-2023` | Institut Agama Islam Negeri Curup | [2023, in Indonesian](https://lpm.iaincurup.ac.id/wp-content/uploads/2024/02/1.BUKU-PEDOMAN-PENULISAN-SKRIPSI-2023.pdf) |
 | `unmul-fkip-2025` | Universitas Mulawarman, Fakultas Keguruan dan Ilmu Pendidikan | [2025, in Indonesian](https://mucm.unmul.ac.id/file/loadimage/77/files/Pedoman-Tugas-Akhir.pdf) |
 
 These presets are unofficial. They follow published guides, and no university has reviewed or endorsed them.
 Check your current guide and ask your supervisor before you submit.
 A preset covers layout only. Write approval pages, statements and inner covers yourself, and add your university's logo.
 
-`unmul-fkip-2025` uses Times New Roman. In Typst's web app, upload its font files to your project. Without that font, Typst prints a warning and uses another one.
+`iain-curup-2023` fills in values that its guide leaves open:
+
+- B5 is ISO B5, 17.6 by 25 cm. Your print shop may use JIS B5, 18.2 by 25.7 cm. For that size, use `override: ("paper",), paper: "jis-b5"`.
+- Your right margin is 3 cm. Change it with `margin`.
+- Cover text sizes follow a sample cover on page 51, which differs from a written rule on page 17.
+- Print your statement of purpose with `cover-details: (([], [Diajukan untuk ...]),)`.
+
+Both presets use Times New Roman. In Typst's web app, upload its font files to your project. Without that font, Typst prints a warning and uses another one.
 
 #### Use a local preset
 
@@ -275,6 +283,7 @@ Use `cover: none` to hide your cover. Use `title: []` for a cover without a titl
   Print in bold capitals.
 - `faculty`, `department`, `program`\
   Print in bold capitals and accept `label` as a prefix that takes their style.
+  A line too wide for its page breaks after its label.
 - `render`\
   Defaults to `auto`. To draw your own cover, provide a function that takes one dictionary.
   Its keys match `jilid`'s cover data arguments, including `cover-details`.

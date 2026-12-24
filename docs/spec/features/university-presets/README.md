@@ -99,7 +99,7 @@ A preset with a `min-version` newer than its installed Jilid version SHALL stop 
 ### First presets
 
 Two guides SHALL validate this format before it is marked stable: Universitas Mulawarman FKIP 2025 and IAIN Curup 2023.
-`unmul-fkip-2025` is bundled. IAIN Curup ships in a later change.
+Both are bundled, as `unmul-fkip-2025` and `iain-curup-2023`.
 
 ### Outside this feature
 

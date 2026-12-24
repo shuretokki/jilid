@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
-  <circle cx="100" cy="100" r="90" fill="#888"/>
-  <text x="100" y="115" font-size="40" text-anchor="middle" fill="#fff">LOGO</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><g fill="#0f766e"><path d="M12 10h72v14H12z"/><path d="M12 30h72v14H12z" fill-opacity=".75"/><path d="M12 50h72a36 36 0 0 1-72 0z" fill-opacity=".5"/></g></svg>

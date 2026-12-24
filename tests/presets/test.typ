@@ -178,7 +178,7 @@
 )
 #fails-with(
   () => jilid(preset: "missing", []),
-  "Available presets: \"unmul-fkip-2025\"",
+  "Available presets: \"iain-curup-2023\", \"unmul-fkip-2025\"",
 )
 #fails-with(
   () => resolve-options(preset-fixture, registry, (:), override: ("paper",)),

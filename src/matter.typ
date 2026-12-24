@@ -205,7 +205,8 @@
       if cfg.page-numbers.appendix-count == "front" {
         let end-marker = query(<jilid-marker-front-end>).first()
         let val = counter(page).at(end-marker.location()).first()
-        counter(page).update(val + 1)
+        let main = query(<jilid-section-body>).first().location().page()
+        counter(page).update(val + main - end-marker.location().page())
       }
 
       section.update(sections.back)

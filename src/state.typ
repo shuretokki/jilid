@@ -5,6 +5,7 @@
 #let sections = (cover: "cover", front: "front", main: "main", back: "back")
 #let section = state("jilid-section", sections.front)
 #let appendix-group-start = <jilid-section-back>
+#let bibliography-start = <jilid-bibliography-start>
 
 // The text from `set-footer-text`.
 // none uses `footer.left`.

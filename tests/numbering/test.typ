@@ -18,8 +18,9 @@
   #figure(rect(width: 2cm, height: 1cm), caption: [gambar depan]) <f-front>
   #figure(
     table(
-      columns: 2,
-      [a], [b],
+      columns: (1fr, 2fr),
+      lorem(2), lorem(8),
+      lorem(3), lorem(6),
     ),
     caption: [tabel depan],
   )
@@ -32,8 +33,9 @@
 #figure(rect(width: 2cm, height: 1cm), caption: [gambar satu]) <f-main>
 #figure(
   table(
-    columns: 2,
-    [a], [b],
+    columns: (1fr, 2fr),
+    lorem(2), lorem(8),
+    lorem(3), lorem(6),
   ),
   caption: [tabel satu],
 )
@@ -54,8 +56,9 @@ lihat @f-main dan @e-main.
   #figure(rect(width: 2cm, height: 1cm), caption: [gambar lampiran satu]) <f-l1>
   #figure(
     table(
-      columns: 2,
-      [a], [b],
+      columns: (1fr, 2fr),
+      lorem(2), lorem(8),
+      lorem(3), lorem(6),
     ),
     caption: [tabel lampiran satu],
   )

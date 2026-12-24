@@ -66,7 +66,8 @@ Headings, `outlines`, and references SHALL show identical numbers. References le
 
 Positions SHALL use Typst alignments, such as `top + right` or `bottom + center`. `none` prints no number.
 Every position defaults to `bottom + center`. `appendix: auto` follows `body`.
-`chapter-start` sets pages that open a chapter, a bibliography or an appendix group.
+`chapter-start` sets pages that open a chapter, a bibliography or an appendix.
+If `appendix` has its own value, that value SHALL apply to every appendix page except its group's first page.
 `appendix-count` is `"body"` or `"front"` and names which count appendix pages continue.
 `edge` SHALL measure from a page's top edge to a top number's upper edge or from a page's bottom edge to a bottom number's lower edge.
 `auto` keeps standard placement. A bottom number SHALL share a row with footer text when its place there is free, at footer text size. Otherwise it goes below that row. `footer.line` draws a thin line above both. A custom footer renderer controls its own layout.

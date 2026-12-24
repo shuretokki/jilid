@@ -24,7 +24,7 @@
   } else { opts.body }
   if pos == opts.chapter-start { return pos }
   let page = here().page()
-  let opens = if sec == sections.back {
+  let opens = if sec == sections.back and opts.appendix != auto {
     query(appendix-group-start).any(m => m.location().page() == page)
   } else {
     query(heading.where(level: 1).or(bibliography-start)).any(m => (

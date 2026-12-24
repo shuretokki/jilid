@@ -383,9 +383,9 @@ Groups that style text accept extra named [`text`][text] settings such as `track
 ### `page-numbers`
 
 - `front`, `body`, `chapter-start`\
-  Default to `bottom + center`. `chapter-start` applies to pages that open a chapter, your bibliography or your appendix group.
+  Default to `bottom + center`. `chapter-start` applies to pages that open a chapter, your bibliography or an appendix.
 - `appendix`\
-  Defaults to `auto` and follows `body` on other appendix pages.
+  Defaults to `auto` and follows `body` on other appendix pages. A position or `none` applies to every appendix page except your appendix group's first page.
 - `front-numbering`\
   Defaults to `"i"`. Supply a Typst numbering pattern or a function that receives one page number.
 - `appendix-count`\
@@ -665,6 +665,12 @@ Use this show rule to add “Halaman” before each footer number.
 | `labels.figure`, `labels.table`, `labels.equation`, `labels.page` | `figure.label`, `table.label`, `equation.label`, `page-numbers.label` |
 | `labels.toc`, `labels.lot`, `labels.lof`, `labels.loc`, `labels.appendix-list` | `outlines.contents.title`, `outlines.tables.title`, `outlines.figures.title`, `outlines.code.title`, `outlines.appendices.title` |
 | `labels.bibliography` | `references.title` |
+
+These default looks changed:
+
+- Cover IDs print without NIP or NIM. To bring both back, use `cover: (lecturers: (id-label: auto), students: (id-label: auto))`.
+- Labels in `cover-details` print in regular weight, and only values print in bold capitals. For bold text without a label, put it in value position, as in `cover-details: (([], [Text]),)`.
+- Lecturer names are bold, and cover blocks have different gaps.
 
 ## Migrating from 0.1
 

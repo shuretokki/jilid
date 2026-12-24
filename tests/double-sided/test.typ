@@ -54,7 +54,12 @@ Isi.#footnote[#metadata(none)<note>#context [#metadata(text.size)<note-size>]Cat
 #metadata(none)<three-text>
 
 #appendix(title: [Data])[#metadata(none)<first-appendix>]
-#appendix(title: [Foto])[#metadata(none)<second-appendix>]
+#appendix(title: [Foto])[
+  #metadata(none)<second-appendix>
+  #context [#metadata(number-position(cfg, section.get()))<appendix-number>]
+  #let own = (page-numbers: cfg.page-numbers + (appendix: none))
+  #context [#metadata(number-position(own, section.get()))<own-number>]
+]
 
 #context {
   let page(label) = locate(label).page()
@@ -71,6 +76,8 @@ Isi.#footnote[#metadata(none)<note>#context [#metadata(text.size)<note-size>]Cat
   assert(calc.odd(page(<first-appendix>)))
   assert.eq(page(<second-appendix>), page(<first-appendix>) + 1)
   assert.eq(count(<first-appendix>), one - 1)
+  assert.eq(query(<appendix-number>).first().value, bottom + center)
+  assert.eq(query(<own-number>).first().value, none)
   assert.eq(query(<references-number>).first().value, bottom + center)
 
   let footers = query(<footer-mark>).map(m => m.location().page())

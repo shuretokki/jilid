@@ -1,0 +1,285 @@
+// > Compile-only.
+#import "/lib.typ": jilid
+#import "/src/config.typ": defaults
+#import "/src/preset.typ": installed-version, load-preset, resolve-options
+
+#let preset-fixture = (
+  meta: (
+    name: "example-ft-2025",
+    status: "guide-based",
+    guide-url: none,
+    guide-year: 2025,
+    contributor: "Fixture",
+    min-version: installed-version,
+  ),
+  options: (
+    lang: "en",
+    margin: "print",
+    paper: "a5",
+    university: [Example],
+    faculty: [Engineering],
+    headings: (h1: (size: 16pt)),
+    footer: (text: (size: 11pt, fill: gray)),
+    labels: (figure: "Fig.", table: "Tab."),
+    code: (zebraw: (lang: false)),
+  ),
+  locks: (:),
+)
+#let registry = (
+  "example-ft-2025": preset-fixture,
+  "example-ft-2024": preset-fixture
+    + (
+      meta: preset-fixture.meta + (name: "example-ft-2024", guide-year: 2024),
+      options: (margin: "digital"),
+    ),
+  "example-ft-other-2026": preset-fixture,
+)
+#let locked-preset = (
+  preset-fixture
+    + (
+      locks: (
+        paper: (reason: "Use A5 paper", page: 27),
+        "headings.h1.size": (reason: "Use 16 pt for chapter titles", page: 11),
+        "footer.text.fill": (reason: "Use gray footer text", page: 12),
+        "labels.figure": (reason: "Use an abbreviated figure label", page: 13),
+        "code.zebraw.lang": (reason: "Hide code language names", page: 14),
+      ),
+    )
+)
+#let preset-with-group-lock = (
+  preset-fixture
+    + (
+      locks: (
+        "headings.h1": (reason: "Use a fixed chapter title style", page: 11),
+      ),
+    )
+)
+
+#let fails-with(run, ..parts) = {
+  let msg = catch(run)
+  assert(msg != none, message: "expected a preset error")
+  assert(msg.contains("jilid: "), message: msg)
+  for s in parts.pos() {
+    assert(msg.contains(s), message: "expected " + repr(s) + " in: " + msg)
+  }
+}
+
+#let resolved = resolve-options("example-ft", registry, (
+  headings: (h1: (below: 9pt)),
+  footer: (text: (weight: "regular")),
+  labels: (figure: "Figure"),
+  code: (zebraw: false),
+))
+#assert.eq(
+  resolved.headings.h1,
+  defaults.headings.h1 + (size: 16pt, below: 9pt),
+)
+#assert.eq(resolved.headings.h2, defaults.headings.h2)
+#assert.eq(resolved.footer.text, (size: 11pt, weight: "regular", fill: gray))
+#assert.eq(resolved.labels, (figure: "Figure", table: "Tab."))
+#assert.eq(resolved.code.zebraw, false)
+#assert.eq(
+  resolve-options(
+    preset-fixture + (options: (code: (zebraw: false))),
+    registry,
+    (code: (zebraw: (lang: false))),
+  )
+    .code
+    .zebraw,
+  (lang: false),
+)
+#assert.eq(resolved.lang, "en")
+#assert.eq(resolved.paper, "a5")
+#assert.eq(resolved.university, [Example])
+#assert.eq(resolved.faculty, [Engineering])
+#assert.eq(resolved.margin, "print")
+#assert.eq(resolve-options("example-ft-2024", registry, (:)).margin, "digital")
+#assert.eq(
+  resolve-options(preset-fixture, registry, (margin: "digital")).margin,
+  "digital",
+)
+#assert.eq(
+  resolve-options(preset-fixture, registry, (margin: auto)).margin,
+  auto,
+)
+#assert.eq(resolve-options(none, registry, (margin: auto)).margin, auto)
+#assert.eq(resolve-options(none, registry, (:)).headings, defaults.headings)
+#assert.eq(resolve-options(none, registry, (:)).margin, "digital")
+#assert.eq(catch(() => jilid([])), none)
+#assert.eq(catch(() => jilid(preset: none, margin: auto, [])), none)
+#assert.eq(
+  resolve-options(preset-fixture, registry, (:)),
+  resolve-options("example-ft-2025", registry, (:)),
+)
+#assert.eq(load-preset(preset-fixture, registry).meta.status, "unofficial")
+#assert.eq(load-preset("example-ft-2025", registry).meta.status, "guide-based")
+
+#fails-with(
+  () => resolve-options("example-ft-2023", registry, (:)),
+  "unknown preset",
+  "example-ft-2023",
+  "example-ft-2024",
+  "example-ft-2025",
+  "example-ft-other-2026",
+)
+#fails-with(() => jilid(preset: "missing", []), "No presets are bundled.")
+#fails-with(
+  () => resolve-options(preset-fixture, registry, (:), unlock: ("paper",)),
+  "no preset lock for `paper`",
+)
+#fails-with(
+  () => jilid(preset: locked-preset, paper: "a4", []),
+  "`paper`",
+  "Use A5 paper",
+  "Guide page 27",
+  "unlock: (\"paper\",)",
+)
+#assert.eq(
+  resolve-options(locked-preset, registry, (paper: "a4"), unlock: (
+    "paper",
+  )).paper,
+  "a4",
+)
+#assert.eq(
+  catch(() => jilid(
+    preset: locked-preset,
+    paper: "a4",
+    unlock: ("paper",),
+    [],
+  )),
+  none,
+)
+#assert.eq(resolve-options(locked-preset, registry, (paper: "a5")).paper, "a5")
+#fails-with(
+  () => resolve-options(locked-preset, registry, (:), unlock: ("margin",)),
+  "no preset lock for `margin`",
+)
+#fails-with(
+  () => resolve-options(locked-preset, registry, (
+    headings: (h1: (size: 15pt)),
+  )),
+  "headings.h1.size",
+  "Use 16 pt for chapter titles",
+  "Guide page 11",
+)
+#assert.eq(
+  resolve-options(locked-preset, registry, (headings: (h1: (below: 7pt))))
+    .headings
+    .h1,
+  defaults.headings.h1 + (size: 16pt, below: 7pt),
+)
+#assert.eq(
+  resolve-options(preset-with-group-lock, registry, (
+    headings: (h1: (below: defaults.headings.h1.below)),
+  ))
+    .headings
+    .h1,
+  defaults.headings.h1 + (size: 16pt),
+)
+#fails-with(
+  () => resolve-options(preset-with-group-lock, registry, (
+    headings: (h1: (below: 7pt)),
+  )),
+  "headings.h1",
+  "Use a fixed chapter title style",
+)
+#fails-with(
+  () => resolve-options(locked-preset, registry, (
+    footer: (text: (fill: blue)),
+  )),
+  "footer.text.fill",
+)
+#fails-with(
+  () => resolve-options(locked-preset, registry, (labels: (figure: "Figure"))),
+  "labels.figure",
+)
+#assert.eq(
+  resolve-options(locked-preset, registry, (
+    labels: (figure: "Fig.", table: "Table"),
+  )).labels,
+  (figure: "Fig.", table: "Table"),
+)
+#fails-with(
+  () => resolve-options(locked-preset, registry, (code: (zebraw: false))),
+  "code.zebraw.lang",
+)
+#fails-with(
+  () => resolve-options(
+    preset-fixture
+      + (
+        locks: (
+          "headings.h1.below": (
+            reason: "Use a fixed space below headings",
+            page: 11,
+          ),
+        ),
+      ),
+    registry,
+    (:),
+  ),
+  "headings.h1.below",
+  "has no value in preset options",
+)
+#fails-with(
+  () => resolve-options(
+    preset-fixture + (locks: (paper: (reason: "Use A5 paper"))),
+    registry,
+    (:),
+  ),
+  "requires a `reason` string and a `page` number",
+)
+#fails-with(
+  () => resolve-options(preset-fixture + (option: (:)), registry, (:)),
+  "example-ft-2025",
+  "unknown key `option`",
+)
+#fails-with(
+  () => resolve-options(
+    preset-fixture + (options: (title: [Title])),
+    registry,
+    (:),
+  ),
+  "example-ft-2025",
+  "unknown option `title`",
+)
+#fails-with(
+  () => resolve-options(
+    preset-fixture
+      + (
+        options: (headings: (h1: (sise: 16pt))),
+      ),
+    registry,
+    (:),
+  ),
+  "example-ft-2025",
+  "unknown option `headings.h1.sise`",
+)
+#let meta-without-status = preset-fixture.meta
+#let _ = meta-without-status.remove("status")
+#fails-with(
+  () => resolve-options(
+    "example-ft-2025",
+    (
+      "example-ft-2025": preset-fixture + (meta: meta-without-status),
+    ),
+    (:),
+  ),
+  "example-ft-2025",
+  "meta.status",
+)
+#fails-with(
+  () => resolve-options(
+    preset-fixture
+      + (
+        meta: preset-fixture.meta + (min-version: "1000.0.0"),
+      ),
+    registry,
+    (:),
+  ),
+  "requires Jilid 1000.0.0",
+  "Installed version is " + installed-version,
+)
+
+#show: jilid.with(preset: preset-fixture, margin: auto)
+
+= Example

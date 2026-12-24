@@ -17,13 +17,14 @@ gh := require("gh")
 TYP_PATHS := (
     "lib.typ " +
     "src " +
+    "presets " +
     "tests " +
     "template " +
     "docs"
 )
 
 # Ship only these paths and docs linked from README.md.
-PACKAGE_FILES := "LICENSE README.md typst.toml thumbnail.png lib.typ src template"
+PACKAGE_FILES := "LICENSE README.md typst.toml thumbnail.png lib.typ src presets template"
 
 # A sparse checkout of https://github.com/typst/packages.
 PACKAGES := env("JILID_PACKAGES", "../typst-packages")
@@ -238,6 +239,7 @@ package:
 # Run every check: format, lint, docs and tests
 [group("checks")]
 @full-check:
+    just _run-with-status presets-check
     just _run-with-status fmt-check
     just _run-with-status lint
     just _run-with-status docs-check
@@ -246,6 +248,55 @@ package:
     echo "All checks passed."
 alias check := full-check
 alias fc := full-check
+
+# regenerate presets/mod.typ from bundled preset files.
+[script("bash")]
+presets mode="write":
+    set -euo pipefail
+    export LC_ALL=C
+    shopt -s nullglob
+    generate_registry() {
+      local src name i=0
+      local -a names=()
+      printf '%s\n' '// regenerate with `just presets`. This recipe overwrites manual edits.'
+      for src in presets/*.typ; do
+        name=${src#presets/}
+        name=${name%.typ}
+        [[ "$name" == mod ]] && continue
+        if ! [[ "$name" =~ ^[a-z0-9]+(-[a-z0-9]+)*-[0-9]{4}$ ]]; then
+          echo "error: invalid preset filename $src" >&2
+          return 1
+        fi
+        printf '#import "%s.typ": preset as preset-%s\n' "$name" "$i"
+        names+=("$name")
+        i=$((i + 1))
+      done
+      if (( i == 0 )); then
+        printf '%s\n' '#let registry = (:)'
+      else
+        printf '\n#let registry = (\n'
+        for i in "${!names[@]}"; do
+          printf '  "%s": preset-%s,\n' "${names[i]}" "$i"
+        done
+        printf ')\n'
+      fi
+    }
+    registry=$(generate_registry | typstyle)
+    if [[ {{ quote(mode) }} == check ]]; then
+      if ! printf '%s\n' "$registry" | diff -u presets/mod.typ -; then
+        echo 'error: run just presets to update presets/mod.typ' >&2
+        exit 1
+      fi
+    elif [[ {{ quote(mode) }} == write ]]; then
+      printf '%s\n' "$registry" > presets/mod.typ
+    else
+      echo 'error: use just presets or just presets-check' >&2
+      exit 1
+    fi
+
+[private]
+@presets-check:
+    just presets check
 
 # Lint specifications under docs/specscore
 [group("checks")]
@@ -334,14 +385,13 @@ new-test name:
     just {{ recipe }} {{ args }}
     echo "✓ {{ recipe }}"
 
-# tinymist skips tests/errors.
-# That test uses `catch` from the tytanic test library, and `tt` compiles it.
+# only tytanic provides `catch` for compile-only tests.
 [script("bash")]
 _lint:
     set -euo pipefail
     status=0
     for f in tests/*/test.typ; do
-      [ "$f" = tests/errors/test.typ ] && continue
+      case "$f" in tests/errors/test.typ|tests/presets/test.typ) continue ;; esac
       out=$(tinymist lint --root . "$f" 2>&1 | grep -E '^(warning|error)' -A4 || true)
       if [ -n "$out" ]; then echo "$f:"; echo "$out"; status=1; fi
     done

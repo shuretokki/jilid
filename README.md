@@ -171,7 +171,7 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
   description: A [paper size string].
 
 - `margin`\
-  type: [str], [length] or [dictionary]\
+  type: [str], [length], [dictionary] or [auto]\
   default: `"digital"`\
   description: `"print"` has 4 cm on the left and 3 cm elsewhere, for bound copies. `"digital"` has 1 inch all round. Any [page margin] value also works.
 
@@ -179,6 +179,61 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
   type: [bool] or [auto]\
   default: `auto`\
   description: `auto` shows the cover when `title` is set.
+
+### Select a preset
+
+- `preset` defaults to `none`. Pass a bundled name or a local dictionary.
+  This release has an empty bundled registry.
+- `unlock` defaults to `()`. To change a locked option, list its path in
+  `unlock`, such as `unlock: ("paper",)`. Each path must match a preset lock.
+
+A bundled name has a four-digit guide year, as in `example-ft-2025`. A name
+without its year picks its newest year in your installed Jilid version. Use
+a full name for final documents because upgrades can add newer guides.
+
+Jilid starts with its defaults, applies your preset, then applies arguments
+you pass. Option groups and labels merge by key. Explicit defaults such as
+`margin: "digital"` still override preset values. Use `margin: auto` for
+Typst's automatic margin. `university` and `faculty` supply cover text.
+
+#### Use a local preset
+
+Save a dictionary as `layout.typ`. For example, this preset sets A4 paper
+and a chapter title size of 14 pt.
+
+```typ
+#let preset = (
+  meta: (
+    name: "my-layout",
+    guide-url: none,
+    guide-year: none,
+    contributor: "Your name",
+    min-version: "0.2.0",
+  ),
+  options: (paper: "a4", headings: (h1: (size: 14pt))),
+  locks: (:),
+)
+```
+
+Import this dictionary in your report and pass it to `jilid`.
+
+```typ
+#import "@preview/jilid:0.2.0": jilid
+#import "layout.typ": preset
+
+#show: jilid.with(preset: preset)
+
+= Pendahuluan
+```
+
+Jilid treats local presets as unofficial. Use `meta.min-version` to specify
+which Jilid version your preset requires. Presets can set `lang`, `paper`,
+`margin`, `university`, `faculty`, `labels`, and any option group. Set report
+details such as `title`, `students`, or `logo` in your report.
+
+To lock a setting, set its value in `options` and add its path to `locks`.
+For example, use `"headings.h1.size": (reason: "Chapter titles use 14 pt", page: 11)`.
+Jilid reports this reason and guide page if an override changes that value.
 
 ### `cover`
 

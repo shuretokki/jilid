@@ -220,28 +220,40 @@
   digital: 1in,
 )
 
-// Put the options of the user over the defaults, in nested groups too.
-// `path` is the option name that errors show.
-#let merge(base, user, path: "") = {
+/// Apply overrides to a base configuration.
+///
+/// - base: Values to keep when no override applies.
+/// - user: Overrides from a preset or document.
+/// - schema: Defaults that define which options merge by key.
+/// - path: Parent option path. Use an empty path for a top-level merge.
+/// - source: Optional label for errors.
+///
+/// Returns merged option groups.
+#let merge(base, user, schema: defaults, path: "", source: none) = {
   let out = base
+  let prefix = if source == none { "jilid: " } else {
+    "jilid: " + source + ": "
+  }
   for (key, value) in user {
     let name = if path == "" { key } else { path + "." + key }
     assert(
-      key in base,
-      message: "jilid: unknown option `"
+      key in schema,
+      message: prefix
+        + "unknown option `"
         + name
         + "`. Valid options here: "
-        + base.keys().map(k => "`" + k + "`").join(", ")
+        + schema.keys().map(k => "`" + k + "`").join(", ")
         + ".",
     )
-    let default = base.at(key)
+    let default = schema.at(key)
     if type(default) == dictionary {
       let example = if name in text-styles { "size" } else {
         default.keys().first()
       }
       assert(
         type(value) == dictionary,
-        message: "jilid: option `"
+        message: prefix
+          + "option `"
           + name
           + "` expects a dictionary, e.g. `"
           + name
@@ -249,18 +261,17 @@
           + example
           + ": ...)`.",
       )
-      out.insert(
-        key,
-        if name in text-styles { default + value } else {
-          merge(default, value, path: name)
-        },
-      )
+      let prior = base.at(key)
+      out.insert(key, if name in text-styles { prior + value } else {
+        merge(prior, value, schema: default, path: name, source: source)
+      })
     } else {
       if name in rules {
         let rule = rules.at(name)
         assert(
           (rule.check)(value),
-          message: "jilid: option `"
+          message: prefix
+            + "option `"
             + name
             + "` "
             + rule.message

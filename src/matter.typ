@@ -135,7 +135,7 @@
   )) <jilid-matter>]
 }
 
-// jilid 0.2 renamed this function to `appendix`.
+/// Report an error that directs callers to `appendix`.
 #let appendices(..args) = panic(
   "jilid: `appendices` is `appendix(title: [..])[..]` since 0.2, one call per appendix. See \"Migrating from 0.1\" in the README.",
 )

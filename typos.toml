@@ -1,0 +1,23 @@
+[default]
+locale = "en"
+extend-ignore-re = [
+  '''\b(?:Kata Pengantar|Daftar (?:Isi|Tabel|Gambar|Kode|Lampiran)|Laporan (?:Akhir|Kerja Praktik|Praktikum)|Mata Kuliah|Mitra Kolaborator|Nama (?:Dosen|Mahasiswa|Mata Kuliah|Mitra)|Dosen (?:Pengampu|Pembimbing)|Teknik Informatika|Universitas Negeri|Data Pengujian|Disusun oleh|Puji syukur|Daftar pertanyaan|Bab II Tinjauan Pustaka)\b''',
+  '''\b(?:DAFTAR (?:ISI|TABEL|GAMBAR|KODE|LAMPIRAN|PUSTAKA)|FAKULTAS(?: TEKNIK)?|JURUSAN|PROGRAM STUDI|LAMPIRAN(?:-LAMPIRAN)?|BAGIAN|GAMBAR|KODE|NIP|NIM|BAB)\b''',
+  '''\b(?:Abstrak|abstrak|Bagian|Daftar|Dosen|Gambar|Gbr|Halaman|halaman|Januari|Judul|Kode|Kota|Kuesioner|kuesioner|Lampiran|Laporan|Lihat|Mahasiswa|Mengetahui|Mitra|Oleh|Pendahuluan|Persamaan|Satu|Skripsi|Tabel|Teknik)\b''',
+]
+
+[default.extend-words]
+jilid = "jilid"
+specscore = "specscore"
+tinymist = "tinymist"
+typstyle = "typstyle"
+tytanic = "tytanic"
+zebraw = "zebraw"
+
+[type.typst]
+extend-glob = ["*.typ"]
+check-filename = false
+extend-ignore-re = [
+  '''(?m)^[\t ]*(?:[^/\s].*|/[^/].*)$''',
+  '''`sections\.mian`''',
+]

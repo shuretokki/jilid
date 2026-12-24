@@ -36,7 +36,7 @@ Typst creates a directory with the starter files.
 New projects include a sample show rule that calls `jilid`. In an existing
 project, add the following show rule to the top of your file.
 
-```typ
+```typ no-run
 #import "@preview/jilid:0.2.0": jilid, frontmatter, appendix
 
 #show: jilid.with(
@@ -74,6 +74,8 @@ ask for Times New Roman. Install it locally or upload the font files to your
 web app project. Then set the font as shown below.
 
 ```typ
+#import "@preview/jilid:0.2.0": jilid
+
 #show: jilid.with(text: (font: "Times New Roman"))
 ```
 
@@ -218,7 +220,7 @@ and a chapter title size of 14 pt.
 
 Import this dictionary in your report and pass it to `jilid`.
 
-```typ
+```typ no-run
 #import "@preview/jilid:0.2.0": jilid
 #import "layout.typ": preset
 
@@ -300,6 +302,8 @@ or `above` gaps, or increase student columns.
 In your show rule, set `cover` to move your kind above your title and style individual blocks.
 
 ```typ
+#import "@preview/jilid:0.2.0": jilid
+
 #show: jilid.with(
   title: [Judul Laporan],
   kind: [Laporan],

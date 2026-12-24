@@ -325,8 +325,14 @@ alias fmt := fmt-write
 docs-check:
     set -euo pipefail
     status=0
-    # Each line of the list is a group and a key, such as "cover top".
-    keys=$(typst eval --root . 'import "/src/config.typ": defaults; defaults.pairs().map(((g, d)) => d.keys().map(k => g + " " + k).join("\n")).join("\n")' \
+    keys=$(typst eval --root . '
+      import "/src/config.typ": defaults
+      let paths(d, base: "") = d.pairs().map(((key, val)) => {
+        let path = base + key
+        (path,) + if type(val) == dictionary { paths(val, base: path + ".") } else { () }
+      }).flatten()
+      defaults.pairs().map(((g, d)) => paths(d).map(p => g + " " + p)).flatten().join("\n")
+    ' \
       | sed -e 's/^"//' -e 's/"$//' -e 's/\\n/\n/g')
     for group in $(cut -d' ' -f1 <<<"$keys" | sort -u); do
       # Read each option group up to its next heading.
@@ -336,13 +342,21 @@ docs-check:
         status=1
         continue
       fi
-      # Read option names from list item labels.
-      listed=$(grep -E '^- `' <<<"$section" | grep -oE '`[a-z0-9-]+`' | tr -d '`' | sort -u)
+      listed=$(awk '/^- `/ {
+        line = substr($0, 3)
+        while (match(line, /^`[a-z0-9.-]+`/)) {
+          print substr(line, 2, RLENGTH - 2)
+          line = substr(line, RLENGTH + 1)
+          if (line !~ /^, /) break
+          line = substr(line, 3)
+        }
+      }' <<<"$section" | sort -u)
       for key in $(awk -v g="$group" '$1 == g { print $2 }' <<<"$keys"); do
-        grep -qx "$key" <<<"$listed" || { echo "README.md: \`$group.$key\` is missing"; status=1; }
+        # one list item can cover a setting that several blocks share, such as `size`.
+        grep -Fqx -e "$key" -e "${key##*.}" <<<"$listed" || { echo "README.md: \`$group.$key\` is missing"; status=1; }
       done
       for key in $listed; do
-        awk -v g="$group" -v k="$key" '$1 == g && $2 == k { found = 1 } END { exit !found }' <<<"$keys" \
+        awk -v g="$group" -v k="$key" '$1 == g && ($2 == k || $2 ~ ("[.]" k "$")) { found = 1 } END { exit !found }' <<<"$keys" \
           || { echo "README.md: \`$group.$key\` is not an option"; status=1; }
       done
     done

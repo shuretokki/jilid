@@ -1,6 +1,12 @@
-#import "state.typ": footer-text
+#import "state.typ": footer-text, signature-depth
 
 #import "utils.typ": filled
+
+#let in-signature(body) = {
+  signature-depth.update(n => n + 1)
+  body
+  signature-depth.update(n => n - 1)
+}
 
 /// A signature block, with a role, space to sign, a name and an ID.
 ///
@@ -41,7 +47,7 @@
   underline-name: false,
   /// The horizontal alignment of the block.
   alignment: center,
-) = block(width: 100%, breakable: false, {
+) = block(width: 100%, breakable: false, in-signature({
   set align(alignment)
   set par(first-line-indent: 0pt, justify: false)
   if filled(role) { role }
@@ -59,7 +65,7 @@
     ) [#id-label #id] else [#id],
   )
   lines.join(linebreak())
-})
+}))
 
 /// Signature blocks in rows, under a header that spans the full width.
 ///
@@ -116,7 +122,7 @@
       first
     }))
   }
-  stack(spacing: gutter, ..rows)
+  in-signature(stack(spacing: gutter, ..rows))
 }
 
 /// Changes the footer text from this page on.

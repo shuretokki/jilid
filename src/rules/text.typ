@@ -1,6 +1,5 @@
 #import "../utils.typ": styled
 
-// Rules for the font, the language, links and table cells.
 #let text-rules(cfg, body) = {
   let style = cfg.text
   if style.font == auto { let _ = style.remove("font") }
@@ -18,12 +17,6 @@
     } else {
       it
     }
-  }
-
-  show table.cell: it => {
-    set text(size: cfg.typography.table-size)
-    set par(justify: false, leading: 0.5em, first-line-indent: 0pt)
-    it
   }
 
   body

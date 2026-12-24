@@ -28,9 +28,9 @@
   bibliography: bibliography("refs.bib", style: "ieee"),
   // section: (numbering: "A."),
   // subsection: (numbering: "1."),
-  numbering: (
-    position: "top",
-  ),
+  page-numbers: (body: top + right),
+  footer: (right: [Laporan Praktikum]),
+  table: (header: (fill: luma(235), weight: "bold")),
 )
 
 #frontmatter(title: [Contoh Lembar Pengesahan])[
@@ -116,7 +116,7 @@ $ overline(t) = 1 / n sum_(i=1)^n t_i $ <persamaan-tunggu>
 #figure(
   table(
     columns: 3,
-    [*Peneliti*], [*Metode*], [*Hasil*],
+    table.header([Peneliti], [Metode], [Hasil]),
     [Peneliti A], [Waterfall], [Aplikasi desktop],
     [Peneliti B], [Scrum], [Aplikasi web],
     [Peneliti C], [Prototipe], [Aplikasi seluler],

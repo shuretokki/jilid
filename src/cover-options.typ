@@ -128,20 +128,37 @@
   message: "must be auto, none, a string or content",
 )
 #let cover-id-position-rule = one-of("right", "below")
-#let check-cover-order(order, prefix) = {
-  let choices = ". Valid block names: " + cover-order.map(repr).join(", ") + "."
-  let msg = prefix + "option `cover.order` "
+/// Check an option that controls display order.
+///
+/// - order: Entries to check for unknown or repeated names.
+/// - path: Option path to show in errors.
+/// - names: Permitted names in display order.
+/// - prefix: Prefix for error messages.
+/// - item-name: Name for one entry in error messages.
+/// - allow-content: Accept content entries in addition to names.
+#let check-order(
+  order,
+  path,
+  names,
+  prefix,
+  item-name,
+  allow-content: false,
+) = {
+  let choices = (
+    ". Valid " + item-name + " names: " + names.map(repr).join(", ") + "."
+  )
+  let msg = prefix + "option `" + path + "` "
   assert(type(order) == array, message: msg + "must be an array" + choices)
   let seen = ()
   for item in order {
-    if type(item) == content { continue }
+    if allow-content and type(item) == content { continue }
     assert(
-      item in cover-order,
-      message: msg + "has unknown block " + repr(item) + choices,
+      item in names,
+      message: msg + "has unknown " + item-name + " " + repr(item) + choices,
     )
     assert(
       item not in seen,
-      message: msg + "repeats block " + repr(item) + choices,
+      message: msg + "repeats " + item-name + " " + repr(item) + choices,
     )
     seen.push(item)
   }

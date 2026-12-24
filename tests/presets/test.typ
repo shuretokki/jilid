@@ -19,8 +19,11 @@
     university: [Example],
     faculty: [Engineering],
     chapter: (size: 16pt),
-    footer: (text: (size: 11pt, fill: gray)),
-    labels: (figure: "Fig.", table: "Tab."),
+    footer: (size: 11pt, fill: gray),
+    figure: (label: "Fig."),
+    table: (label: "Tab."),
+    page-numbers: (body: top + right),
+    outlines: (contents: (depth: 4)),
     code: (zebraw: (lang: false)),
   ),
   locks: (:),
@@ -40,9 +43,14 @@
       locks: (
         paper: (reason: "Use A5 paper", page: 27),
         "chapter.size": (reason: "Use 16 pt for chapter titles", page: 11),
-        "footer.text.fill": (reason: "Use gray footer text", page: 12),
-        "labels.figure": (reason: "Use an abbreviated figure label", page: 13),
+        "footer.fill": (reason: "Use gray footer text", page: 12),
+        "figure.label": (reason: "Use an abbreviated figure label", page: 13),
         "code.zebraw.lang": (reason: "Hide code language names", page: 14),
+        "page-numbers.body": (
+          reason: "Use a header number in chapters",
+          page: 15,
+        ),
+        "outlines.contents.depth": (reason: "List four levels", page: 16),
       ),
     )
 )
@@ -76,8 +84,8 @@
 
 #let resolved = resolve-options("example-ft", registry, (
   chapter: (below: 9pt),
-  footer: (text: (weight: "regular")),
-  labels: (figure: "Figure"),
+  footer: (weight: "regular"),
+  figure: (label: "Figure"),
   code: (zebraw: false),
 ))
 #assert.eq(
@@ -85,8 +93,14 @@
   defaults.chapter + (size: 16pt, below: 9pt),
 )
 #assert.eq(resolved.section, defaults.section)
-#assert.eq(resolved.footer.text, (size: 11pt, weight: "regular", fill: gray))
-#assert.eq(resolved.labels, (figure: "Figure", table: "Tab."))
+#assert.eq(
+  resolved.footer,
+  defaults.footer + (size: 11pt, weight: "regular", fill: gray),
+)
+#assert.eq(resolved.figure.label, "Figure")
+#assert.eq(resolved.table.label, "Tab.")
+#assert.eq(resolved.page-numbers.body, top + right)
+#assert.eq(resolved.outlines.contents.depth, 4)
 #assert.eq(resolved.code.zebraw, false)
 #assert.eq(
   resolve-options(none, registry, (cover: (title: (size: 14pt)))).cover,
@@ -121,6 +135,46 @@
 #fails-with(
   () => jilid(preset: cover-preset, cover: (order: ("students",)), []),
   "locks `cover.order`",
+)
+#fails-with(
+  () => jilid(preset: cover-preset, cover: none, []),
+  "locks `cover.title.size`",
+)
+#assert.eq(
+  resolve-options(cover-preset, registry, (cover: none), unlock: (
+    "cover.title.size",
+    "cover.order",
+  )).cover,
+  none,
+)
+#let hidden-cover = (
+  preset-fixture
+    + (
+      options: (cover: none),
+      locks: (cover: (reason: "Omit cover", page: 10)),
+    )
+)
+#assert.eq(
+  resolve-options(hidden-cover, registry, (cover: defaults.cover)).cover,
+  none,
+)
+#fails-with(
+  () => resolve-options(hidden-cover, registry, (cover: (title: (size: 16pt)))),
+  "locks `cover`",
+)
+#assert.eq(
+  resolve-options(
+    hidden-cover,
+    registry,
+    (cover: (title: (size: 16pt))),
+    unlock: (
+      "cover",
+    ),
+  )
+    .cover
+    .title
+    .size,
+  16pt,
 )
 #assert.eq(
   resolve-options(
@@ -248,19 +302,34 @@
 )
 #fails-with(
   () => resolve-options(locked-preset, registry, (
-    footer: (text: (fill: blue)),
+    footer: (fill: blue),
   )),
-  "footer.text.fill",
+  "footer.fill",
 )
 #fails-with(
-  () => resolve-options(locked-preset, registry, (labels: (figure: "Figure"))),
-  "labels.figure",
+  () => resolve-options(locked-preset, registry, (figure: (label: "Figure"))),
+  "figure.label",
 )
 #assert.eq(
   resolve-options(locked-preset, registry, (
-    labels: (figure: "Fig.", table: "Table"),
-  )).labels,
-  (figure: "Fig.", table: "Table"),
+    figure: (label: "Fig."),
+    table: (label: "Table"),
+  ))
+    .table
+    .label,
+  "Table",
+)
+#fails-with(
+  () => resolve-options(locked-preset, registry, (
+    page-numbers: (body: bottom + center),
+  )),
+  "page-numbers.body",
+)
+#fails-with(
+  () => resolve-options(locked-preset, registry, (
+    outlines: (contents: (depth: 3)),
+  )),
+  "outlines.contents.depth",
 )
 #fails-with(
   () => resolve-options(locked-preset, registry, (code: (zebraw: false))),

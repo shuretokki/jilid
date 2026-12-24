@@ -116,7 +116,14 @@
   year: ("institution", institution-gap-cm, text-line),
 )
 
-#let cover-entries(cover, info, lang) = {
+/// Prepare cover blocks before layout measures their height.
+///
+/// - cover: Options for cover blocks and their order.
+/// - info: Values to show on a cover.
+/// - lang: Language code for automatic cover labels.
+///
+/// Return visible blocks and paths for any missing labels.
+#let cover-layout(cover, info, lang) = {
   let entries = ()
   let missing = ()
   let previous-group = none
@@ -164,7 +171,7 @@
         if (
           key == "label" or value.any(p => visible(p.at("id", default: none)))
         ) {
-          if path not in labels { missing.push("`cover." + path + "`") }
+          if path not in labels { missing.push("cover." + path) }
           word = labels.at(path, default: none)
         } else { word = none }
       }
@@ -177,15 +184,7 @@
     previous-group = group
     gap = same-gap
   }
-  assert(
-    missing.len() == 0,
-    message: "jilid: cover labels for language "
-      + repr(lang)
-      + " need values for "
-      + missing.join(", ")
-      + ".",
-  )
-  entries
+  (entries: entries, missing: missing)
 }
 
 #let check-cover-height(excess) = assert(
@@ -228,11 +227,16 @@
   check-cover-height(least-excess)
 }
 
-#let cover-page(cfg) = {
+/// Render a cover on a single page.
+///
+/// - cfg: Resolved options and document information.
+/// - entries: Visible blocks from `cover-layout` for a standard cover.
+///
+/// Return a cover without a header, footer, or page number.
+#let cover-page(cfg, entries) = {
   let cover = cfg.cover
   let data = cfg.info
   let body = if cover.render == auto {
-    let entries = cover-entries(cover, data, cfg.lang)
     set par(justify: false, first-line-indent: 0pt)
     layout(size => fit-cover(entries, cover.students.columns, size))
   } else {
@@ -242,7 +246,7 @@
       body
     })
   }
-  page(numbering: none, footer: none)[
+  page(numbering: none, header: none, footer: none)[
     #section.update(sections.cover)
     #body
   ]

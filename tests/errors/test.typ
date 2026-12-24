@@ -3,8 +3,8 @@
 // Valid options that set only some keys compile.
 #import "/lib.typ": appendices, appendix, frontmatter, jilid, signatures
 #import "/src/config.typ": defaults
-#import "/src/labels.typ": resolve, strings
-#import "/src/pages/cover.typ": cover-entries, fit-cover
+#import "/src/labels.typ": resolve
+#import "/src/pages/cover.typ": cover-layout, fit-cover
 #import "/src/pages/outlines.typ": heading-prefix
 #import "/src/state.typ": sections
 #import "/src/utils.typ": heading-number, plain
@@ -42,17 +42,25 @@
   "`appendix.short-label`",
   "`appendix.group-title`",
   "`code.label`",
-  "`labels.figure`",
-  lang: "de",
-)
-#fails-with(
-  "cover labels for language",
+  "`figure.label`",
+  "`equation.label`",
+  "`table.label`",
+  "`page-numbers.label`",
+  "`outlines.contents.title`",
+  "`outlines.tables.title`",
+  "`outlines.figures.title`",
+  "`outlines.code.title`",
+  "`outlines.appendices.title`",
+  "`bibliography-title`",
   "`cover.course.label`",
   lang: "de",
   title: [Titel],
   course: [Kurs],
+  bibliography: bibliography("/tests/assets/refs.bib"),
 )
-#fails-with("unknown `labels` key `tittle`", labels: (tittle: [X]))
+#fails-with("`labels` was replaced", "`bibliography-title`", labels: (
+  tittle: [X],
+))
 #fails-with("`logo` must be content", logo: "x.png")
 #fails-with("`bibliography` must be content", bibliography: "refs.bib")
 #fails-with("(label, value) pair", cover-details: ([A], [B]))
@@ -66,13 +74,27 @@
 #fails-with("each entry of `students`", students: ("Budi",))
 #fails-with("`students` must be a list", students: "Budi")
 #fails-with("unknown option `footer.mode`", footer: (mode: "grid"))
-#fails-with("`numbering.back` must be one of", numbering: (back: "Body"))
+#fails-with("`page-numbers.appendix-count` must be one of", page-numbers: (
+  appendix-count: "Body",
+))
+#fails-with("`page-numbers.body` must be", page-numbers: (body: left + horizon))
+#fails-with("`table.breakable` must be one of", table: (breakable: "yes"))
+#fails-with("unknown option `table.header.fil`", "`fill`", table: (
+  header: (fil: red),
+))
 #fails-with(
-  "`outlines.toc-indent` must be \"title\", auto or a length",
-  outlines: (
-    toc-indent: "left",
-  ),
+  "`outlines.contents.indent` must be \"title\", auto or a length",
+  outlines: (contents: (indent: "left")),
 )
+#fails-with("`outlines.order` has unknown list", "Valid list names", outlines: (
+  order: ("toc",),
+))
+#fails-with("`outlines.order` repeats list", outlines: (
+  order: ("code", "code"),
+))
+#fails-with("unknown option `outlines.contents.titel`", "`title`", outlines: (
+  contents: (titel: [X]),
+))
 #fails-with("`outlines.align-titles` must be one of", outlines: (
   align-titles: "page",
 ))
@@ -110,8 +132,11 @@
 #fails-with("`cover.render` must be auto or a function", cover: (render: [x]))
 #for (path, replacement) in replaced-options {
   let keys = path.split(".")
+  let old = if (
+    path in ("outlines.tables", "outlines.figures", "outlines.appendices")
+  ) { false }
   let val = if keys.len() == 1 { none } else {
-    ((keys.last(), none),).to-dict()
+    ((keys.last(), old),).to-dict()
   }
   let args = ((keys.first(), val),).to-dict()
   fails-with("`" + path + "` was replaced", replacement, ..args)
@@ -121,11 +146,11 @@
   institution-order: ("year",),
 ))
 #fails-with("use `cover.students.label`", labels: (students: [By]))
+#fails-with("`include-cover` was replaced", "`title: []`", include-cover: true)
 #let msg = catch(() => signatures(headr: [x]))
 #assert(
   msg != none and msg.contains("unknown argument(s) for `signatures`: `headr`"),
 )
-#fails-with("`labels.toc` takes the text itself", labels: (toc: (id: [ISI])))
 #let msg = catch(() => frontmatter[= Kata Pengantar])
 #assert(
   msg != none and msg.contains("use `title:` instead of `=` in `frontmatter`"),
@@ -156,7 +181,7 @@
 
 // Valid options that set only some keys must not stop with an error.
 #assert.eq(catch(() => jilid(chapter: (size: 14pt, tracking: 0.5pt), [])), none)
-#assert.eq(catch(() => jilid(labels: (toc: [ISI]), [])), none)
+#assert.eq(catch(() => jilid(outlines: (contents: (title: [ISI])), [])), none)
 #assert.eq(catch(() => jilid(students: (name: [Budi *S*], id: "1"), [])), none)
 #assert.eq(catch(() => jilid(lecturers: (name: "Dosen"), [])), none)
 #assert.eq(
@@ -166,7 +191,16 @@
     section: (label: "Abschnitt"),
     appendix: (label: "Anhang", short-label: "A", group-title: "Anhänge"),
     code: (label: none),
-    labels: strings.pairs().map(((key, entry)) => (key, entry.en)).to-dict(),
+    figure: (label: "Abbildung"),
+    equation: (label: "Gleichung"),
+    table: (label: "Tabelle"),
+    page-numbers: (label: "Seite", front-numbering: n => text(str(n))),
+    outlines: (order: ("contents",), contents: (title: [Inhalt])),
+    bibliography: bibliography("/tests/assets/refs.bib"),
+    bibliography-title: [Literatur],
+    title: [Titel],
+    course: [Kurs],
+    cover: (course: (label: [Kurs])),
     [],
   )),
   none,
@@ -188,27 +222,34 @@
   year: [2000],
 )
 #let order = ("kind", "logo", "cover-details", [Own text], "title")
-#let entries = cover-entries(defaults.cover + (order: order), cover-data, "de")
+#let entries = cover-layout(
+  defaults.cover + (order: order),
+  cover-data,
+  "de",
+).entries
 #assert.eq(entries.map(e => e.above), (2cm, 0.5cm, 0.5cm, 0.1cm))
 #assert.eq((entries.at(2).draw)(1), [Own text])
 #assert.eq(
-  cover-entries(
+  cover-layout(
     defaults.cover + (order: ("cover-details", "logo", "title")),
     cover-data + (cover-details: (([], []), (none, none))),
     "de",
-  ).map(e => e.above),
+  )
+    .entries
+    .map(e => e.above),
   (2cm,),
 )
-#assert-error(
-  () => cover-entries(defaults.cover, cover-data, "de"),
-  "cover labels for language",
-  "`cover.course.label`",
-  "`cover.lecturers.label`",
-  "`cover.students.label`",
-  "`cover.students.id-label`",
+#assert.eq(
+  cover-layout(defaults.cover, cover-data, "de").missing,
+  (
+    "cover.course.label",
+    "cover.lecturers.label",
+    "cover.students.label",
+    "cover.students.id-label",
+  ),
 )
 #assert.eq(
-  cover-entries(
+  cover-layout(
     defaults.cover
       + (
         order: ("course", "lecturers"),
@@ -217,7 +258,9 @@
       ),
     cover-data,
     "de",
-  ).len(),
+  )
+    .entries
+    .len(),
   2,
 )
 
@@ -246,8 +289,8 @@
   subsubsection: defaults.subsubsection
     + (numbering: (..nums) => nums.pos().map(str).join("/")),
 )
-#let heading-config = resolve(defaults + heading-options + (lang: "id"), (:))
-#let default-config = resolve(defaults + (lang: "id"), (:))
+#let heading-config = resolve(defaults + heading-options + (lang: "id"))
+#let default-config = resolve(defaults + (lang: "id"))
 #assert.eq(
   plain([#heading-number(default-config, sections.main, (2, 1, 3, 4, 5))]),
   "2.1.3.4.5.",
@@ -267,7 +310,7 @@
     section: (numbering: "A."),
     subsection: (numbering: "1."),
     subsubsection: heading-options.subsubsection,
-    outlines: (depth: 5),
+    outlines: (contents: (depth: 5)),
   )
 
   [

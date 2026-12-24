@@ -33,7 +33,7 @@
   caption: (
     render: it => strong[#it.supplement #it.number. #it.body],
   ),
-  outlines: (toc: false),
+  outlines: (order: ("tables", "figures", "code", "appendices")),
 )
 
 = Satu

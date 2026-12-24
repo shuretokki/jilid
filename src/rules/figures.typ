@@ -39,13 +39,19 @@
 
   set math.equation(
     numbering: n => [(#number(n))],
-    supplement: cfg.t.equation,
+    supplement: if cfg.equation.label == none { [] } else {
+      cfg.equation.label
+    },
     block: true,
   )
   show math.equation.where(block: true): set block(above: 1.5em, below: 2.5em)
 
-  show figure.where(kind: image): set figure(supplement: cfg.t.figure)
-  show figure.where(kind: table): set figure(supplement: cfg.t.table)
+  show figure.where(kind: image): set figure(
+    supplement: if cfg.figure.label == none { [] } else { cfg.figure.label },
+  )
+  show figure.where(kind: table): set figure(
+    supplement: if cfg.table.label == none { [] } else { cfg.table.label },
+  )
   show figure.where(kind: raw): set figure(
     supplement: if cfg.code.label == none { [] } else { cfg.code.label },
   )

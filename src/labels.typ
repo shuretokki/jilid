@@ -22,74 +22,59 @@
 )
 
 #let strings = (
-  toc: (id: [DAFTAR ISI], en: [TABLE OF CONTENTS]),
-  lof: (id: [DAFTAR GAMBAR], en: [LIST OF FIGURES]),
-  lot: (id: [DAFTAR TABEL], en: [LIST OF TABLES]),
-  loc: (id: [DAFTAR KODE], en: [LIST OF CODES]),
-  appendix-list: (id: [DAFTAR LAMPIRAN], en: [LIST OF APPENDICES]),
-  bibliography: (id: [DAFTAR PUSTAKA], en: [BIBLIOGRAPHY]),
-  figure: (id: "Gambar", en: "Figure"),
-  table: (id: "Tabel", en: "Table"),
-  equation: (id: "Persamaan", en: "Equation"),
-  page: (id: "halaman", en: "page"),
+  "chapter.label": (id: "BAB", en: "CHAPTER"),
+  "section.label": (id: "Bagian", en: "Section"),
+  "appendix.label": (id: "Lampiran", en: "Appendix"),
+  "appendix.short-label": (id: "L", en: "A"),
+  "appendix.group-title": (id: [LAMPIRAN-LAMPIRAN], en: [APPENDICES]),
+  "code.label": (id: "Kode", en: "Code"),
+  "figure.label": (id: "Gambar", en: "Figure"),
+  "equation.label": (id: "Persamaan", en: "Equation"),
+  "table.label": (id: "Tabel", en: "Table"),
+  "page-numbers.label": (id: "halaman", en: "page"),
+  "outlines.contents.title": (id: [DAFTAR ISI], en: [TABLE OF CONTENTS]),
+  "outlines.tables.title": (id: [DAFTAR TABEL], en: [LIST OF TABLES]),
+  "outlines.figures.title": (id: [DAFTAR GAMBAR], en: [LIST OF FIGURES]),
+  "outlines.code.title": (id: [DAFTAR KODE], en: [LIST OF CODES]),
+  "outlines.appendices.title": (
+    id: [DAFTAR LAMPIRAN],
+    en: [LIST OF APPENDICES],
+  ),
+  bibliography-title: (id: [DAFTAR PUSTAKA], en: [BIBLIOGRAPHY]),
 )
 
-#let group-labels = (
-  id: (
-    "chapter.label": "BAB",
-    "section.label": "Bagian",
-    "appendix.label": "Lampiran",
-    "appendix.short-label": "L",
-    "appendix.group-title": [LAMPIRAN-LAMPIRAN],
-    "code.label": "Kode",
-  ),
-  en: (
-    "chapter.label": "CHAPTER",
-    "section.label": "Section",
-    "appendix.label": "Appendix",
-    "appendix.short-label": "A",
-    "appendix.group-title": [APPENDICES],
-    "code.label": "Code",
-  ),
-)
-
-#let resolve(cfg, overrides) = {
+/// Fill automatic labels and titles for a document language.
+///
+/// - cfg: Merged options with a language code.
+/// - missing: Visible cover label paths that need values.
+/// - has-bibliography: Include a title when a bibliography is present.
+///
+/// Return options with resolved words, or report all missing paths in one error.
+#let resolve(cfg, missing: (), has-bibliography: false) = {
   let lang = cfg.lang
-  let out = (:)
-  let missing = ()
-  for (key, entry) in strings {
-    if lang in entry { out.insert(key, entry.at(lang)) } else {
-      if key not in overrides { missing.push("labels." + key) }
+  let apply(opts, keys, word) = {
+    let key = keys.first()
+    let val = opts.at(key, default: none)
+    if keys.len() == 1 {
+      if val != auto { return (opts, false) }
+      if word == auto { return (opts, true) }
+      opts.insert(key, word)
+      return (opts, false)
     }
+    let (child, need) = apply(val, keys.slice(1), word)
+    opts.insert(key, child)
+    (opts, need)
   }
-  for (key, value) in overrides {
-    assert(
-      key in strings,
-      message: "jilid: unknown `labels` key `"
-        + key
-        + "`. Valid keys: "
-        + strings.keys().map(k => "`" + k + "`").join(", ")
-        + ".",
-    )
-    assert(
-      type(value) != dictionary,
-      message: "jilid: `labels."
-        + key
-        + "` takes the text itself, e.g. `labels: ("
-        + key
-        + ": [..])`, not a dictionary of languages.",
-    )
-    out.insert(key, value)
-  }
-  let words = group-labels.at(lang, default: (:))
-  for path in group-labels.en.keys() {
-    let (group, key) = path.split(".")
-    let opts = cfg.at(group)
-    if opts.at(key) != auto { continue }
-    if path not in words { missing.push(path) } else {
-      opts.insert(key, words.at(path))
-      cfg.insert(group, opts)
+
+  for (path, words) in strings {
+    let keys = path.split(".")
+    if path == "bibliography-title" and not has-bibliography { continue }
+    if keys.first() == "outlines" and keys.at(1) not in cfg.outlines.order {
+      continue
     }
+    let (opts, need) = apply(cfg, keys, words.at(lang, default: auto))
+    cfg = opts
+    if need { missing.push(path) }
   }
   assert(
     missing.len() == 0,
@@ -99,5 +84,5 @@
       + missing.map(k => "`" + k + "`").join(", ")
       + ".",
   )
-  cfg + (t: out)
+  cfg
 }

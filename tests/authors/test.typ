@@ -22,7 +22,7 @@
   faculty: "Teknik",
   university: "Nama Universitas",
   year: "2026",
-  outlines: (toc: false),
+  outlines: (order: ("tables", "figures", "code", "appendices")),
 )
 
 = Satu

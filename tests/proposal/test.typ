@@ -12,7 +12,7 @@
   university: "Universitas XYZ",
   year: "2026",
   logo: image("/tests/assets/logo.svg"),
-  footer: (left: [Proposal Kerja Praktik 2026], text: (style: "italic")),
+  footer: (left: [Proposal Kerja Praktik 2026], style: "italic"),
   cover: (
     logo: (width: 5cm),
     title: (size: 12pt),
@@ -22,8 +22,8 @@
     students: (label: [*Penyusun*]),
   ),
   text: (size: 11pt),
-  typography: (table-size: 11pt),
-  labels: (figure: "Gbr."),
+  table: (size: 11pt),
+  figure: (label: "Gbr."),
   bibliography: bibliography(
     "/tests/assets/refs.bib",
     style: "harvard-cite-them-right",

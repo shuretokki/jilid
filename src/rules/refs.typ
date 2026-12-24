@@ -27,7 +27,10 @@
         let name = if supplement not in (none, auto) { supplement } else {
           el.body
         }
-        link(loc)[#name (#cfg.t.page #page-label(cfg, loc))]
+        let word = cfg.page-numbers.label
+        link(
+          loc,
+        )[#name (#if word not in (none, "", []) [#word ]#page-label(cfg, loc))]
       } else if el.level == 1 {
         link(loc, n)
       } else {

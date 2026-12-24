@@ -10,7 +10,7 @@
   university: "Nama Universitas",
   year: "2026",
   cover: (students: (columns: 2, id-pos: "below")),
-  outlines: (toc: false),
+  outlines: (order: ("tables", "figures", "code", "appendices")),
 )
 
 = Satu

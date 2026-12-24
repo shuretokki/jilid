@@ -119,7 +119,7 @@ A group left at its default SHALL NOT override or trip a preset.
 
 ### Errors
 
-Each replaced name SHALL stop with an error that states its replacement.
+Replaced names SHALL stop with one error that lists each of them with its replacement.
 An unknown setting SHALL stop with an error that lists valid settings for that group.
 
 ### Presets

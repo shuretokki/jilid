@@ -156,6 +156,17 @@
   let args = ((keys.first(), val),).to-dict()
   fails-with("`" + path + "` was replaced", replacement, ..args)
 }
+#fails-with(
+  "these options were replaced:",
+  "- `cover.kind-pos`: move `kind` in `cover.order`.",
+  "- `typography.font-family`: use `text.font`.",
+  "- `numbering.position`: use",
+  cover: (kind-pos: "bottom"),
+  typography: (font-family: "Times New Roman"),
+  numbering: (position: "top"),
+)
+#let msg = catch(() => jilid(typography: (font-family: "A"), []))
+#assert(msg != none and not msg.contains("- `typography`"))
 #fails-with("move `kind` in `cover.order`", cover: (kind-pos: "top"))
 #fails-with("use `cover.order` for all blocks", cover: (
   institution-order: ("year",),

@@ -87,6 +87,7 @@
   let prefix = if source == none { "jilid: " } else {
     "jilid: " + source + ": "
   }
+  let hits = ()
   for (path, replacement) in replaced-options {
     let keys = path.split(".")
     let opts = if keys.len() == 1 { options } else {
@@ -95,16 +96,20 @@
     let key = keys.last()
     if type(opts) != dictionary or key not in opts { continue }
     if path in outline-switches and type(opts.at(key)) != bool { continue }
-    assert(
-      false,
-      message: prefix
-        + "`"
-        + path
-        + "` was replaced. Please "
-        + replacement
-        + ".",
-    )
+    // a hit inside a group already tells what to do with that group.
+    if hits.any(((hit, _)) => hit.starts-with(path + ".")) { continue }
+    hits.push((path, replacement))
   }
+  if hits.len() == 0 { return }
+  let (path, replacement) = hits.first()
+  assert(false, message: prefix + if hits.len() == 1 {
+    "`" + path + "` was replaced. Please " + replacement + "."
+  } else {
+    "these options were replaced:"
+    for (path, replacement) in hits {
+      "\n- `" + path + "`: " + replacement + "."
+    }
+  })
 }
 
 // Turn one person or a list of people into a list.

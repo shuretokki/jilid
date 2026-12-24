@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest a new feature or a change to existing behavior.
+title: "FEATURE TITLE"
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the existing issues before you request a feature.
+        Replace the title above with a short summary of the request.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the feature. If it changes current behavior, describe that behavior too.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Explain which problem the feature solves and who benefits.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how it could work, if you have an idea.
+    validations:
+      required: false

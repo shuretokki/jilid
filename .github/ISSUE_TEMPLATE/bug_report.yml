@@ -1,0 +1,39 @@
+name: Bug report
+description: Report an error or unexpected behavior.
+title: "BUG TITLE"
+labels: ["bug"]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Search the existing issues before you report a bug.
+              Replace the title above with a short summary of the bug.
+    - type: input
+      id: version
+      attributes:
+          label: Version
+          description: Which version or commit do you use?
+      validations:
+          required: true
+    - type: textarea
+      id: description
+      attributes:
+          label: Describe the bug
+          description: Include a clear and concise description of what the issue is.
+      validations:
+          required: true
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to reproduce
+          description: Write a short numbered list that others can follow to see the same result.
+      validations:
+          required: true
+    - type: textarea
+      id: logs
+      attributes:
+          label: Logs
+          description: Paste relevant output or error messages.
+          render: shell
+      validations:
+          required: false

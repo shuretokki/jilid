@@ -629,9 +629,8 @@ Use this show rule to add “Halaman” before each footer number.
 ## Contributing
 
 Open a [GitHub issue](https://github.com/shuretokki/jilid/issues) to ask a question,
-report a bug, or request a campus rule. Pull requests are welcome. See the
-[contributor guide](https://github.com/shuretokki/jilid/blob/v0.2.0/CONTRIBUTING.md)
-for setup and checks.
+report a bug, or request a campus rule. Pull requests are welcome. In your
+checkout, see `.github/CONTRIBUTING.md` for setup and checks.
 
 ## License
 

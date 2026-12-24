@@ -170,4 +170,5 @@ Both presets ship in later changes.
 None at this time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+
+This document follows <https://specscore.md/feature-specification>.

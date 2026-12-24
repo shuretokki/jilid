@@ -12,4 +12,4 @@ printf '%s\n' \
   '' \
   '#lorem(20)' > "tests/$name/test.typ"
 echo "created tests/$name/test.typ"
-echo "next: edit it, then run just update $name"
+echo "next: edit it, then run just test-update $name"

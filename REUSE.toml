@@ -1,0 +1,98 @@
+version = 1
+
+[[annotations]]
+path = [".github/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+  "Tri Rianto Utomo",
+]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [".github/CODE_OF_CONDUCT.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Organization for Ethical Source"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [".gitattributes"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+  "2015-2026 Alexander Karatarakis",
+  "Tri Rianto Utomo",
+]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "AGENTS.md",
+  ".envrc",
+  ".editorconfig",
+  ".config/prek.yaml",
+  ".config/text/yamllint.yaml",
+  ".config/rumdl.toml",
+  ".config/security/gitleaks.toml",
+  ".config/text/lychee.toml",
+  ".github/workflows/**",
+  "flake.nix",
+  "nix/packages.nix",
+  "nix/pkgs/specscore.nix",
+  "nix/pkgs/just-shellcheck.nix",
+  "nix/pkgs/tytanic.nix",
+  "justfile",
+  ".config/mise.toml",
+  ".config/just/pm.just",
+  "knope.toml",
+  ".config/.copier.yml",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Tri Rianto Utomo"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "REUSE.toml",
+  ".config/text/typos.toml",
+  ".gitignore",
+  "flake.lock",
+  "version.txt",
+  ".config/mise.lock",
+  ".mise/locks/**",
+  ".beads/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Tri Rianto Utomo"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = [
+  "README.md",
+  "CHANGELOG.md",
+  "cliff.toml",
+  "lib.typ",
+  "typst.toml",
+  "thumbnail.png",
+  "src/**",
+  "tests/**",
+  "presets/**",
+  "scripts/**",
+  "docs/**",
+  "assets/**",
+  ".config/just/typst.just",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Tri Rianto Utomo"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["template/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Tri Rianto Utomo"
+SPDX-License-Identifier = "MIT-0"
+
+[[annotations]]
+path = ["LICENSE"]
+precedence = "override"
+SPDX-FileCopyrightText = "Tri Rianto Utomo"
+SPDX-License-Identifier = "MIT AND MIT-0"

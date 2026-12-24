@@ -1,3 +1,6 @@
+[files]
+extend-exclude = ["flake.lock", ".beads/", ".local/", "tests/", "template/", "docs/example.typ", "LICENSES/"]
+
 [default]
 locale = "en"
 extend-ignore-re = [

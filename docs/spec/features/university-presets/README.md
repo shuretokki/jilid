@@ -50,7 +50,7 @@ Each bundled preset SHALL live in `presets/<name>.typ` and export one `preset` d
 | `options` | Values shaped like `jilid` arguments |
 | `locks` | Option paths that a campus fixes, each with a reason and guide page |
 
-`options` MAY set `lang`, `paper`, `margin`, `university`, `faculty`, `labels`, and any option group.
+`options` MAY set `lang`, `paper`, `margin`, `university`, `faculty`, and any option group, including `references`.
 It SHALL NOT set titles, people, course details, `year`, `logo`, or `bibliography`.
 Any other key SHALL stop with an error that names its preset.
 
@@ -61,7 +61,7 @@ Published packages SHALL include `presets/`.
 ### Precedence
 
 Jilid SHALL apply its defaults, then preset options, then arguments that a user passes.
-Option groups and `labels` merge per key. Existing validation SHALL run on preset and user values.
+Option groups merge per key. Existing validation SHALL run on preset and user values.
 
 `lang`, `paper`, `margin`, `university`, and `faculty` SHALL default to one private marker that means "not set".
 Jilid SHALL NOT use `auto` for this purpose, because `margin: auto` already selects Typst's automatic margin.
@@ -83,8 +83,8 @@ locks: (
 
 A user value that differs from a locked value SHALL stop with an error.
 That error names its option, reason, guide page, and override.
-A user can override listed locks through `unlock`, for example `unlock: ("paper",)`.
-An `unlock` path that its preset does not lock SHALL stop with an error.
+A user can override listed locks through `override`, as in `override: ("paper",)`.
+An `override` path outside its preset's locks SHALL stop with an error.
 
 ### Local presets
 
@@ -143,7 +143,7 @@ Both presets ship in later changes.
 
 - **WHEN** a user changes a locked option.
 - **THEN** compilation stops with an error that names its option, reason, and guide page.
-- **AND** adding that option to `unlock` applies their value.
+- **AND** adding that option to `override` applies their value.
 
 ### Invalid preset
 

@@ -56,6 +56,10 @@
     supplement: if cfg.code.label == none { [] } else { cfg.code.label },
   )
 
+  let img = figure.where(kind: image)
+  show img: set block(above: cfg.figure.above) if cfg.figure.above != auto
+  show img: set block(below: cfg.figure.below) if cfg.figure.below != auto
+
   show figure.where(kind: table): it => {
     set figure.caption(position: top)
     set align(center)

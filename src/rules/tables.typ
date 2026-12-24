@@ -16,10 +16,18 @@
   if label == none { cell } else { [#cell#label] }
 }
 
-#let style-header(it, fill, style) = {
+#let style-table(it, fill, style, lines) = {
+  let change-stroke = lines != "all" and it.stroke == stroke()
+  if fill == none and style == (:) and not change-stroke { return it }
   let args = it.fields()
   let children = args.remove("children")
   let _ = args.remove("label", default: none)
+  if change-stroke {
+    args.stroke = if lines == "horizontal" { (x: none, y: stroke()) }
+  }
+  if fill == none and style == (:) {
+    return [#table(..args, ..children)#styled-table]
+  }
   if children.any(c => c.func() == table.header) {
     children = children.map(c => {
       if c.func() != table.header { return c }
@@ -36,7 +44,7 @@
     return [#table(..args, ..children)#styled-table]
   }
 
-  let out = if fill == none { it } else {
+  if fill != none {
     let prior = it.at("fill", default: table.fill)
     args.insert("fill", (x, y) => {
       if y == 0 { return fill }
@@ -47,8 +55,10 @@
       }
       prior
     })
-    [#table(..args, ..children)#styled-table]
   }
+  let out = if fill != none or change-stroke {
+    [#table(..args, ..children)#styled-table]
+  } else { it }
   show table.cell.where(y: 0): c => if style == (:) { c } else {
     styled(style, c)
   }
@@ -65,6 +75,9 @@
   let style = opts
   let _ = style.remove("label")
   let split = style.remove("breakable")
+  let lines = style.remove("lines")
+  let above = style.remove("above")
+  let below = style.remove("below")
   let header = style.remove("header")
   let fill = header.remove("fill")
   if header.weight == defaults.table.header.weight {
@@ -72,7 +85,10 @@
   }
   let base = (size: defaults.table.size)
 
-  show figure.where(kind: table): set block(breakable: true) if split
+  let fig = figure.where(kind: table)
+  show fig: set block(breakable: true) if split
+  show fig: set block(above: above) if above != auto
+  show fig: set block(below: below) if below != auto
   show table.cell: it => {
     set par(justify: false, leading: 0.5em, first-line-indent: 0pt)
     if style == base {
@@ -83,7 +99,7 @@
     }
   }
   show: it => {
-    if fill == none and header == (:) { return it }
+    if fill == none and header == (:) and lines == "all" { return it }
     show table: tbl => context {
       if (
         tbl.at("label", default: none) == styled-table
@@ -91,7 +107,7 @@
       ) {
         return tbl
       }
-      style-header(tbl, fill, header)
+      style-table(tbl, fill, header, lines)
     }
     it
   }

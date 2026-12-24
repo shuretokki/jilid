@@ -163,9 +163,6 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
   default: `none`\
   Pass a call to [`bibliography`][bibliography-fn], such as `bibliography("refs.bib", style: "apa")`.
 
-- `bibliography-title`\
-  Defaults to `auto` (DAFTAR PUSTAKA or BIBLIOGRAPHY). Use `none` to hide this title or supply your own text or content.
-
 - `lang`\
   type: [str]\
   default: `"id"`\
@@ -185,8 +182,8 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
 
 - `preset` defaults to `none`. Pass a bundled name or a local dictionary.
   This release has an empty bundled registry.
-- `unlock` defaults to `()`. To change a locked option, list its path in
-  `unlock`, such as `unlock: ("paper",)`. Each path must match a preset lock.
+- `override` defaults to `()`. To change a locked option, list its path in
+  `override`, such as `override: ("paper",)`. Each path must match a preset lock.
 
 A bundled name has a four-digit guide year, as in `example-ft-2025`. A name
 without its year picks its newest year in your installed Jilid version. Use
@@ -231,7 +228,7 @@ Import this dictionary in your report and pass it to `jilid`.
 
 Jilid treats local presets as unofficial. Use `meta.min-version` to specify
 which Jilid version your preset requires. Presets can set `lang`, `paper`,
-`margin`, `university`, `faculty`, `bibliography-title`, and any option group. Set report
+`margin`, `university`, `faculty`, and any option group. Set report
 details such as `title`, `students`, or `logo` in your report.
 
 To lock a setting, set its value in `options` and add its path to `locks`.
@@ -372,6 +369,9 @@ Groups that style text accept extra named [`text`][text] settings such as `track
   Defaults to `"body"`. Set `"front"` to continue front matter numbering in appendices.
 - `label`\
   Defaults to `auto` (halaman or page). Use `none` to omit this word in references.
+- `edge`\
+  Defaults to `auto`, which keeps standard header and footer placement. Use a length such as `2cm` to place a top number's upper edge or a bottom number's lower edge that far from its page edge.
+  Standard footer text sits above a bottom number. A custom `footer.render` controls its own layout.
 
 Use a top or bottom [alignment], such as `top + right` or `bottom + left`.
 Set a position to `none` to hide its page number. For example, `page-numbers: (body: bottom + right)` keeps opening numbers centered and other chapter page numbers at bottom right.
@@ -458,6 +458,9 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
   Set options for each list, for example `outlines: (contents: (title: [ISI]))`.
 - `contents.title`, `tables.title`, `figures.title`, `code.title`, `appendices.title`\
   Default to `auto`, which uses a built-in title. For Indonesian, these are DAFTAR ISI, DAFTAR TABEL, DAFTAR GAMBAR, DAFTAR KODE, and DAFTAR LAMPIRAN. Set `none` to show a list without its title.
+- `leading`, `spacing`\
+  Each list accepts both keys. `leading` sets space between lines within a row, and `spacing` sets space between rows.
+  Both default to `auto` and apply at every level in your contents list.
 - `contents.depth`\
   Defaults to `3` heading levels.
 - `contents.appendices`\
@@ -526,6 +529,8 @@ Use this show rule to add “Halaman” before each footer number.
 
 - `label`\
   Defaults to `auto` (Gambar or Figure) in captions, lists, and references. Use `none` to hide this word or supply your own, such as `figure: (label: "Gbr.")`.
+- `above`, `below`\
+  Set space around image figures. Both default to `auto`.
 
 ### `equation`
 
@@ -542,6 +547,18 @@ Use this show rule to add “Halaman” before each footer number.
   Defaults to `false`. Use `true` to let table figures span pages.
 - `header`, `header.fill`, `header.weight`\
   Style explicit `table.header` cells or use first-row cells in tables without an explicit header. Default values `(fill: none, weight: "regular")` keep existing styling.
+- `lines`\
+  Defaults to `"all"`. Use `"horizontal"` for horizontal cell borders or `"none"` to remove default borders.
+  A Typst `table` stroke takes precedence. Cover and signature tables keep their own borders.
+- `above`, `below`\
+  Set space around table figures. Both default to `auto`.
+
+### `references`
+
+- `title`\
+  Defaults to `auto` (DAFTAR PUSTAKA or BIBLIOGRAPHY). Use `none` to hide this title or supply your own text or content.
+- `leading`, `spacing`\
+  Set space between lines within an entry and space between entries, respectively. Both default to `auto`.
 
 ## Functions
 
@@ -611,10 +628,10 @@ Use this show rule to add “Halaman” before each footer number.
 | `footer.text` | Move its text styles directly into `footer`. |
 | `outlines.toc`, `outlines.tables`, `outlines.figures`, `outlines.codes`, `outlines.appendices` booleans | List visible names in `outlines.order`. Use `contents` for `toc` and `code` for `codes`. |
 | `outlines.depth`, `outlines.toc-appendices`, `outlines.h1`, `outlines.toc-indent` | `outlines.contents.depth`, `outlines.contents.appendices`, `outlines.contents.chapter`, `outlines.contents.indent` |
-| `labels` | Set `label` or `title` in each option group, or use `bibliography-title`. |
+| `labels` | Set `label` or `title` in each option group, including `references.title`. |
 | `labels.figure`, `labels.table`, `labels.equation`, `labels.page` | `figure.label`, `table.label`, `equation.label`, `page-numbers.label` |
 | `labels.toc`, `labels.lot`, `labels.lof`, `labels.loc`, `labels.appendix-list` | `outlines.contents.title`, `outlines.tables.title`, `outlines.figures.title`, `outlines.code.title`, `outlines.appendices.title` |
-| `labels.bibliography` | `bibliography-title` |
+| `labels.bibliography` | `references.title` |
 
 ## Migrating from 0.1
 

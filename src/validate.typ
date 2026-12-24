@@ -53,7 +53,7 @@
   "labels.lof": "use `outlines.figures.title`",
   "labels.loc": "use `outlines.code.title`",
   "labels.appendix-list": "use `outlines.appendices.title`",
-  "labels.bibliography": "use `bibliography-title`",
+  "labels.bibliography": "use `references.title`",
   "typography.table-size": "use `table.size`",
   "numbering.front": "use `page-numbers.front-numbering`",
   "numbering.back": "use `page-numbers.appendix-count`",
@@ -73,7 +73,7 @@
   "outlines.toc-indent": "use `outlines.contents.indent`",
   typography: "use `text`, `caption`, `link` and `table`",
   numbering: "use `page-numbers` for pages and set `numbering` in each heading or appendix group",
-  labels: "set `label` or `title` in each option group, or use `bibliography-title`",
+  labels: "set `label` or `title` in each option group, including `references.title`",
   include-cover: "use `cover: none` to hide a cover, omit `include-cover` for automatic display, or use `title: []` to show a cover without a title",
 )
 

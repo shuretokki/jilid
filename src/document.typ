@@ -8,6 +8,7 @@
 #import "rules/figures.typ": figure-rules
 #import "rules/tables.typ": table-rules
 #import "rules/refs.typ": ref-rules
+#import "pages/breaks.typ": opening-break
 #import "pages/cover.typ": cover-layout, cover-page
 #import "pages/footer.typ": page-footer, page-header
 #import "matter.typ": flow
@@ -133,6 +134,8 @@
   outlines: defaults.outlines,
   /// Set caption spacing and appearance.
   caption: defaults.caption,
+  /// Set footnote text size.
+  footnote: defaults.footnote,
   /// Set web link font, size, color, and underline.
   link: defaults.link,
   /// Set code block highlighting, labels, and text style.
@@ -178,6 +181,7 @@
       page-numbers: page-numbers,
       outlines: outlines,
       caption: caption,
+      footnote: footnote,
       link: link,
       code: code,
       ..extra-args.named(),
@@ -254,7 +258,7 @@
   body
 
   if bibliography != none {
-    pagebreak(weak: true)
+    opening-break(cfg)
     let refs = cfg.references
     if refs.title != none {
       heading(

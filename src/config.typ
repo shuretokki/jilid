@@ -71,6 +71,7 @@
     upper: false,
   ),
   caption: (size: 10pt, gap: 1em, render: auto),
+  footnote: (size: auto),
   link: (font: auto, size: 0.85em, fill: blue.darken(20%), underline: true),
   figure: (label: auto, above: auto, below: auto),
   equation: (label: auto),
@@ -105,10 +106,10 @@
       leading: auto,
       spacing: auto,
     ),
-    tables: (title: auto, leading: auto, spacing: auto),
-    figures: (title: auto, leading: auto, spacing: auto),
-    code: (title: auto, leading: auto, spacing: auto),
-    appendices: (title: auto, leading: auto, spacing: auto),
+    tables: (title: auto, min-items: 1, leading: auto, spacing: auto),
+    figures: (title: auto, min-items: 1, leading: auto, spacing: auto),
+    code: (title: auto, min-items: 1, leading: auto, spacing: auto),
+    appendices: (title: auto, min-items: 1, leading: auto, spacing: auto),
     leader: ".",
     align-titles: "each",
   ),
@@ -137,6 +138,10 @@
   check: v => v == auto or type(v) == length,
   message: "must be auto or a length",
 )
+#let positive-integer = (
+  check: v => type(v) == int and v >= 1,
+  message: "must be a positive integer",
+)
 #let rules = (
   ..cover-rules,
   "cover.logo.width": (
@@ -153,6 +158,10 @@
   "footer.line": one-of(true, false),
   "footer.render": hook,
   "caption.render": hook,
+  "footnote.size": (
+    check: v => v == auto or (type(v) == length and v.em == 0),
+    message: "must be auto or a size without em, e.g. `10pt`",
+  ),
   "chapter.label": cover-label-rule,
   "section.label": cover-label-rule,
   "appendix.label": cover-label-rule,
@@ -182,7 +191,7 @@
   "subsection.numbering": numbering-rule,
   "subsubsection.numbering": numbering-rule,
   "appendix.numbering": numbering-rule,
-  "chapter.page-break": one-of(true, false),
+  "chapter.page-break": one-of(true, false, "odd"),
   "appendix.show-number": one-of(true, false),
   "table.breakable": one-of(true, false),
   "page-numbers.front": page-position-rule,
@@ -199,10 +208,7 @@
   "page-numbers.appendix-count": one-of("body", "front"),
   "outlines.align-titles": one-of("each", "shared", none),
   "outlines.contents.appendices": one-of(true, false),
-  "outlines.contents.depth": (
-    check: v => type(v) == int and v >= 1,
-    message: "must be a positive integer",
-  ),
+  "outlines.contents.depth": positive-integer,
   "outlines.contents.indent": (
     check: v => v in ("title", auto) or type(v) in (length, relative),
     message: "must be \"title\", auto or a length, e.g. `1cm`",
@@ -215,6 +221,9 @@
 #for name in defaults.outlines.order {
   for key in ("leading", "spacing") {
     rules.insert("outlines." + name + "." + key, length-or-auto)
+  }
+  if name != "contents" {
+    rules.insert("outlines." + name + ".min-items", positive-integer)
   }
 }
 

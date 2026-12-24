@@ -25,6 +25,13 @@
 #fails-with("unknown option `cover.titel-size`", cover: (titel-size: 20pt))
 #fails-with("unknown option `chapter.sise`", "`size`", chapter: (sise: 14pt))
 #fails-with("`chapter` expects a dictionary", chapter: auto)
+#fails-with("`chapter.page-break` must be", "\"odd\"", chapter: (
+  page-break: "even",
+))
+#fails-with("`footnote.size` must be", footnote: (size: 0.8em))
+#fails-with("`outlines.tables.min-items` must be", outlines: (
+  tables: (min-items: 0),
+))
 #fails-with("unknown option `chapters`", chapters: (:))
 #for group in defaults.keys() {
   let args = ((group, (sise: 12pt)),).to-dict()

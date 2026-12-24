@@ -1,4 +1,5 @@
 #import "../state.typ": section, sections
+#import "../pages/breaks.typ": opening-break
 #import "../utils.typ": h1-title, heading-number, section-style, styled
 
 // The heading look in each part:
@@ -59,7 +60,11 @@
 
         // The first appendix shares its page with the LAMPIRAN title.
         let first-appendix = appendix and counter(heading).get().first() == 1
-        if chapter.page-break and not first-appendix { pagebreak(weak: true) }
+        if chapter.page-break != false and not first-appendix {
+          if sec == sections.main { opening-break(cfg) } else {
+            pagebreak(weak: true)
+          }
+        }
 
         align(if appendix { left } else { center })[
           #v(chapter.above)

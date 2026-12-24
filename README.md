@@ -286,11 +286,12 @@ Every text block accepts [`text`][text] settings such as `size`, `weight`, `fill
 plus `upper` and `underline`. Text without a listed size inherits your document text size.
 Other labels and IDs follow their block's size and use regular weight. To style a label, pass styled content.
 
-Set `label` or `id-label` to `auto` for built-in wording, `none` to hide it, or your own text or content.
+`label` defaults to `auto`, which prints built-in wording. `id-label` defaults to `none`, which prints IDs alone.
+Set either to `auto` for built-in wording, `none` to hide it, or your own text or content, as in `students: (id-label: "NIM")`.
 Indonesian defaults include “Mata Kuliah :”, “Dosen Pengampu :”, “Disusun oleh :”,
 “FAKULTAS”, “JURUSAN”, and “PROGRAM STUDI”. English uses “Course :”, “Lecturer :”,
-“Prepared by :”, “FACULTY OF”, “DEPARTMENT OF”, and “STUDY PROGRAM OF”. Both use “NIP”
-for lecturer IDs and “NIM” for student IDs. For another language, supply each visible cover label.
+“Prepared by :”, “FACULTY OF”, “DEPARTMENT OF”, and “STUDY PROGRAM OF”. For `id-label`, both use “NIP”
+for lecturers and “NIM” for students. For another language, supply each visible cover label.
 
 When a cover is too tall, Jilid reports its excess height. Reduce block sizes, logo width,
 or `above` gaps, or increase student columns.
@@ -477,7 +478,9 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
 ### `footer`
 
 - `left`, `center`, `right`\
-  Default to `none`. Set content for any of these positions. A bottom page number appears below this row. A top page number appears independently in your header.
+  Default to `none`. Set content for any of these positions. A bottom page number shares this row when its place is free and goes below it otherwise. A top page number appears independently in your header.
+- `line`\
+  Defaults to `false`. Set `true` to draw a thin line above your footer.
 - `size`, `weight`\
   Default to `9pt` and `"bold"`. Add other [`text`][text] options directly to `footer`.
 - `render`\

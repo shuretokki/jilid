@@ -165,7 +165,7 @@ Tulis saran untuk penelitian atau pekerjaan berikutnya. Data lengkap ada pada
 
 #appendix(title: [Dokumentasi Kegiatan])[
   #figure(
-    rect(width: 6cm, height: 3cm, fill: luma(230)),
+    image("gambar.svg", width: 9cm),
     caption: [Foto kegiatan],
   )
 ]

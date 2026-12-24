@@ -5,6 +5,8 @@
 #import "../utils.typ": styled
 
 #let footer-gap-em = 0.2em
+#let footer-line-gap-em = 0.6em
+#let footer-line = 0.5pt + luma(160)
 
 /// Select a number position for a page in context.
 ///
@@ -32,10 +34,10 @@
   if opens { opts.chapter-start } else { pos }
 }
 
-#let page-number(cfg, sec) = text(size: cfg.text.size, numbering(
-  page-format(cfg, sec),
-  counter(page).get().first(),
-))
+#let page-number(cfg, sec, size: auto) = text(
+  size: if size == auto { cfg.text.size } else { size },
+  numbering(page-format(cfg, sec), counter(page).get().first()),
+)
 
 #let page-header(cfg) = context {
   let sec = section.get()
@@ -50,22 +52,39 @@
   }
 }
 
-#let default-footer(style, pos, it) = {
-  let parts = ((left, it.left), (center, it.center), (right, it.right))
-  let slots = parts.filter(((_, val)) => val != none)
-  if slots.len() == 1 {
-    let (x, val) = slots.first()
-    align(x, styled(style, val))
-  } else if slots.len() > 1 {
+// a bottom number joins the text row if its place there is free. Otherwise it goes below.
+#let default-footer(style, pos, it, row-number) = {
+  let style = style
+  let with-line = style.remove("line")
+  let x = if pos == none or pos.x == none { center } else { pos.x }
+  let slots = ((left, it.left), (center, it.center), (right, it.right))
+  let has-text = slots.any(((_, val)) => val != none)
+  let joins = it.number != none and has-text and (x, none) in slots
+  if joins {
+    slots = slots.map(((at, val)) => (
+      at,
+      if at == x { row-number } else { val },
+    ))
+  }
+
+  if with-line and (has-text or it.number != none) {
+    line(length: 100%, stroke: footer-line)
+    v(footer-line-gap-em, weak: true)
+  }
+  if has-text {
+    let has-center = slots.at(1).last() != none
+    let used = slots.filter(((_, val)) => has-center or val != none)
     grid(
-      columns: (1fr, 1fr, 1fr),
-      align: (left, center, right),
-      ..parts.map(((_, val)) => [#styled(style, val)]),
+      columns: used.map(((at, _)) => if at == x and joins { auto } else {
+        1fr
+      }),
+      align: used.map(((at, _)) => at + bottom),
+      ..used.map(((_, val)) => [#styled(style, val)]),
     )
   }
-  if slots.len() > 0 { v(footer-gap-em) }
-  if it.number != none {
-    align(if pos.x == none { center } else { pos.x }, it.number)
+  if it.number != none and not joins {
+    if has-text { v(footer-gap-em) }
+    align(x, it.number)
   }
 }
 
@@ -86,7 +105,12 @@
     right: style.remove("right"),
     part: sec,
   )
-  let body = if hook == auto { default-footer(style, pos, args) } else {
+  let row-number = if args.number != none {
+    page-number(cfg, sec, size: style.size)
+  }
+  let body = if hook == auto {
+    default-footer(style, pos, args, row-number)
+  } else {
     hook(args)
   }
   let edge = cfg.page-numbers.edge

@@ -43,7 +43,7 @@ Default output SHALL stay identical to output before this feature, page by page.
 | `equation` | `label: auto` |
 | `table` | `label: auto`, `size: 10pt`, `breakable: false`, `header: (fill: none, weight: "regular")`, `lines: "all"`, `above: auto`, `below: auto` |
 | `page-numbers` | `front`, `body`, `chapter-start`, and `appendix` positions, `front-numbering: "i"`, `appendix-count: "body"`, `label: auto`, `edge: auto` |
-| `footer` | `left`, `center`, `right`, `size: 9pt`, `weight: "bold"`, `render: auto` |
+| `footer` | `left`, `center`, `right`, `line: false`, `size: 9pt`, `weight: "bold"`, `render: auto` |
 | `outlines` | `order`, one dictionary per list, `leader: "."`, `align-titles: "each"` |
 | `references` | `title: auto`, `leading: auto`, `spacing: auto` |
 
@@ -68,7 +68,7 @@ Every position defaults to `bottom + center`. `appendix: auto` follows `body`.
 `chapter-start` sets pages that open a chapter or an appendix group.
 `appendix-count` is `"body"` or `"front"` and names which count appendix pages continue.
 `edge` SHALL measure from a page's top edge to a top number's upper edge or from a page's bottom edge to a bottom number's lower edge.
-`auto` keeps standard placement. Standard footer text stays above a bottom number. A custom footer renderer controls its own layout.
+`auto` keeps standard placement. A bottom number SHALL share a row with footer text when its place there is free, at footer text size. Otherwise it goes below that row. `footer.line` draws a thin line above both. A custom footer renderer controls its own layout.
 
 ### Tables
 

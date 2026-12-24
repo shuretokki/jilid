@@ -235,7 +235,7 @@
   cover-data,
   "de",
 ).entries
-#assert.eq(entries.map(e => e.above), (2cm, 0.5cm, 0.5cm, 0.1cm))
+#assert.eq(entries.map(e => e.above), (2cm, 0.6cm, 0.6cm, 0.6cm))
 #assert.eq((entries.at(2).draw)(1), [Own text])
 #assert.eq(
   cover-layout(
@@ -253,7 +253,6 @@
     "cover.course.label",
     "cover.lecturers.label",
     "cover.students.label",
-    "cover.students.id-label",
   ),
 )
 #assert.eq(

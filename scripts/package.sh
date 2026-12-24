@@ -43,7 +43,7 @@ if git -C "$p" cat-file -e "$base:packages/preview/jilid/$version" 2>/dev/null; 
   echo "error: jilid $version is already published, bump the version in typst.toml" >&2
   exit 1
 fi
-just full-check
+just typst-check
 
 if git -C "$p" rev-parse --verify -q "refs/heads/$branch" >/dev/null; then
   git -C "$p" checkout -q "$branch"

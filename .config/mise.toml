@@ -21,5 +21,4 @@
 "aqua:typstyle-rs/typstyle" = "0.15.1"
 "aqua:Myriad-Dreamin/tinymist" = "0.15.8"
 "github:typst-community/tytanic" = { version = "0.4.1", bin = "tt" }
-"aqua:orhun/git-cliff" = "2.14.2"
 "aqua:cli/cli" = { version = "2.101.0", bin = "gh" }

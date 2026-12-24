@@ -180,31 +180,25 @@ specscore --no-telemetry skills sync --dir /path/to/skills
 
 ## Releasing (maintainer)
 
-Typst Universe accepts updates from Jilid's original publisher.
-Prepare a sparse checkout of your fork of [typst/packages](https://github.com/typst/packages) next to this repository.
+[Knope](https://knope.tech) prepares each release from commit titles and `.changeset/` files.
+
+1. Every push to `main` updates one pull request titled `chore: release X.Y.Z`. It holds a new version in `typst.toml`, every matching import and `CHANGELOG.md`.
+2. Merge that pull request to tag its version and publish a GitHub release.
+3. A workflow then checks this package and pushes branch `jilid-X.Y.Z` to your fork of [typst/packages](https://github.com/typst/packages).
+4. Open that workflow run and follow its summary link to submit a version to Typst Universe. Skipping a version is fine.
+
+Use `feat` and `fix` only for changes that users of this package can see. Run `knope document-change` to add longer release notes.
+
+To add commits to an open Typst Universe pull request, use a sparse checkout of your fork next to this repository. `just package` commits an update there and prints commands to push it.
 
 ```sh
 git clone --depth 1 --no-checkout --filter="tree:0" https://github.com/<you>/packages ../typst-packages
 git -C ../typst-packages sparse-checkout set packages/preview/jilid
 git -C ../typst-packages remote add upstream https://github.com/typst/packages
 git -C ../typst-packages checkout main
+just package
 ```
 
-Release from `main`.
-
-```sh
-just bump 0.3.0        # set a version in typst.toml and update matching imports and links
-just changelog         # print draft notes since a previous tag
-# Write a "## [0.3.0] - date" section in CHANGELOG.md from these notes.
-git commit -am "chore(release): 0.3.0"
-just release --dry-run # run checks and show release notes
-just release           # tag v0.3.0, push main and v0.3.0, and create a GitHub Release
-just package           # copy and commit jilid:0.3.0 in ../typst-packages
-```
-
-`just release` requires a matching section in `CHANGELOG.md`.
-`just package` prints commands to push your branch and open a Typst Universe pull request.
-For an open pull request, `just package` adds follow-up commits. Push your fixes together and reply to review threads.
 Set `JILID_PACKAGES` to use another checkout.
 
 ## Licence

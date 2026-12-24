@@ -29,9 +29,8 @@ pkgs:
   pkgs.typst
   pkgs.typstyle
   pkgs.tinymist
-  pkgs.git-cliff
   pkgs.gh
-  pkgs.file
+  pkgs.jq
 ]
 ++ pkgs.lib.optional (pkgs.stdenv.hostPlatform.system == "x86_64-linux") (
   pkgs.callPackage ./pkgs/tytanic.nix { }

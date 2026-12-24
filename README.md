@@ -456,6 +456,8 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
 - `label`, `short-label`, `group-title`\
   Default to `auto`. Indonesian uses Lampiran, L, and LAMPIRAN-LAMPIRAN. English uses Appendix, A, and APPENDICES.
   Your own content replaces each word. `none` hides that word.
+- `divider-page`\
+  Defaults to `false`. Set `true` to print your group title alone in a page's center, before your first appendix. This page has no number and still counts.
 - `numbering`\
   Defaults to `"1"`. Use `"A"` for lettered appendices.
 - `show-number`\

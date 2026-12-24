@@ -35,7 +35,7 @@ Default output SHALL stay identical to output before this feature, page by page.
 | `section` | `label: auto`, `numbering: "1.1."`, `size: 12pt`, `weight: "bold"`, `upper: false`, `above: 24pt`, `below: 18pt`, `indent: 0cm` |
 | `subsection` | As `section`, without `label`, with `numbering: "1.1.1."` and `above: 14pt` |
 | `subsubsection` | As `subsection`, with `numbering: "1.1.1.1."` and `above: 12pt`. It covers every deeper level. |
-| `appendix` | `label: auto`, `short-label: auto`, `group-title: auto`, `numbering: "1"`, `show-number: true`, `weight: "regular"`, `upper: false` |
+| `appendix` | `label: auto`, `short-label: auto`, `group-title: auto`, `divider-page: false`, `numbering: "1"`, `show-number: true`, `weight: "regular"`, `upper: false` |
 | `caption` | `size: 10pt`, `gap: 1em`, `render: auto` |
 | `footnote` | `size: auto` |
 | `link` | `font: auto`, `size: 0.85em`, `fill: blue.darken(20%)`, `underline: true` |
@@ -78,6 +78,12 @@ If `appendix` has its own value, that value SHALL apply to every appendix page e
 `"odd"` SHALL open each chapter, a bibliography, and an appendix group on an odd sheet side, counted from a document's first page.
 A blank page added for this purpose SHALL print no page number and no footer. It still counts as a page.
 Front matter pages and single appendices SHALL start on their next page, whichever side it is.
+
+### Appendix divider
+
+`appendix.divider-page: true` SHALL print an appendix group title alone, in a page's center. A first appendix then starts on its next page.
+This divider page SHALL print no page number, and it still counts as a page.
+Without a group title, this setting SHALL change nothing.
 
 ### Footnotes
 
@@ -168,6 +174,11 @@ Second: `figure`, `equation`, `table`, `page-numbers`, `footer`, `outlines`, `re
 
 - **WHEN** a user sets `outlines: (tables: (min-items: 6))` and a document has five tables.
 - **THEN** no table list prints. A sixth table brings it back.
+
+### Appendix divider page
+
+- **WHEN** a user sets `appendix: (divider-page: true)`.
+- **THEN** a group title stands alone on a page without a number, and page counting continues on a first appendix.
 
 ### Third language
 

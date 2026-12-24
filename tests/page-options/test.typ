@@ -6,7 +6,10 @@
 #import "/src/utils.typ": plain
 
 #let positions = (front: top + left, body: bottom + right, appendix: none)
-#let cfg = (page-numbers: defaults.page-numbers + positions)
+#let cfg = (
+  appendix: defaults.appendix,
+  page-numbers: defaults.page-numbers + positions,
+)
 #show table.cell: it => {
   [#metadata((name: plain(it.body), stroke: it.stroke)) <cell-stroke>]
   it

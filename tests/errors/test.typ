@@ -28,6 +28,7 @@
 #fails-with("`chapter.page-break` must be", "\"odd\"", chapter: (
   page-break: "even",
 ))
+#fails-with("`appendix.divider-page` must be", appendix: (divider-page: "yes"))
 #fails-with("`footnote.size` must be", footnote: (size: 0.8em))
 #fails-with("`outlines.tables.min-items` must be", outlines: (
   tables: (min-items: 0),

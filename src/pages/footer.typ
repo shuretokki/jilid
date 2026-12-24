@@ -1,6 +1,6 @@
 #import "../state.typ": (
-  appendix-group-start, bibliography-start, footer-text, page-format, section,
-  sections,
+  appendix-group-start, bibliography-start, footer-text, has-divider,
+  page-format, section, sections,
 )
 #import "../utils.typ": styled
 #import "breaks.typ": is-blank
@@ -19,13 +19,19 @@
   let opts = cfg.page-numbers
   if sec == sections.cover { return none }
   if sec == sections.front { return opts.front }
+  let page = here().page()
+  let starts-group() = query(appendix-group-start).any(m => (
+    m.location().page() == page
+  ))
+  if sec == sections.back and has-divider(cfg) and starts-group() {
+    return none
+  }
   let pos = if sec == sections.back and opts.appendix != auto {
     opts.appendix
   } else { opts.body }
   if pos == opts.chapter-start { return pos }
-  let page = here().page()
   let opens = if sec == sections.back and opts.appendix != auto {
-    query(appendix-group-start).any(m => m.location().page() == page)
+    starts-group()
   } else {
     query(heading.where(level: 1).or(bibliography-start)).any(m => (
       m.location().page() == page

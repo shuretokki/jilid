@@ -50,10 +50,14 @@
         {
           devShells.default = pkgs.mkShell {
             packages = with pkgs; [
+              bash
               just
               typst
               typstyle
               tinymist
+              shellcheck
+              typos
+              lychee
               git-cliff
               gh
               specscore

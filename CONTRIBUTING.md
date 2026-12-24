@@ -9,7 +9,12 @@ the GitHub CLI. Run `nix develop`, or use direnv with the included `.envrc`.
 
 ```sh
 just watch          # preview template/main.typ live with this checkout
-just check          # format, lint, README options and tests
+just check          # run project checks, including example compilation
+just shellcheck     # lint Bash scripts
+just typos          # check English spelling
+just docs-check     # check README options and public function descriptions
+just links          # check Markdown links over a network connection
+just package-check  # check a package from HEAD with Docker
 just fmt            # format all .typ files
 just new-test name  # create tests/name/test.typ
 just update         # accept new reference images
@@ -19,6 +24,9 @@ just example        # regenerate docs/example.pdf
 
 A plain `typst compile template/main.typ` uses the published version of jilid.
 Use `just watch` to see your changes.
+
+Install Docker and start its daemon before you run `just package-check`.
+This check downloads Typst dependencies and a pinned checker image.
 
 ## Specifications
 

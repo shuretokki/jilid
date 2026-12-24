@@ -105,22 +105,39 @@
   unlock: (),
   /// Cover blocks and their order. Use `none` to hide your cover.
   cover: defaults.cover,
+  /// Set footer text, alignment, and style.
   footer: defaults.footer,
+  /// Set body font and size.
   text: defaults.text,
+  /// Set paragraph alignment, indentation, and spacing.
   paragraph: defaults.paragraph,
+  /// Set list indentation and marker width.
   list: defaults.list,
+  /// Set chapter title style, numbering, and page breaks.
   chapter: defaults.chapter,
+  /// Set level-two heading style, numbering, and reference labels.
   section: defaults.section,
+  /// Set level-three heading style and numbering.
   subsection: defaults.subsection,
+  /// Set style and numbering for headings at level four and deeper.
   subsubsection: defaults.subsubsection,
+  /// Set appendix titles, numbering, and labels.
   appendix: defaults.appendix,
+  /// Set figure labels for captions, lists, and references.
   figure: defaults.figure,
+  /// Set labels for equation references.
   equation: defaults.equation,
+  /// Set table labels, cell style, and page breaks.
   table: defaults.table,
+  /// Set page number positions, formats, and reference labels.
   page-numbers: defaults.page-numbers,
+  /// Set which contents and figure lists appear and how they look.
   outlines: defaults.outlines,
+  /// Set caption spacing and appearance.
   caption: defaults.caption,
+  /// Set web link font, size, color, and underline.
   link: defaults.link,
+  /// Set code block highlighting, labels, and text style.
   code: defaults.code,
   /// The document. The show rule gives it to jilid.
   body,

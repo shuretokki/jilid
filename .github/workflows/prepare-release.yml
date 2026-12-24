@@ -42,7 +42,17 @@ jobs:
           push_url=$(git remote get-url --push origin)
           push_auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
           printf '::add-mask::%s\n' "$push_auth"
-          GIT_CONFIG_COUNT=1 \
-          GIT_CONFIG_KEY_0="http.$push_url.extraheader" \
-          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $push_auth" \
-            knope prepare-release --verbose
+          if ! output=$(
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0="http.$push_url.extraheader" \
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $push_auth" \
+              knope prepare-release --verbose 2>&1
+          ); then
+            printf '%s\n' "$output"
+            if grep -q 'releases::no_release' <<<"$output"; then
+              echo "No releasable commits since the last release."
+              exit 0
+            fi
+            exit 1
+          fi
+          printf '%s\n' "$output"

@@ -13,11 +13,19 @@
 } else if it.has("body") { plain(it.body) } else { "" }
 
 // Put the label before the value.
-// If the value already starts with the label, skip the label.
+// If the value already starts with the label, skip the label and put `sep` after those words.
 #let prefixed(label, value, sep: [ ]) = {
   let l = upper(plain(label))
   let v = upper(plain(value))
-  if v == l or v.starts-with(l + " ") { value } else [#label#sep#value]
+  if l == "" or (v != l and not v.starts-with(l + " ")) {
+    return [#label#sep#value]
+  }
+  let words = if type(value) == str or value.has("text") {
+    plain(value).split(" ")
+  } else { () }
+  let n = l.split(" ").len()
+  if sep == [ ] or words.len() <= n { return value }
+  [#words.slice(0, n).join(" ")#sep#words.slice(n).join(" ")]
 }
 
 #let h1-title(cfg, body, appendix: false) = {

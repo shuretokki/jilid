@@ -2,7 +2,7 @@
 #import "/lib.typ": appendix, frontmatter, jilid, set-footer-text, signature
 #import "/src/config.typ": defaults
 #import "/src/pages/footer.typ": number-position
-#import "/src/state.typ": bibliography-heading, section
+#import "/src/state.typ": section
 #import "/src/utils.typ": plain
 
 #let positions = (front: top + left, body: bottom + right, appendix: none)
@@ -117,7 +117,7 @@
 #context {
   assert(locate(<first-cell>).page() < locate(<last-cell>).page())
   assert.eq(query(<hidden-cover>), ())
-  assert.eq(query(bibliography-heading), ())
+  assert(query(heading).all(h => plain(h.body) != "DAFTAR PUSTAKA"))
   assert.eq(query(<empty-figure-list>), ())
   assert(query(<table-list>).len() > 0)
   let l = query(<footer-left>).first().location().position()

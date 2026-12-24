@@ -11,7 +11,6 @@
 #import "pages/cover.typ": cover-layout, cover-page
 #import "pages/footer.typ": page-footer, page-header
 #import "matter.typ": flow
-#import "state.typ": bibliography-heading
 #import "utils.typ": plain
 
 /// Formats a report, proposal or thesis for an Indonesian university.
@@ -258,11 +257,11 @@
     pagebreak(weak: true)
     let refs = cfg.references
     if refs.title != none {
-      [#heading(
-          level: 1,
-          numbering: none,
-          refs.title,
-        )#bibliography-heading]
+      heading(
+        level: 1,
+        numbering: none,
+        refs.title,
+      )
     }
     set std.bibliography(title: none)
     show std.bibliography: set par(leading: refs.leading) if (

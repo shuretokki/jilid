@@ -12,7 +12,7 @@
   faculty: "Teknik",
   university: "Nama Universitas",
   year: "2026",
-  // placeholder logo from logoipsum.com, see logoipsum.com/license.
+  // logo.svg is a placeholder. Use your university's logo here.
   logo: image("logo.svg"),
   cover: (
     logo: (width: 5cm),

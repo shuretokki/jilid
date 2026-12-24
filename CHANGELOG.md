@@ -7,6 +7,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Apply layout presets from local dictionaries or a bundled registry.
+  Explicit arguments override preset values, and option groups merge by key.
+  Presets can lock options, and `unlock` permits overrides by path.
+
 ## [0.2.0] - 2026-10-06
 
 This release changes how you write front matter and appendices, and it changes some default

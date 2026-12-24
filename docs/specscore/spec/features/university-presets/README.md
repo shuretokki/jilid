@@ -69,6 +69,18 @@ An argument equal to a Jilid default still counts as set by a user.
 
 ### Locked options
 
+Each key in `locks` SHALL be a dotted option path that its preset sets in `options`.
+Each value SHALL hold a `reason` string and a guide `page` number.
+A lock on a path that its preset does not set SHALL stop with an error.
+
+```typ
+options: (paper: "iso-b5", headings: (h1: (size: 14pt))),
+locks: (
+  "paper": (reason: "B5 paper is required", page: 27),
+  "headings.h1.size": (reason: "Chapter titles use 14 pt", page: 11),
+),
+```
+
 A user value that differs from a locked value SHALL stop with an error.
 That error names its option, reason, guide page, and override.
 A user can override listed locks through `unlock`, for example `unlock: ("paper",)`.
@@ -83,6 +95,11 @@ Jilid SHALL treat a local preset as `unofficial`, whatever status it declares.
 ### Compatibility
 
 A preset with a `min-version` newer than its installed Jilid version SHALL stop with an error that states both versions.
+
+### First presets
+
+Two guides SHALL validate this format before it is marked stable: Universitas Mulawarman FKIP 2025 and IAIN Curup 2023.
+Both presets ship in later changes.
 
 ### Outside this feature
 
@@ -150,7 +167,7 @@ A preset with a `min-version` newer than its installed Jilid version SHALL stop 
 
 ## Open Questions
 
-- Which two campus guides should validate this format before it is marked stable?
+None at this time.
 
 ---
 *This document follows the https://specscore.md/feature-specification*

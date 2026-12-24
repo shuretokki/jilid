@@ -1,4 +1,6 @@
-#import "config.typ": defaults, margin-presets, merge
+#import "config.typ": margin-presets
+#import "preset.typ": not-set, resolve-options
+#import "../presets/mod.typ": registry
 #import "validate.typ": check-args, people
 #import "labels.typ": resolve as resolve-labels
 #import "rules/text.typ": para-rules, text-rules
@@ -60,8 +62,12 @@
 /// - bibliography (content, none): The result of `bibliography(..)`. jilid puts it after the last chapter.
 /// - lang (str): The text language. `"id"` and `"en"` are built in.
 /// - paper (str): The paper size, such as `"a4"`.
-/// - margin (str, length, dictionary): `"digital"` gives 1 inch on all sides. `"print"` gives 4 cm on the left and 3 cm on the other sides. Any page margin value also works.
+/// - margin (str, length, dictionary, auto): Set `"digital"` for 1 inch on each side.
+///   Set `"print"` for a 4 cm left margin and 3 cm elsewhere.
+///   Set `auto` for Typst's automatic margin.
 /// - include-cover (bool, auto): If `auto`, jilid makes a cover when `title` is not empty.
+/// - preset (none, str, dictionary): Select a bundled name or pass a local dictionary.
+/// - unlock (array): List paths for locked options you want to override.
 /// - cover (dictionary): The cover layout and text styles.
 /// - footer (dictionary): The footer text and page number.
 /// - typography (dictionary): The fonts and text sizes.
@@ -93,9 +99,9 @@
   /// The department.
   department: "",
   /// The faculty.
-  faculty: "",
+  faculty: not-set,
   /// The university.
-  university: "",
+  university: not-set,
   /// The year on the cover.
   year: "",
   /// The logo, such as `image("logo.png")`.
@@ -103,13 +109,18 @@
   /// The result of `bibliography(..)`. jilid puts it after the last chapter.
   bibliography: none,
   /// The text language. `"id"` and `"en"` are built in.
-  lang: "id",
+  lang: not-set,
   /// The paper size, such as `"a4"`.
-  paper: "a4",
+  paper: not-set,
   /// `"digital"`, `"print"` or any page margin value.
-  margin: "digital",
+  margin: not-set,
   /// If `auto`, jilid makes a cover when `title` is not empty.
   include-cover: auto,
+  /// Select a bundled preset by name or pass a local dictionary.
+  /// Use `none` to skip preset loading.
+  preset: none,
+  /// List paths for locked options you want to override.
+  unlock: (),
   /// The cover layout and text styles.
   cover: (:),
   /// The footer text and page number.
@@ -131,16 +142,35 @@
   /// The document. The show rule gives it to jilid.
   body,
 ) = {
-  let cfg = merge(defaults, (
-    cover: cover,
-    footer: footer,
-    typography: typography,
-    paragraph: paragraph,
-    numbering: numbering,
-    outlines: outlines,
-    headings: headings,
-    code: code,
-  ))
+  let (
+    lang,
+    paper,
+    margin,
+    faculty,
+    university,
+    labels,
+    ..cfg,
+  ) = resolve-options(
+    preset,
+    registry,
+    (
+      lang: lang,
+      paper: paper,
+      margin: margin,
+      faculty: faculty,
+      university: university,
+      labels: labels,
+      cover: cover,
+      footer: footer,
+      typography: typography,
+      paragraph: paragraph,
+      numbering: numbering,
+      outlines: outlines,
+      headings: headings,
+      code: code,
+    ),
+    unlock: unlock,
+  )
   check-args(
     logo: logo,
     bibliography: bibliography,

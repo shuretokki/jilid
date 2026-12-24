@@ -16,6 +16,7 @@ Run `just check` from the project root after [setting up the tools](#tools).
 | Add a recipe | `justfile`, `.config/just/typst.just` for Typst recipes, or `.config/just/pm.just` for management recipes |
 | Add a tool or package | `nix/packages.nix` and `.config/mise.toml` |
 | Change a check | `justfile` and `.github/workflows/checks.yml` |
+| Add your university | `presets/`, as described in [University presets](../docs/presets.md) |
 | Change a spec | `docs/spec/` |
 
 Edit the source files for generated output. Update lockfiles through their tools.

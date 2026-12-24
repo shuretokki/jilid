@@ -4,10 +4,10 @@
 
 #let top-space-cm = 2cm
 #let min-share-cm = 0.5cm
-#let title-gap-cm = 0.1cm
-#let detail-gap-cm = 0.5cm
-#let people-gap-cm = 0.2cm
-#let institution-gap-cm = 0.1cm
+#let title-gap-cm = 0.6cm
+#let detail-gap-cm = 0.6cm
+#let people-gap-cm = 0.5cm
+#let institution-gap-cm = 0.25cm
 #let student-column-gutter-em = 1.5em
 #let student-grid-gap-em = 1em
 #let student-cell-inset-pt = 4pt

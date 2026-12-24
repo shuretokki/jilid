@@ -64,7 +64,7 @@ A share SHALL keep at least 0.5 cm.
 ### Labels
 
 `course`, `lecturers`, `students`, `faculty`, `department`, and `program` SHALL accept `label`.
-`lecturers` and `students` SHALL accept `id-label` and `id-pos`, which is `"right"` or `"below"`. `students` SHALL accept `columns`.
+`lecturers` and `students` SHALL accept `id-label` and `id-pos`, which is `"right"` or `"below"`. `id-label` defaults to `none`. `students` SHALL accept `columns`.
 `auto` uses built-in words for `lang`, `none` prints no label, and any other value replaces it.
 A document in another language SHALL stop with an error that names each visible label it must set.
 `labels` SHALL no longer accept cover words.

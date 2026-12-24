@@ -1,5 +1,5 @@
 [files]
-extend-exclude = ["flake.lock", ".beads/", ".local/", "tests/", "template/", "docs/example.typ", "LICENSES/"]
+extend-exclude = ["flake.lock", ".beads/", ".local/", "tests/", "template/", "docs/example.typ", "docs/*.id.md", "LICENSES/"]
 
 [default]
 locale = "en"

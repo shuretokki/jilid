@@ -198,13 +198,14 @@ To override a preset setting, pass only that setting in its group.
 
 #### Bundled presets
 
-| Name | For | Guide |
-| --- | --- | --- |
-| `iain-curup-2023` | Institut Agama Islam Negeri Curup | [2023, in Indonesian](https://lpm.iaincurup.ac.id/wp-content/uploads/2024/02/1.BUKU-PEDOMAN-PENULISAN-SKRIPSI-2023.pdf) |
-| `unmul-fkip-2025` | Universitas Mulawarman, Fakultas Keguruan dan Ilmu Pendidikan | [2025, in Indonesian](https://mucm.unmul.ac.id/file/loadimage/77/files/Pedoman-Tugas-Akhir.pdf) |
+| Name | For | Guide | Status |
+| --- | --- | --- | --- |
+| `iain-curup-2023` | Institut Agama Islam Negeri Curup | [2023, in Indonesian](https://lpm.iaincurup.ac.id/wp-content/uploads/2024/02/1.BUKU-PEDOMAN-PENULISAN-SKRIPSI-2023.pdf) | `guide-based` |
+| `unmul-fkip-2025` | Universitas Mulawarman, Fakultas Keguruan dan Ilmu Pendidikan | [2025, in Indonesian](https://mucm.unmul.ac.id/file/loadimage/77/files/Pedoman-Tugas-Akhir.pdf) | `guide-based` |
 
 These presets are unofficial. They follow published guides, and no university has reviewed or endorsed them.
 Check your current guide and ask your supervisor before you submit.
+A `guide-based` preset was compared with its guide by a maintainer. To add your campus, read `docs/presets.md` in [Jilid's repository](https://github.com/shuretokki/jilid).
 A preset covers layout only. Write approval pages, statements and inner covers yourself, and add your university's logo.
 
 `iain-curup-2023` fills in values that its guide leaves open:

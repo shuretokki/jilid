@@ -21,3 +21,5 @@ Keep the section headings, even when nothing is checked.
 - Documentation:
   - [ ] Docs or README updated.
   - [ ] Breaking change marked with `!` in the PR title.
+- University preset:
+  - [ ] Guide linked, with values it leaves open listed above.

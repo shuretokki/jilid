@@ -8,10 +8,9 @@
   kind: "thesis",
   cover: (
     kind: (style: "italic"),
-    student-name: (style: "normal", underline: false, upper: true),
-    id: (weight: "bold"),
+    students: (style: "normal", underline: false, upper: true, label: [By]),
   ),
-  labels: (students: [By], appendix-short: ""),
+  labels: (appendix-short: ""),
   lang: "en",
   students: (
     (name: "Student Name", id: "10000000001"),

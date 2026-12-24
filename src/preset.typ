@@ -1,6 +1,6 @@
 #import "config.typ": defaults, merge
 #import "labels.typ": strings
-#import "validate.typ": check-args
+#import "validate.typ": check-args, check-replaced-cover-options
 
 #let not-set = () => none
 #let scalar-defaults = (
@@ -157,6 +157,7 @@
     options = entry.options
     locks = entry.locks
     source = "preset " + repr(entry.meta.name)
+    check-replaced-cover-options(options, source: source)
     let msg = "jilid: " + source + " "
     let groups = options
     labels = groups.remove("labels", default: (:))
@@ -181,6 +182,10 @@
     cfg = merge(defaults, groups, source: source)
   }
 
+  check-replaced-cover-options(user)
+  if user.at("cover", default: none) == defaults.cover {
+    let _ = user.remove("cover")
+  }
   let base = cfg + scalars + (labels: labels)
   let given = user.remove("labels", default: (:))
   if preset == none or labels.len() == 0 {

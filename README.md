@@ -13,6 +13,7 @@ Preview the [example report](docs/example.pdf).
 - [Document structure](#document-structure)
 - [Configuration](#configuration)
 - [Functions](#functions)
+- [Migrating from 0.2](#migrating-from-02)
 - [Migrating from 0.1](#migrating-from-01)
 - [Contributing](#contributing)
 - [License](#license)
@@ -143,7 +144,7 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
 - `program`, `department`, `faculty`\
   type: [content] or [str]\
   default: `""`\
-  description: Printed with their label, e.g. `faculty: "Teknik"` gives "FAKULTAS TEKNIK". A value that already starts with the label, such as `"Fakultas Teknik"`, is not prefixed twice.
+  description: Start each line with its cover label, e.g. `faculty: "Teknik"` gives "FAKULTAS TEKNIK". Jilid adds a prefix only when your value lacks it.
 
 - `university`, `year`\
   type: [content] or [str]\
@@ -163,7 +164,7 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
 - `lang`\
   type: [str]\
   default: `"id"`\
-  description: `"id"` or `"en"`. Other languages go through `labels`.
+  description: `"id"` or `"en"`. For other languages, set `labels` and supply any visible cover labels.
 
 - `paper`\
   type: [str]\
@@ -195,6 +196,8 @@ Jilid starts with its defaults, applies your preset, then applies arguments
 you pass. Option groups and labels merge by key. Explicit defaults such as
 `margin: "digital"` still override preset values. Use `margin: auto` for
 Typst's automatic margin. `university` and `faculty` supply cover text.
+A `cover` dictionary equal to Jilid's full cover default leaves preset values in place.
+To override a preset cover setting, pass only its block and setting.
 
 #### Use a local preset
 
@@ -237,90 +240,68 @@ Jilid reports this reason and guide page if an override changes that value.
 
 ### `cover`
 
-- `top`\
-  type: [length]\
-  default: `2cm`\
-  description: Space above the title.
-
-- `logo-width`\
-  type: [length]\
-  default: `8cm`\
-  description: Logo width, unless the image sets its own.
-
-- `kind-pos`\
-  type: [str]\
-  default: `"bottom"`\
-  description: `"top"` puts `kind` above the title, `"bottom"` below it.
-
-- `gap`\
-  type: [length]\
-  default: `0.2cm`\
-  description: Space between the course, lecturer and student blocks.
-
-- `gap-institution`\
-  type: [length]\
-  default: `1cm`\
-  description: Space kept above the university block.
-
-- `gap-logo`\
-  type: [length]\
-  default: `0.5cm`\
-  description: Space kept above and below the logo.
-
-- `student-columns`\
-  type: [int] or [auto]\
-  default: `auto`\
-  description: Columns of the student list. `auto` uses the fewest columns up to 3 that fit the page.
-
-- `student-id-pos`\
-  type: [str]\
-  default: `"right"`\
-  description: `"right"` puts the student id beside the name, `"below"` under it.
-
-- `title`, `kind`, `subtitle`, `details`, `label`, `course`, `lecturer-name`, `student-name`, `id`, `institution`\
-  type: [dictionary]\
-  default: see below\
-  description: Text style of each cover text. A style takes any [`text`][text] argument, such as `size`, `weight`, `style`, `fill` or `tracking`, plus `upper` and `underline`.
-
-  - `title`: `(size: 18pt, weight: "bold", upper: true)`
-  - `kind`: `(size: 14pt, weight: "bold", upper: true)`
-  - `subtitle`: `(size: 18pt, weight: "bold", upper: true)`
-  - `details`: `(size: 14pt, weight: "bold")`, the `cover-details` rows
-  - `label`: `(:)`, "Mata Kuliah :", "Dosen Pengampu :", "Disusun oleh :"
-  - `course`: `(weight: "bold")`
-  - `lecturer-name`: `(:)`
-  - `student-name`: `(:)`
-  - `id`: `(:)`, the "NIP ..." and "NIM ..." lines
-  - `institution`: `(weight: "bold", upper: true)`, university, faculty, department, program and year
-
-- `institution-order`\
-  type: [array]\
-  default: `("university", "faculty", "department", "program", "year")`\
-  description: Institution lines from top to bottom. Leave a key out to hide its line.
-
-- `institution-render`\
-  type: [function] or [auto]\
-  default: `auto`\
-  description: Draws the institution block yourself. The function gets one dictionary with `university`, `faculty`, `department`, `program`, `year` and `lines`, the filled lines in `institution-order`. for example, `institution-render: it => strong(it.lines.join(" · "))`.
-
+- `order`\
+  Sets page order and replaces this default array.
+  `("title", "kind", "subtitle", "cover-details", "logo", "course", "lecturers", "students", "university", "faculty", "department", "program", "year")`
+  Omit a name to hide its block. Insert content such as `[Group 3]` between names to print it there.
+  Jilid skips empty blocks. A detail row with one empty side prints its other side.
+- `title`, `subtitle`\
+  Default to 18 pt, bold, and uppercase.
+- `kind`, `cover-details`\
+  Default to 14 pt, bold, and uppercase for their values.
+- `logo`\
+  Accepts `width`, which defaults to `8cm`. An image with its own width keeps that width.
+- `course`\
+  Prints its value in bold and accepts `label`.
+- `lecturers`\
+  Prints names in bold and accepts `label`, `id-label`, and `id-pos`.
+  `id-pos` defaults to `"below"`. Set it to `"right"` for IDs beside names.
+- `students`\
+  Prints names in regular weight and accepts `label`, `id-label`, `id-pos`, and `columns`.
+  `id-pos` defaults to `"right"`. Set it to `"below"` for IDs under names.
+  `columns: auto` tries one, two, and three columns in order. Set a positive integer to select a column count.
+- `university`, `year`\
+  Print in bold capitals.
+- `faculty`, `department`, `program`\
+  Print in bold capitals and accept `label` as a prefix that takes their style.
 - `render`\
-  type: [function] or [auto]\
-  default: `auto`\
-  description: Draws the whole cover yourself. The function gets one dictionary with `title`, `kind`, `subtitle`, `details`, `course`, `lecturers`, `students`, `logo`, `university`, `faculty`, `department`, `program` (the last three already prefixed, e.g. "FAKULTAS Teknik"), `year` and `labels`. The styles and layout options above no longer apply.
+  Defaults to `auto`. To draw your own cover, provide a function that takes one dictionary.
+  Its keys match `jilid`'s cover data arguments, including `cover-details`.
+  Institution values are raw, and people are arrays of dictionaries. Your function controls styling, order, and labels.
 
-If the cover runs onto a second page, lower `logo-width`, the `details`
-size or the `gap-*` options, or set `student-columns`.
+Every block accepts `above`, which defaults to `auto`. With `auto`, your first visible block
+starts 2 cm below its top margin. Titles, logo, people, and institution each form a group.
+Consecutive blocks in a group use small gaps. A change of group takes one share of remaining height,
+with a minimum of 0.5 cm. Own content follows its previous block's group.
+Set a length such as `3mm` for fixed space or a fraction such as `2fr` for a weighted share.
 
-for example:
+Every text block accepts [`text`][text] settings such as `size`, `weight`, `fill`, and `tracking`,
+plus `upper` and `underline`. Text without a listed size inherits your document text size.
+Other labels and IDs follow their block's size and use regular weight. To style a label, pass styled content.
+
+Set `label` or `id-label` to `auto` for built-in wording, `none` to hide it, or your own text or content.
+Indonesian defaults include “Mata Kuliah :”, “Dosen Pengampu :”, “Disusun oleh :”,
+“FAKULTAS”, “JURUSAN”, and “PROGRAM STUDI”. English uses “Course :”, “Lecturer :”,
+“Prepared by :”, “FACULTY OF”, “DEPARTMENT OF”, and “STUDY PROGRAM OF”. Both use “NIP”
+for lecturer IDs and “NIM” for student IDs. For another language, supply each visible cover label.
+
+When a cover is too tall, Jilid reports its excess height. Reduce block sizes, logo width,
+or `above` gaps, or increase student columns.
+
+In your show rule, set `cover` to move your kind above your title and style individual blocks.
 
 ```typ
 #show: jilid.with(
+  title: [Judul Laporan],
   kind: [Laporan],
+  students: (name: "Nama Mahasiswa"),
+  // logo: image("logo.png"),
   cover: (
-    kind: (style: "italic"),
-    student-name: (style: "normal", upper: true),
+    order: ("kind", "title", "logo", "students"),
+    title: (size: 14pt),
+    logo: (width: 5cm),
+    students: (label: [Oleh], columns: 1),
   ),
-  labels: (students: [Oleh]),
 )
 ```
 
@@ -574,15 +555,14 @@ footer: (
 
 type: [dictionary]\
 default: `(:)`\
-description: Every word jilid puts on the page. `lang` picks the defaults,
-and `labels` replaces single words with your own [content] or [str].
+description: Replacements for body text such as outline titles and reference names.
+`lang` picks defaults, and `labels` accepts your own [content] or [str].
+Set cover labels in their `cover` blocks.
 
-for example:
+For example, add these replacements to your `jilid` show rule.
 
 ```typ
 labels: (
-  students: [Disusun oleh : \ Kelompok 3],  // cover, with the group below
-  student-id: none,         // cover: the student number without "NIM"
   figure: "Gbr.",           // captions and refs: "Gbr. 2.1"
   toc: [ISI],               // "DAFTAR ISI"
 )
@@ -590,9 +570,6 @@ labels: (
 
 Keys, with their `id` and `en` defaults:
 
-- `course`, `lecturer`, `students`: Mata Kuliah :, Dosen Pengampu :, Disusun oleh : / Course :, Lecturer :, Prepared by :
-- `student-id`, `lecturer-id`: NIM, NIP / NIM, NIP
-- `program`, `faculty`, `department`: PROGRAM STUDI, FAKULTAS, JURUSAN / STUDY PROGRAM OF, FACULTY OF, DEPARTMENT OF
 - `toc`, `lof`, `lot`, `loc`, `appendix-list`: DAFTAR ISI, GAMBAR, TABEL, KODE, LAMPIRAN / TABLE OF CONTENTS, LIST OF FIGURES, TABLES, CODES, APPENDICES
 - `bibliography`, `appendices`, `appendix`, `chapter`: DAFTAR PUSTAKA, LAMPIRAN-LAMPIRAN, Lampiran, BAB / BIBLIOGRAPHY, APPENDICES, Appendix, CHAPTER
 - `appendix-short`: L / A, before figure numbers in appendices, e.g. "Gambar L1.2"
@@ -622,13 +599,38 @@ An error message lists any missing keys.
 - `zebraw`\
   description: The zebraw package, for highlighted lines and comments in code blocks.
 
+## Migrating from 0.2
+
+| 0.2 option | Replacement |
+| --- | --- |
+| `cover.top` | Set `above` on your first visible block. |
+| `cover.logo-width` | `cover.logo.width` |
+| `cover.kind-pos` | Move `kind` in `cover.order`. |
+| `cover.gap` | Set `above` on `cover.course`, `cover.lecturers`, or `cover.students`. |
+| `cover.gap-institution` | Set `above` on your first visible institution block. |
+| `cover.gap-logo` | Set `above` on `cover.logo` and your next visible block. |
+| `cover.student-columns` | `cover.students.columns` |
+| `cover.student-id-pos` | `cover.students.id-pos` |
+| `cover.details` | `cover.cover-details` |
+| `cover.label` | Set each block's `size` or pass styled label content. |
+| `cover.lecturer-name` | `cover.lecturers` |
+| `cover.student-name` | `cover.students` |
+| `cover.id` | Set `size` on `cover.lecturers` or `cover.students` to size IDs with names. |
+| `cover.institution` | Style `cover.university`, `cover.faculty`, `cover.department`, `cover.program`, and `cover.year` individually. |
+| `cover.institution-order` | List all visible blocks in `cover.order`, including institution lines. |
+| `cover.institution-render` | Insert custom content in `cover.order` or draw your entire cover with `cover.render`. |
+| `labels.course`, `labels.lecturer`, `labels.students` | `cover.course.label`, `cover.lecturers.label`, `cover.students.label` |
+| `labels.lecturer-id`, `labels.student-id` | `cover.lecturers.id-label`, `cover.students.id-label` |
+| `labels.faculty`, `labels.department`, `labels.program` | `cover.faculty.label`, `cover.department.label`, `cover.program.label` |
+| `cover.render` callback data | Use `it.cover-details` and supply any labels or institution prefixes in your function. |
+
 ## Migrating from 0.1
 
 - `appendices[]` becomes one `appendix(title: [..])[..]` per appendix.
 - `frontmatter[= Title ..]` becomes `frontmatter(title: [Title])[..]`.
 - `frontmatter` no longer takes `numbering`, `start-page` or `outlined`.
 - `margin` is `"digital"` by default. For the old margins, set `margin: "print"`.
-- Lecturer names are plain by default. For the old look, set `cover: (lecturer-name: (weight: "bold", style: "italic", underline: true))`.
+- For bold italic underlined lecturer names, set `cover: (lecturers: (weight: "bold", style: "italic", underline: true))`.
 - DAFTAR ISI lines up titles and starts sub-chapter rows under the chapter title. For the old look, set `outlines: (toc-indent: auto)`.
 
 ## Contributing

@@ -1,163 +1,249 @@
+#import "../labels.typ": cover-labels
 #import "../state.typ": section, sections
 #import "../utils.typ": filled, prefixed, styled
 
-#let default-cover(c, it) = {
-  let t = it.labels
+#let top-space-cm = 2cm
+#let min-share-cm = 0.5cm
+#let title-gap-cm = 0.1cm
+#let detail-gap-cm = 0.5cm
+#let people-gap-cm = 0.2cm
+#let institution-gap-cm = 0.1cm
+#let student-column-gutter-em = 1.5em
+#let student-grid-gap-em = 1em
+#let student-cell-inset-pt = 4pt
+#let auto-columns = (1, 2, 3)
 
-  let id-line(label, person) = {
-    let id = person.at("id", default: none)
-    if not filled(id) [] else if not filled(label) {
-      styled(c.id, [#id])
-    } else { styled(c.id, [#label #id]) }
-  }
+#let visible(value) = filled(value) and value != []
 
-  let title-text = styled(c.title, it.title)
-  let kind-text = styled(c.kind, it.kind)
+#let text-line(style, value, words, cols) = styled(style, value)
 
-  let logo = if it.logo != none {
-    set image(width: c.logo-width)
-    it.logo
-  }
-
-  let lecturers = if it.lecturers.len() > 0 [
-    #styled(c.label, t.lecturer)\
-    #for l in it.lecturers [
-      #styled(c.lecturer-name, l.name)\
-      #if filled(l.at("id", default: none)) [#id-line(t.lecturer-id, l)\ ]
-    ]
-    #v(c.gap)
-  ]
-
-  // A grid that jilid fills column by column.
-  // With id-pos "right", the name and the ID sit side by side.
-  // With id-pos "below", the ID sits under the name in one cell.
-  let students(cols) = if it.students.len() == 0 { none } else {
-    let list = it.students
-    let beside = c.student-id-pos == "right"
-    let rows = calc.ceil(list.len() / cols)
-    let cells = range(rows * cols).map(j => {
-      let i = calc.rem(j, cols) * rows + calc.quo(j, cols)
-      if i >= list.len() { if beside { ([], []) } else { [] } } else {
-        let s = list.at(i)
-        let name = styled(c.student-name, s.name)
-        if beside { (name, id-line(t.student-id, s)) } else [
-          #name
-          #if filled(s.at("id", default: none)) [\ #id-line(t.student-id, s)]
-        ]
-      }
-    })
-
-    context stack(
-      spacing: par.leading,
-      styled(c.label, t.students),
-      align(center, grid(
-        columns: (auto,) * (if beside { 2 * cols } else { cols }),
-        // Make a gap between the name and the ID of a student.
-        column-gutter: if beside {
-          range(2 * cols - 1).map(g => if calc.odd(g) { 1.5em } else { 0pt })
-        } else { 1em },
-        row-gutter: if beside { par.leading } else { 1em },
-        align: if beside { (left, right) * cols } else { center },
-        inset: (x: 4pt),
-        ..if beside { cells.flatten() } else { cells },
-      )),
+#let details(style, rows, words, cols) = stack(
+  spacing: detail-gap-cm,
+  ..rows.map(((label, value)) => (
+    (
+      if visible(label) { text(size: style.size, label) },
+      if visible(value) { styled(style, value) },
     )
-  }
+      .filter(visible)
+      .join(linebreak())
+  )),
+)
 
-  let lines = c.institution-order.map(k => it.at(k)).filter(filled)
-  let institution = if c.institution-render == auto {
-    styled(c.institution, lines.join(linebreak()))
-  } else {
-    (c.institution-render)((
-      university: it.university,
-      faculty: it.faculty,
-      department: it.department,
-      program: it.program,
-      year: it.year,
-      lines: lines,
-    ))
-  }
+#let logo(style, value, words, cols) = {
+  set image(width: style.width)
+  value
+}
 
-  let body(cols) = align(center)[
-    #v(c.top)
+#let with-label(size, label, body) = if visible(label) {
+  context stack(spacing: par.leading, text(size: size, label), body)
+} else { body }
 
-    #if c.kind-pos == "top" [
-      #if filled(it.kind) { kind-text + v(0.1cm) }
-      #title-text
-    ] else [
-      #title-text
-      #if filled(it.kind) { v(0.1cm) + kind-text }
-    ]
+#let course(style, value, words, cols) = with-label(
+  style.size,
+  words.label,
+  styled(style, value),
+)
 
-    #if filled(it.subtitle) [
-      #v(0.5cm)
-      #styled(c.subtitle, it.subtitle)
-    ]
+#let person-name-and-id(style, person, label) = {
+  let name = if visible(person.name) { styled(style, person.name) }
+  let id = person.at("id", default: none)
+  if visible(id) {
+    id = text(size: style.size, if visible(label) { [#label #id] } else {
+      [#id]
+    })
+  } else { id = none }
+  (name, id)
+}
 
-    #for (label, value) in it.details [
-      #v(0.5cm)
-      #styled(c.details, [#label \ #value])
-    ]
+#let lecturers(style, people, words, cols) = with-label(
+  style.size,
+  words.label,
+  people
+    .map(p => {
+      let (name, id) = person-name-and-id(style, p, words.id-label)
+      (name, id)
+        .filter(visible)
+        .join(if words.id-pos == "below" { linebreak() } else { [ ] })
+    })
+    .join(linebreak()),
+)
 
-    #v(1fr)
-    #if logo != none { v(c.gap-logo) + logo + v(c.gap-logo) }
-    #v(1fr)
-
-    #if filled(it.course) [
-      #styled(c.label, t.course)\
-      #styled(c.course, it.course)
-      #v(c.gap)
-    ]
-
-    #lecturers
-    #students(cols)
-
-    #v(1fr)
-    #v(c.gap-institution)
-
-    #institution
-  ]
-
-  layout(size => {
-    let height(cols) = measure(block(width: size.width, body(cols))).height
-
-    // auto: use the fewest columns, up to 3, that fit.
-    // If none fit, use the shortest cover.
-    let cols = c.student-columns
-    if cols == auto {
-      let options = (1, 2, 3)
-      cols = options.find(n => height(n) <= size.height)
-      if cols == none { cols = options.sorted(key: height).first() }
+#let students(style, people, words, cols) = context {
+  let cols = calc.min(cols, people.len())
+  let beside = words.id-pos == "right"
+  let rows = calc.ceil(people.len() / cols)
+  let cells = range(rows * cols).map(j => {
+    let i = calc.rem(j, cols) * rows + calc.quo(j, cols)
+    let pair = if i < people.len() {
+      person-name-and-id(style, people.at(i), words.id-label)
+    } else { (none, none) }
+    if beside { pair.map(x => if x == none { [] } else { x }) } else {
+      [#pair.filter(visible).join(linebreak())]
     }
-    body(cols)
   })
+  with-label(style.size, words.label, align(center, grid(
+    columns: (auto,) * (if beside { 2 * cols } else { cols }),
+    column-gutter: if beside {
+      range(2 * cols - 1).map(g => if calc.odd(g) {
+        student-column-gutter-em
+      } else { 0pt })
+    } else { student-grid-gap-em },
+    row-gutter: if beside { par.leading } else { student-grid-gap-em },
+    align: if beside { (left, right) * cols } else { center },
+    inset: (x: student-cell-inset-pt),
+    ..if beside { cells.flatten() } else { cells },
+  )))
+}
+
+#let institution-line(style, value, words, cols) = styled(
+  style,
+  if visible(words.label) { prefixed(words.label, value) } else { value },
+)
+
+#let blocks = (
+  title: ("titles", title-gap-cm, text-line),
+  kind: ("titles", title-gap-cm, text-line),
+  subtitle: ("titles", detail-gap-cm, text-line),
+  cover-details: ("titles", detail-gap-cm, details),
+  logo: ("logo", min-share-cm, logo),
+  course: ("people", people-gap-cm, course),
+  lecturers: ("people", people-gap-cm, lecturers),
+  students: ("people", people-gap-cm, students),
+  university: ("institution", institution-gap-cm, text-line),
+  faculty: ("institution", institution-gap-cm, institution-line),
+  department: ("institution", institution-gap-cm, institution-line),
+  program: ("institution", institution-gap-cm, institution-line),
+  year: ("institution", institution-gap-cm, text-line),
+)
+
+#let cover-entries(cover, info, lang) = {
+  let entries = ()
+  let missing = ()
+  let previous-group = none
+  let gap = 0pt
+  let labels = cover-labels.at(lang, default: (:))
+  for name in cover.order {
+    if type(name) == content {
+      if visible(name) {
+        entries.push((
+          above: if entries.len() == 0 { top-space-cm } else { gap },
+          draw: cols => name,
+        ))
+      }
+      continue
+    }
+
+    let value = info.at(name)
+    if name == "cover-details" {
+      value = value.filter(row => row.any(visible))
+    }
+    if name in ("lecturers", "students") {
+      value = value.filter(p => (
+        visible(p.name) or visible(p.at("id", default: none))
+      ))
+    }
+    if not visible(value) or value == () { continue }
+
+    let (group, same-gap, render) = blocks.at(name)
+    let style = cover.at(name)
+    let above = style.remove("above")
+    if above == auto {
+      above = if entries.len() == 0 { top-space-cm } else if (
+        previous-group != none and previous-group != group
+      ) {
+        auto
+      } else { same-gap }
+    }
+    if name == "students" { let _ = style.remove("columns") }
+    let pos = style.remove("id-pos", default: none)
+    let words = (:)
+    for key in ("label", "id-label") {
+      let word = style.remove(key, default: none)
+      if word == auto {
+        let path = name + "." + key
+        if (
+          key == "label" or value.any(p => visible(p.at("id", default: none)))
+        ) {
+          if path not in labels { missing.push("`cover." + path + "`") }
+          word = labels.at(path, default: none)
+        } else { word = none }
+      }
+      words.insert(key, word)
+    }
+    entries.push((
+      above: above,
+      draw: cols => render(style, value, words + (id-pos: pos), cols),
+    ))
+    previous-group = group
+    gap = same-gap
+  }
+  assert(
+    missing.len() == 0,
+    message: "jilid: cover labels for language "
+      + repr(lang)
+      + " need values for "
+      + missing.join(", ")
+      + ".",
+  )
+  entries
+}
+
+#let check-cover-height(excess) = assert(
+  excess <= 0pt,
+  message: "jilid: cover exceeds one page by "
+    + repr(excess)
+    + ". Reduce block sizes, `cover.logo.width` or `above` gaps, or increase `cover.students.columns`.",
+)
+
+#let fit-cover(entries, cols, size) = {
+  let gaps = entries.map(e => e.above)
+  let n = gaps.filter(g => g == auto).len()
+  let fr = gaps.filter(g => type(g) == fraction).sum(default: 0fr) / 1fr
+  let compose(gaps, bodies) = stack(..gaps.zip(bodies).flatten())
+  let fixed = gaps.map(g => if g == auto or type(g) == fraction { 0pt } else {
+    g
+  })
+  let least-excess = none
+  for count in if cols == auto { auto-columns } else { (cols,) } {
+    let bodies = entries.map(e => align(center, (e.draw)(count)))
+    let used = measure(width: size.width, compose(fixed, bodies)).height
+    let free = size.height - used
+    let excess = min-share-cm * n - free
+    if excess <= 0pt {
+      let share = if n + fr > 0 { free / (n + fr) } else { 0pt }
+      let unit = if n > 0 and share < min-share-cm and fr > 0 {
+        (free - min-share-cm * n) / fr
+      } else { share }
+      return compose(
+        gaps.map(g => if g == auto {
+          calc.max(share, min-share-cm)
+        } else if type(g) == fraction { unit * (g / 1fr) } else { g }),
+        bodies,
+      )
+    }
+    least-excess = if least-excess == none { excess } else {
+      calc.min(least-excess, excess)
+    }
+  }
+  check-cover-height(least-excess)
 }
 
 #let cover-page(cfg) = {
-  let info = cfg.info
-  let t = cfg.t
-  let unit(label, value) = if filled(value) { prefixed(label, value) }
-  let render = if cfg.cover.render == auto {
-    default-cover.with(cfg.cover)
-  } else { cfg.cover.render }
-
+  let cover = cfg.cover
+  let data = cfg.info
+  let body = if cover.render == auto {
+    let entries = cover-entries(cover, data, cfg.lang)
+    set par(justify: false, first-line-indent: 0pt)
+    layout(size => fit-cover(entries, cover.students.columns, size))
+  } else {
+    let body = (cover.render)(data)
+    layout(size => {
+      check-cover-height(measure(width: size.width, body).height - size.height)
+      body
+    })
+  }
   page(numbering: none, footer: none)[
     #section.update(sections.cover)
-    #render((
-      title: info.title,
-      kind: info.kind,
-      subtitle: info.subtitle,
-      details: info.cover-details,
-      course: info.course,
-      lecturers: info.lecturers,
-      students: info.students,
-      logo: info.logo,
-      university: info.university,
-      faculty: unit(t.faculty, info.faculty),
-      department: unit(t.department, info.department),
-      program: unit(t.program, info.program),
-      year: info.year,
-      labels: t,
-    ))
+    #body
   ]
 }

@@ -9,7 +9,7 @@
   )),
   university: "Nama Universitas",
   year: "2026",
-  cover: (student-columns: 2, student-id-pos: "below"),
+  cover: (students: (columns: 2, id-pos: "below")),
   outlines: (toc: false),
 )
 

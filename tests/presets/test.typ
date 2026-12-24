@@ -54,6 +54,16 @@
       ),
     )
 )
+#let cover-preset = (
+  preset-fixture
+    + (
+      options: (cover: (title: (size: 16pt), order: ("title", "students"))),
+      locks: (
+        "cover.title.size": (reason: "Use 16 pt for cover titles", page: 10),
+        "cover.order": (reason: "Use this cover order", page: 10),
+      ),
+    )
+)
 
 #let fails-with(run, ..parts) = {
   let msg = catch(run)
@@ -78,6 +88,57 @@
 #assert.eq(resolved.footer.text, (size: 11pt, weight: "regular", fill: gray))
 #assert.eq(resolved.labels, (figure: "Figure", table: "Tab."))
 #assert.eq(resolved.code.zebraw, false)
+#assert.eq(
+  resolve-options(none, registry, (cover: (title: (size: 14pt)))).cover,
+  defaults.cover + (title: defaults.cover.title + (size: 14pt)),
+)
+#assert.eq(catch(() => jilid(preset: cover-preset, [])), none)
+#assert.eq(
+  catch(() => jilid(preset: cover-preset, cover: (students: (columns: 2)), [])),
+  none,
+)
+#let cover = resolve-options(cover-preset, registry, (
+  cover: defaults.cover,
+)).cover
+#assert.eq(cover.title, defaults.cover.title + (size: 16pt))
+#assert.eq(cover.order, ("title", "students"))
+#let cover = resolve-options(cover-preset, registry, (
+  cover: (students: (columns: 2)),
+)).cover
+#assert.eq(cover.title.size, 16pt)
+#assert.eq(cover.students.columns, 2)
+#fails-with(
+  () => jilid(preset: cover-preset, cover: (title: (size: 14pt)), []),
+  "locks `cover.title.size`",
+  "Guide page 10",
+)
+#fails-with(
+  () => jilid(preset: cover-preset, cover: (order: ("students",)), []),
+  "locks `cover.order`",
+)
+#assert.eq(
+  resolve-options(
+    cover-preset,
+    registry,
+    (cover: (order: ("students",))),
+    unlock: (
+      "cover.order",
+    ),
+  )
+    .cover
+    .order,
+  ("students",),
+)
+#fails-with(
+  () => resolve-options(
+    preset-fixture + (options: (labels: (students: [By]))),
+    registry,
+    (:),
+  ),
+  "example-ft-2025",
+  "`labels.students`",
+  "`cover.students.label`",
+)
 #assert.eq(
   resolve-options(
     preset-fixture + (options: (code: (zebraw: false))),

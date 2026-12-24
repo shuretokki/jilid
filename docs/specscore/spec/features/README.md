@@ -11,6 +11,7 @@ Feature specifications for this project.
 | Feature | Status | Description |
 |---------|--------|-------------|
 | [University presets](university-presets/README.md) | In Review | Load campus layout rules from versioned preset files. |
+| [Cover blocks](cover-blocks/README.md) | In Review | Edit a cover with settings that match what it prints. |
 
 ## Open Questions
 

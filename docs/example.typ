@@ -15,13 +15,17 @@
   // placeholder logo from logoipsum.com, see logoipsum.com/license.
   logo: image("logo.svg"),
   cover: (
-    logo-width: 5cm,
-    student-name: (style: "italic", weight: "bold", underline: true),
-    student-id-pos: "below",
+    logo: (width: 5cm),
+    students: (
+      style: "italic",
+      weight: "bold",
+      underline: true,
+      id-pos: "below",
+      label: [Disusun oleh : \ Kelompok 3],
+    ),
   ),
   cover-details: (([Detail], [Tambahan]),),
   bibliography: bibliography("refs.bib", style: "ieee"),
-  labels: (students: [Disusun oleh : \ Kelompok 3]),
   numbering: (
     position: "top",
   ),

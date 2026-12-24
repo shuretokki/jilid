@@ -13,7 +13,7 @@ Each group holds every setting for one thing, including its printed words. Repla
 
 Some default looks change too:
 
-- Covers have more space between blocks. Lecturer names are bold, and cover detail values print in bold capitals.
+- Covers have more space between blocks. Lecturer names are bold. Cover detail values print in bold capitals, and their labels in regular weight.
 - Cover IDs print without NIP or NIM. Bring them back with `lecturers: (id-label: auto)` and `students: (id-label: auto)` inside `cover`.
 - Footer text and page number share one row when there is room.
 - A cover taller than one page stops with an error.

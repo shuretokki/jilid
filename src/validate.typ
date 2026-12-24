@@ -102,14 +102,18 @@
   }
   if hits.len() == 0 { return }
   let (path, replacement) = hits.first()
-  assert(false, message: prefix + if hits.len() == 1 {
-    "`" + path + "` was replaced. Please " + replacement + "."
-  } else {
-    "these options were replaced:"
-    for (path, replacement) in hits {
-      "\n- `" + path + "`: " + replacement + "."
-    }
-  })
+  assert(
+    false,
+    message: prefix
+      + if hits.len() == 1 {
+        "`" + path + "` was replaced. Please " + replacement + "."
+      } else {
+        "these options were replaced:"
+        for (path, replacement) in hits {
+          "\n- `" + path + "`: " + replacement + "."
+        }
+      },
+  )
 }
 
 // Turn one person or a list of people into a list.

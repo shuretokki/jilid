@@ -1,12 +1,12 @@
 ---
 format: https://specscore.md/feature-specification
-status: In Review
+status: Approved
 ---
 
 # Feature: University presets
 
 > [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/university-presets?op=explore) | [Edit](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/university-presets?op=edit) | [Ask question](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/university-presets?op=ask) | [Request change](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/university-presets?op=request-change) |
-**Status:** In Review
+**Status:** Approved
 **Source Ideas:** [Issue 3](https://github.com/shuretokki/jilid/issues/3)
 
 ## Summary

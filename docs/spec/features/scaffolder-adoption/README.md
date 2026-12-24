@@ -1,12 +1,12 @@
 ---
 format: https://specscore.md/feature-specification
-status: In Review
+status: Approved
 ---
 
 # Feature: Scaffolder adoption
 
 > [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/scaffolder-adoption?op=explore) | [Edit](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/scaffolder-adoption?op=edit) | [Ask question](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/scaffolder-adoption?op=ask) | [Request change](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/scaffolder-adoption?op=request-change) |
-**Status:** In Review
+**Status:** Approved
 **Source Ideas:** —
 
 ## Summary

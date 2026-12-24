@@ -4,7 +4,7 @@ default: major
 
 # Options are grouped by what they change on a page
 
-Each group holds every setting for one thing, including its printed words. Replaced 0.2 options stop with an error that names their replacement.
+Each group holds every setting for one thing, including its printed words. Replaced 0.2 options stop with one error that lists each replacement.
 
 - `cover` has one block per argument, and `cover.order` sets page order.
 - `chapter`, `section`, `subsection`, `subsubsection`, and `appendix` replace `headings`, `numbering`, and their labels.

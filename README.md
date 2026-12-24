@@ -615,6 +615,8 @@ Use this show rule to add “Halaman” before each footer number.
 
 ## Migrating from 0.2
 
+Jilid stops with one error that lists every replaced option in your document and what to use now.
+
 | 0.2 option | Replacement |
 | --- | --- |
 | `cover.top` | Set `above` on your first visible block. |

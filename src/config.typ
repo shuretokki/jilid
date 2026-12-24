@@ -71,13 +71,16 @@
   ),
   caption: (size: 10pt, gap: 1em, render: auto),
   link: (font: auto, size: 0.85em, fill: blue.darken(20%), underline: true),
-  figure: (label: auto),
+  figure: (label: auto, above: auto, below: auto),
   equation: (label: auto),
   table: (
     label: auto,
     size: 10pt,
     breakable: false,
     header: (fill: none, weight: "regular"),
+    lines: "all",
+    above: auto,
+    below: auto,
   ),
   page-numbers: (
     front: bottom + center,
@@ -87,7 +90,9 @@
     front-numbering: "i",
     appendix-count: "body",
     label: auto,
+    edge: auto,
   ),
+  references: (title: auto, leading: auto, spacing: auto),
   outlines: (
     order: ("contents", "tables", "figures", "code", "appendices"),
     contents: (
@@ -96,11 +101,13 @@
       indent: "title",
       appendices: false,
       chapter: (weight: "bold"),
+      leading: auto,
+      spacing: auto,
     ),
-    tables: (title: auto),
-    figures: (title: auto),
-    code: (title: auto),
-    appendices: (title: auto),
+    tables: (title: auto, leading: auto, spacing: auto),
+    figures: (title: auto, leading: auto, spacing: auto),
+    code: (title: auto, leading: auto, spacing: auto),
+    appendices: (title: auto, leading: auto, spacing: auto),
     leader: ".",
     align-titles: "each",
   ),
@@ -125,6 +132,10 @@
   check: is-page-position,
   message: "must be none or a top or bottom alignment, e.g. `bottom + right`",
 )
+#let length-or-auto = (
+  check: v => v == auto or type(v) == length,
+  message: "must be auto or a length",
+)
 #let rules = (
   ..cover-rules,
   "cover.logo.width": (
@@ -147,9 +158,18 @@
   "appendix.group-title": cover-label-rule,
   "code.label": cover-label-rule,
   "figure.label": cover-label-rule,
+  "figure.above": length-or-auto,
+  "figure.below": length-or-auto,
   "equation.label": cover-label-rule,
   "table.label": cover-label-rule,
+  "table.above": length-or-auto,
+  "table.below": length-or-auto,
+  "table.lines": one-of("all", "horizontal", "none"),
   "page-numbers.label": cover-label-rule,
+  "page-numbers.edge": length-or-auto,
+  "references.title": cover-label-rule,
+  "references.leading": length-or-auto,
+  "references.spacing": length-or-auto,
   "outlines.contents.title": cover-label-rule,
   "outlines.tables.title": cover-label-rule,
   "outlines.figures.title": cover-label-rule,
@@ -190,6 +210,11 @@
     message: "must be true, false, or a dictionary of zebraw options, e.g. `(lang: false)`",
   ),
 )
+#for name in defaults.outlines.order {
+  for key in ("leading", "spacing") {
+    rules.insert("outlines." + name + "." + key, length-or-auto)
+  }
+}
 
 #let text-style-paths = (
   cover-text-styles

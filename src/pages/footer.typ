@@ -41,7 +41,12 @@
   let sec = section.get()
   let pos = number-position(cfg, sec)
   if pos != none and pos.y == top {
-    align(if pos.x == none { center } else { pos.x }, page-number(cfg, sec))
+    let x = if pos.x == none { center } else { pos.x }
+    let num = page-number(cfg, sec)
+    let edge = cfg.page-numbers.edge
+    if edge == auto { align(x, num) } else {
+      place(top + x, dy: edge, num)
+    }
   }
 }
 
@@ -81,5 +86,11 @@
     right: style.remove("right"),
     part: sec,
   )
-  if hook == auto { default-footer(style, pos, args) } else { hook(args) }
+  let body = if hook == auto { default-footer(style, pos, args) } else {
+    hook(args)
+  }
+  let edge = cfg.page-numbers.edge
+  if hook != auto or edge == auto or args.number == none { body } else {
+    place(bottom, dy: -edge, block(width: 100%, spacing: 0pt, body))
+  }
 }

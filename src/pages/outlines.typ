@@ -122,6 +122,12 @@
   body
 }
 
+#let outline-spacing(opts, body) = {
+  show outline.entry: set par(leading: opts.leading) if opts.leading != auto
+  show outline.entry: set block(spacing: opts.spacing) if opts.spacing != auto
+  body
+}
+
 // DAFTAR ISI.
 // if `outlines.contents.appendices` is false, list only group title.
 // DAFTAR LAMPIRAN then lists the appendices.
@@ -156,7 +162,7 @@
   })
   show outline.entry.where(level: 1): it => {
     let loc = it.element.location()
-    v(0.5em, weak: true)
+    if opts.spacing == auto { v(0.5em, weak: true) }
     context {
       let appendix = (
         it.element.numbering != none and section.at(loc) == sections.back
@@ -176,7 +182,7 @@
   show outline.entry: it => {
     let indent = opts.indent
     if it.level < 2 or indent == auto { return it }
-    v(0.5em, weak: true)
+    if opts.spacing == auto { v(0.5em, weak: true) }
     context {
       let widths = level-widths()
       let x = if indent == "title" {
@@ -205,20 +211,23 @@
       if opts.title != none {
         [#heading(level: 1, numbering: none, opts.title)#contents-title]
       } else { pagebreak(weak: true) }
-      outline(title: none, depth: opts.depth, target: sel)
+      outline-spacing(
+        opts,
+        outline(title: none, depth: opts.depth, target: sel),
+      )
     }
   }
 }
 
 // DAFTAR TABEL, GAMBAR and KODE.
-#let figure-list(kind, title) = context {
+#let figure-list(kind, opts) = context {
   let target = figure.where(kind: kind)
   if query(target).any(f => (
     f.outlined and (f.caption != none or f.numbering != none)
   )) {
     pagebreak(weak: true)
-    if title != none { heading(level: 1, numbering: none)[#title] }
-    outline(title: none, target: target)
+    if opts.title != none { heading(level: 1, numbering: none)[#opts.title] }
+    outline-spacing(opts, outline(title: none, target: target))
   }
 }
 
@@ -231,8 +240,8 @@
   if not query(target).any(h => h.outlined) { return }
 
   pagebreak(weak: true)
-  let title = cfg.outlines.appendices.title
-  if title != none { heading(level: 1, numbering: none)[#title] }
+  let opts = cfg.outlines.appendices
+  if opts.title != none { heading(level: 1, numbering: none)[#opts.title] }
   show outline.entry: it => context dotted-row(
     cfg,
     it.element.location(),
@@ -240,7 +249,7 @@
     h1-title(cfg, it.element.body, appendix: it.element.numbering != none),
     width: number-width(cfg, "back"),
   )
-  outline(title: none, target: target)
+  outline-spacing(opts, outline(title: none, target: target))
 }
 
 #let outlines(cfg) = {
@@ -252,7 +261,7 @@
     } else if name == "appendices" {
       appendix-list(cfg)
     } else {
-      figure-list(kinds.at(name), cfg.outlines.at(name).title)
+      figure-list(kinds.at(name), cfg.outlines.at(name))
     }
   }
 }

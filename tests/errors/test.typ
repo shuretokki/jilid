@@ -51,14 +51,14 @@
   "`outlines.figures.title`",
   "`outlines.code.title`",
   "`outlines.appendices.title`",
-  "`bibliography-title`",
+  "`references.title`",
   "`cover.course.label`",
   lang: "de",
   title: [Titel],
   course: [Kurs],
   bibliography: bibliography("/tests/assets/refs.bib"),
 )
-#fails-with("`labels` was replaced", "`bibliography-title`", labels: (
+#fails-with("`labels` was replaced", "`references.title`", labels: (
   tittle: [X],
 ))
 #fails-with("`logo` must be content", logo: "x.png")
@@ -78,6 +78,14 @@
   appendix-count: "Body",
 ))
 #fails-with("`page-numbers.body` must be", page-numbers: (body: left + horizon))
+#fails-with("`page-numbers.edge` must be", page-numbers: (edge: 2))
+#fails-with("`references.title` must be", references: (title: 2))
+#fails-with("`references.leading` must be", references: (leading: false))
+#fails-with("`outlines.tables.spacing` must be", outlines: (
+  tables: (spacing: none),
+))
+#fails-with("`figure.below` must be", figure: (below: "wide"))
+#fails-with("`table.lines` must be one of", table: (lines: "vertical"))
 #fails-with("`table.breakable` must be one of", table: (breakable: "yes"))
 #fails-with("unknown option `table.header.fil`", "`fill`", table: (
   header: (fil: red),
@@ -197,7 +205,7 @@
     page-numbers: (label: "Seite", front-numbering: n => text(str(n))),
     outlines: (order: ("contents",), contents: (title: [Inhalt])),
     bibliography: bibliography("/tests/assets/refs.bib"),
-    bibliography-title: [Literatur],
+    references: (title: [Literatur]),
     title: [Titel],
     course: [Kurs],
     cover: (course: (label: [Kurs])),

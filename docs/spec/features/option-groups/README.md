@@ -39,11 +39,13 @@ Default output SHALL stay identical to output before this feature, page by page.
 | `caption` | `size: 10pt`, `gap: 1em`, `render: auto` |
 | `link` | `font: auto`, `size: 0.85em`, `fill: blue.darken(20%)`, `underline: true` |
 | `code` | `label: auto`, `font: auto`, `size: 10pt`, `fill: luma(240)`, `zebraw: true` |
-| `figure`, `equation` | `label: auto` |
-| `table` | `label: auto`, `size: 10pt`, `breakable: false`, `header: (fill: none, weight: "regular")` |
-| `page-numbers` | `front`, `body`, `chapter-start`, and `appendix` positions, `front-numbering: "i"`, `appendix-count: "body"`, `label: auto` |
+| `figure` | `label: auto`, `above: auto`, `below: auto` |
+| `equation` | `label: auto` |
+| `table` | `label: auto`, `size: 10pt`, `breakable: false`, `header: (fill: none, weight: "regular")`, `lines: "all"`, `above: auto`, `below: auto` |
+| `page-numbers` | `front`, `body`, `chapter-start`, and `appendix` positions, `front-numbering: "i"`, `appendix-count: "body"`, `label: auto`, `edge: auto` |
 | `footer` | `left`, `center`, `right`, `size: 9pt`, `weight: "bold"`, `render: auto` |
 | `outlines` | `order`, one dictionary per list, `leader: "."`, `align-titles: "each"` |
+| `references` | `title: auto`, `leading: auto`, `spacing: auto` |
 
 ### Shared words
 
@@ -65,22 +67,34 @@ Positions SHALL use Typst alignments, such as `top + right` or `bottom + center`
 Every position defaults to `bottom + center`. `appendix: auto` follows `body`.
 `chapter-start` sets pages that open a chapter or an appendix group.
 `appendix-count` is `"body"` or `"front"` and names which count appendix pages continue.
+`edge` SHALL measure from a page's top edge to a top number's upper edge or from a page's bottom edge to a bottom number's lower edge.
+`auto` keeps standard placement. Standard footer text stays above a bottom number. A custom footer renderer controls its own layout.
 
 ### Tables
 
 `table.breakable` SHALL let a table figure continue on its next page.
 `table.header` SHALL style cells in a `table.header` element, or a first row when a table has none.
+`table.lines` SHALL select all cell borders, horizontal cell borders, or no default cell borders through `"all"`, `"horizontal"`, and `"none"`.
+A Typst `table` stroke SHALL take precedence. Cover and signature tables SHALL keep their own borders.
+`table.above` and `table.below` SHALL set space around table figures. `figure.above` and `figure.below` SHALL set space around image figures.
 
 ### Outlines
 
 `outlines.order` SHALL list `contents`, `tables`, `figures`, `code`, and `appendices`, in that default order.
 It follows `cover.order`: a given list replaces it, and leaving a name out hides that list.
 Each list accepts `title: auto`. `contents` also accepts `depth: 3`, `indent: "title"`, `appendices: false`, and `chapter: (weight: "bold")`.
+Each list SHALL accept `leading` for space between lines in a row and `spacing` for space between rows.
+Both settings SHALL apply to chapter rows and lower levels in `contents`.
 A list without entries SHALL print nothing.
+
+### References
+
+`references.title` SHALL control a bibliography's title. A bibliography in a language without built-in labels requires a title value.
+`references.leading` SHALL set space between lines within an entry. `references.spacing` SHALL set space between entries.
 
 ### Other arguments
 
-`cover: none` SHALL replace `include-cover: false`. A new `bibliography-title` argument defaults to `auto`.
+`cover: none` SHALL replace `include-cover: false`.
 `labels` SHALL be removed after every word has its place.
 
 ### Editor suggestions
@@ -102,7 +116,7 @@ Presets SHALL set and lock any group by path, such as `chapter.size` or `page-nu
 
 This feature lands in two changes before 0.3.0.
 First: `text`, `paragraph`, `list`, `chapter`, `section`, `subsection`, `subsubsection`, `appendix`, `caption`, `link`, and `code`.
-Second: `figure`, `equation`, `table`, `page-numbers`, `footer`, `outlines`, `cover: none`, `bibliography-title`, and removal of `labels`.
+Second: `figure`, `equation`, `table`, `page-numbers`, `footer`, `outlines`, `references`, `cover: none`, and removal of `labels`.
 
 ## Acceptance Criteria
 

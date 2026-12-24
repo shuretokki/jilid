@@ -40,7 +40,7 @@
     id: [DAFTAR LAMPIRAN],
     en: [LIST OF APPENDICES],
   ),
-  bibliography-title: (id: [DAFTAR PUSTAKA], en: [BIBLIOGRAPHY]),
+  "references.title": (id: [DAFTAR PUSTAKA], en: [BIBLIOGRAPHY]),
 )
 
 /// Fill automatic labels and titles for a document language.
@@ -68,7 +68,7 @@
 
   for (path, words) in strings {
     let keys = path.split(".")
-    if path == "bibliography-title" and not has-bibliography { continue }
+    if path == "references.title" and not has-bibliography { continue }
     if keys.first() == "outlines" and keys.at(1) not in cfg.outlines.order {
       continue
     }

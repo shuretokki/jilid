@@ -56,7 +56,7 @@ project, add the following show rule to the top of your file.
   // cover-details: (([Mitra], [Nama Mitra]),),
   // text: (font: "Times New Roman"),
   // margin: "print",
-  // numbering: (position: "top"),
+  // page-numbers: (body: top + right),
 )
 
 #frontmatter(title: [Kata Pengantar])[ ... ]
@@ -87,7 +87,7 @@ web app project. Then set the font as shown below.
 
 jilid displays your document in this order:
 
-1. Cover, when `title` is set
+1. Cover, when you supply a title and leave cover enabled
 2. Front matter, from `#frontmatter(title: [..])[..]`
 3. Daftar Isi, then Daftar Tabel, Gambar, Kode and Lampiran when the
    document has any
@@ -159,7 +159,10 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
 - `bibliography`\
   type: [content] or `none`\
   default: `none`\
-  description: The result of a call to the [bibliography function][bibliography-fn], e.g. `bibliography("refs.bib", style: "apa")`.
+  Pass a call to [`bibliography`][bibliography-fn], such as `bibliography("refs.bib", style: "apa")`.
+
+- `bibliography-title`\
+  Defaults to `auto` (DAFTAR PUSTAKA or BIBLIOGRAPHY). Use `none` to hide this title or supply your own text or content.
 
 - `lang`\
   type: [str]\
@@ -176,11 +179,6 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
   default: `"digital"`\
   description: `"print"` has 4 cm on the left and 3 cm elsewhere, for bound copies. `"digital"` has 1 inch all round. Any [page margin] value also works.
 
-- `include-cover`\
-  type: [bool] or [auto]\
-  default: `auto`\
-  description: `auto` shows the cover when `title` is set.
-
 ### Select a preset
 
 - `preset` defaults to `none`. Pass a bundled name or a local dictionary.
@@ -193,7 +191,7 @@ without its year picks its newest year in your installed Jilid version. Use
 a full name for final documents because upgrades can add newer guides.
 
 Jilid starts with its defaults, applies your preset, then applies arguments
-you pass. Option groups and labels merge by key. Explicit defaults such as
+you pass. Option groups merge by key. Explicit defaults such as
 `margin: "digital"` still override preset values. Use `margin: auto` for
 Typst's automatic margin. `university` and `faculty` supply cover text.
 A group dictionary equal to its full default leaves preset values in place.
@@ -231,7 +229,7 @@ Import this dictionary in your report and pass it to `jilid`.
 
 Jilid treats local presets as unofficial. Use `meta.min-version` to specify
 which Jilid version your preset requires. Presets can set `lang`, `paper`,
-`margin`, `university`, `faculty`, `labels`, and any option group. Set report
+`margin`, `university`, `faculty`, `bibliography-title`, and any option group. Set report
 details such as `title`, `students`, or `logo` in your report.
 
 To lock a setting, set its value in `options` and add its path to `locks`.
@@ -239,6 +237,8 @@ For example, use `"chapter.size": (reason: "Chapter titles use 14 pt", page: 11)
 Jilid reports this reason and guide page if an override changes that value.
 
 ### `cover`
+
+Use `cover: none` to hide your cover. Use `title: []` for a cover without a title line.
 
 - `order`\
   Sets page order and replaces this default array.
@@ -268,6 +268,15 @@ Jilid reports this reason and guide page if an override changes that value.
   Defaults to `auto`. To draw your own cover, provide a function that takes one dictionary.
   Its keys match `jilid`'s cover data arguments, including `cover-details`.
   Institution values are raw, and people are arrays of dictionaries. Your function controls styling, order, and labels.
+
+- `size`, `weight`, `upper`, `underline`\
+  Style any text block, as in `title: (size: 14pt)`.
+- `above`\
+  Sets space above any block, including `logo`.
+- `width`, `columns`\
+  Set `logo` width and `students` column count.
+- `label`, `id-label`, `id-pos`\
+  Set words and ID placement on blocks that print them.
 
 Every block accepts `above`, which defaults to `auto`. With `auto`, your first visible block
 starts 2 cm below its top margin. Titles, logo, people, and institution each form a group.
@@ -304,13 +313,6 @@ In your show rule, set `cover` to move your kind above your title and style indi
   ),
 )
 ```
-
-### `typography`
-
-- `table-size`\
-  type: [length]\
-  default: `10pt`\
-  description: Text size inside tables.
 
 ### `text`
 
@@ -355,22 +357,21 @@ Groups that style text accept extra named [`text`][text] settings such as `track
   default: `0.75cm`\
   description: Marker column width. List text starts after this column.
 
-### `numbering`
+### `page-numbers`
 
-- `front`\
-  type: [str]\
-  default: `"i"`\
-  description: Page number style before the first chapter.
+- `front`, `body`, `chapter-start`\
+  Default to `bottom + center`. `chapter-start` applies to pages that open a chapter or your appendix group.
+- `appendix`\
+  Defaults to `auto` and follows `body` on other appendix pages.
+- `front-numbering`\
+  Defaults to `"i"`. Supply a Typst numbering pattern or a function that receives one page number.
+- `appendix-count`\
+  Defaults to `"body"`. Set `"front"` to continue front matter numbering in appendices.
+- `label`\
+  Defaults to `auto` (halaman or page). Use `none` to omit this word in references.
 
-- `back`\
-  type: [str]\
-  default: `"body"`\
-  description: Appendix page numbers. `"body"` continues the chapter page numbers, `"front"` continues the front matter ones.
-
-- `position`\
-  type: [str]\
-  default: `"bottom"`\
-  description: `"top"` puts chapter and appendix page numbers at the top right, except on pages that open a chapter. Front matter stays at the bottom.
+Use a top or bottom [alignment], such as `top + right` or `bottom + left`.
+Set a position to `none` to hide its page number. For example, `page-numbers: (body: bottom + right)` keeps opening numbers centered and other chapter page numbers at bottom right.
 
 ### `chapter`
 
@@ -448,93 +449,49 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
 
 ### `outlines`
 
-- `toc`\
-  type: [bool]\
-  default: `true`\
-  description: Show DAFTAR ISI.
-
-- `depth`\
-  type: [int]\
-  default: `3`\
-  description: Heading levels in DAFTAR ISI.
-
-- `tables`, `figures`, `codes`\
-  type: [bool]\
-  default: `true`\
-  description: Show DAFTAR TABEL, GAMBAR and KODE when the document has any.
-
-- `appendices`\
-  type: [bool]\
-  default: `true`\
-  description: Show DAFTAR LAMPIRAN when there are appendices.
-
-- `toc-appendices`\
-  type: [bool]\
-  default: `false`\
-  description: List each appendix in DAFTAR ISI too. `false` lists only the LAMPIRAN title, as most campus guidelines do.
-
-- `h1`\
-  type: [dictionary]\
-  default: `(weight: "bold")`\
-  description: Text style of chapter rows in DAFTAR ISI, like the cover styles.
-
+- `order`\
+  Replace `("contents", "tables", "figures", "code", "appendices")` to reorder or omit lists. Jilid skips empty lists.
+- `contents`, `tables`, `figures`, `code`, `appendices`\
+  Set options for each list, for example `outlines: (contents: (title: [ISI]))`.
+- `contents.title`, `tables.title`, `figures.title`, `code.title`, `appendices.title`\
+  Default to `auto`, which uses a built-in title. For Indonesian, these are DAFTAR ISI, DAFTAR TABEL, DAFTAR GAMBAR, DAFTAR KODE, and DAFTAR LAMPIRAN. Set `none` to show a list without its title.
+- `contents.depth`\
+  Defaults to `3` heading levels.
+- `contents.appendices`\
+  Defaults to `false`. Set `true` to include individual appendices in your contents list.
+- `contents.chapter`, `contents.chapter.weight`\
+  Style chapter rows. Defaults to `(weight: "bold")`.
+- `contents.indent`\
+  Defaults to `"title"`, aligning chapter titles and starting each lower level under its parent title. A length such as `1cm` indents each lower level by that amount. `auto` uses Typst's default indentation below chapter level.
 - `leader`\
-  type: [str], [content] or `none`\
-  default: `"."`\
-  description: Text repeated between an entry and its page number. `none` removes it.
-
+  Defaults to `"."`. Sets repeated content between entries and page numbers. Use `none` to remove it.
 - `align-titles`\
-  type: [str] or `none`\
-  default: `"each"`\
-  description: Where titles start in Daftar Gambar, Tabel, Kode and Lampiran. `"each"` starts every title in a list at the same place, after the widest number such as "Gambar 2.10". `"shared"` uses one place for all of these lists. `none` puts each title right after its number.
-
-- `toc-indent`\
-  type: [str], [auto] or [length]\
-  default: `"title"`\
-  description: Where titles start in DAFTAR ISI. `"title"` aligns chapter titles and puts each lower-level row under its parent title. For example, "1.1" sits under "PENDAHULUAN". A length such as `1cm` aligns chapter titles and indents each lower level by that length. `0cm` puts those rows at the left. `auto` puts each title right after its number and uses the Typst default for the rows below.
+  Defaults to `"each"`, which aligns titles after each list's widest number. Use `"shared"` for a common width across figure, table, code, and appendix lists. Use `none` to put each title directly after its number.
 
 ### `footer`
 
-- `enabled`\
-  type: [bool]\
-  default: `true`\
-  description: Show a footer on every page except the cover.
-
-- `left`\
-  type: [content] or `none`\
-  default: `none`\
-  description: Footer text, above the page number.
-
-- `show-page-number`\
-  type: [bool]\
-  default: `true`\
-  description: Show the page number.
-
-- `page-number-align`\
-  type: [alignment]\
-  default: `center`\
-  description: Page number alignment.
-
-- `text`\
-  type: [dictionary]\
-  default: `(size: 9pt, weight: "bold")`\
-  description: Text style of `left`, like the cover styles.
-
+- `left`, `center`, `right`\
+  Default to `none`. Set content for any of these positions. A bottom page number appears below this row. A top page number appears independently in your header.
+- `size`, `weight`\
+  Default to `9pt` and `"bold"`. Add other [`text`][text] options directly to `footer`.
 - `render`\
-  type: [function] or [auto]\
-  default: `auto`\
-  description: Draws the footer yourself. The function gets one dictionary with `number` (the page number, or `none` where it is not shown), `left` (the current footer text) and `part` (`"front"`, `"main"` or `"back"`). The other footer options, except `enabled` and `show-page-number`, no longer apply.
+  Defaults to `auto`. Pass a function to draw your own footer. It gets `left`, `center`, `right`, `part` (`"front"`, `"main"`, or `"back"`), and `number` (page number content or `none` when a number is hidden or in your header). Apply your own alignment and text styles in this function.
 
-for example, "Halaman 3" on the right:
+Use this show rule to add “Halaman” before each footer number.
 
 ```typ
-footer: (
-  left: [Laporan Praktikum],
-  render: it => grid(
-    columns: (1fr, auto),
-    emph(it.left), if it.number != none [Halaman #it.number],
+#import "@preview/jilid:0.2.0": jilid
+#show: jilid.with(
+  footer: (
+    left: [Laporan Praktikum],
+    render: it => grid(
+      columns: (1fr, auto),
+      emph(it.left), if it.number != none [Halaman #it.number],
+    ),
   ),
 )
+
+= Pendahuluan
 ```
 
 ### `code`
@@ -562,32 +519,26 @@ footer: (
   default: `10pt`\
   description: Code text size.
 
-### `labels`
+### `figure`
 
-type: [dictionary]\
-default: `(:)`\
-description: Replacements for body text such as outline titles and reference names.
-`lang` picks defaults, and `labels` accepts your own [content] or [str].
-Set cover labels in their `cover` blocks.
+- `label`\
+  Defaults to `auto` (Gambar or Figure) in captions, lists, and references. Use `none` to hide this word or supply your own, such as `figure: (label: "Gbr.")`.
 
-For example, add these replacements to your `jilid` show rule.
+### `equation`
 
-```typ
-labels: (
-  figure: "Gbr.",           // captions and refs: "Gbr. 2.1"
-  toc: [ISI],               // "DAFTAR ISI"
-)
-```
+- `label`\
+  Defaults to `auto` (Persamaan or Equation) in references. Use `none` to hide this word.
 
-Keys, with their `id` and `en` defaults:
+### `table`
 
-- `toc`, `lof`, `lot`, `loc`, `appendix-list`: DAFTAR ISI, GAMBAR, TABEL, KODE, LAMPIRAN / TABLE OF CONTENTS, LIST OF FIGURES, TABLES, CODES, APPENDICES
-- `bibliography`: DAFTAR PUSTAKA / BIBLIOGRAPHY
-- `figure`, `table`, `equation`: Gambar, Tabel, Persamaan / Figure, Table, Equation
-- `page`: halaman / page
-
-For a language other than `id` or `en`, supply these words and any words that option groups require.
-Jilid reports each missing option path.
+- `label`\
+  Defaults to `auto` (Tabel or Table) in captions, lists, and references. Use `none` to hide this word.
+- `size`\
+  Defaults to `10pt` inside cells. Add other [`text`][text] options to style cell text.
+- `breakable`\
+  Defaults to `false`. Use `true` to let table figures span pages.
+- `header`, `header.fill`, `header.weight`\
+  Style explicit `table.header` cells or use first-row cells in tables without an explicit header. Default values `(fill: none, weight: "regular")` keep existing styling.
 
 ## Functions
 
@@ -645,6 +596,22 @@ Jilid reports each missing option path.
 | `numbering.appendix-prefix` | `appendix.show-number`. Set `appendix.weight: "bold"` if you previously hid numbers and want to keep bold titles. |
 | `labels.chapter`, `labels.section`, `labels.code` | `chapter.label`, `section.label`, `code.label` |
 | `labels.appendix`, `labels.appendix-short`, `labels.appendices` | `appendix.label`, `appendix.short-label`, `appendix.group-title` |
+| `typography` | `text`, `caption`, `link`, and `table` |
+| `typography.table-size` | `table.size` |
+| `numbering` | `page-numbers` or `numbering` in a heading or appendix group |
+| `numbering.front`, `numbering.back` | `page-numbers.front-numbering`, `page-numbers.appendix-count` |
+| `numbering.position` | Use `page-numbers: (body: top + right)` for `"top"`. Bottom is already standard. |
+| `include-cover` | Use `cover: none` for `false`. For `true` without a title, use `title: []`. For automatic display, omit this argument. |
+| `footer.enabled` | Remove footer text and custom rendering. To hide numbers too, set every page-number position to `none`. |
+| `footer.show-page-number` | Set `page-numbers.front`, `body`, `chapter-start`, and `appendix` to `none` to hide numbers. |
+| `footer.page-number-align` | Set each bottom position to `bottom +` your horizontal alignment. |
+| `footer.text` | Move its text styles directly into `footer`. |
+| `outlines.toc`, `outlines.tables`, `outlines.figures`, `outlines.codes`, `outlines.appendices` booleans | List visible names in `outlines.order`. Use `contents` for `toc` and `code` for `codes`. |
+| `outlines.depth`, `outlines.toc-appendices`, `outlines.h1`, `outlines.toc-indent` | `outlines.contents.depth`, `outlines.contents.appendices`, `outlines.contents.chapter`, `outlines.contents.indent` |
+| `labels` | Set `label` or `title` in each option group, or use `bibliography-title`. |
+| `labels.figure`, `labels.table`, `labels.equation`, `labels.page` | `figure.label`, `table.label`, `equation.label`, `page-numbers.label` |
+| `labels.toc`, `labels.lot`, `labels.lof`, `labels.loc`, `labels.appendix-list` | `outlines.contents.title`, `outlines.tables.title`, `outlines.figures.title`, `outlines.code.title`, `outlines.appendices.title` |
+| `labels.bibliography` | `bibliography-title` |
 
 ## Migrating from 0.1
 
@@ -653,7 +620,7 @@ Jilid reports each missing option path.
 - `frontmatter` no longer takes `numbering`, `start-page` or `outlined`.
 - `margin` is `"digital"` by default. For the old margins, set `margin: "print"`.
 - For bold italic underlined lecturer names, set `cover: (lecturers: (weight: "bold", style: "italic", underline: true))`.
-- DAFTAR ISI lines up titles and starts sub-chapter rows under the chapter title. For the old look, set `outlines: (toc-indent: auto)`.
+- DAFTAR ISI aligns titles and starts subchapter rows under their chapter title. To restore Typst's default indentation, set `outlines: (contents: (indent: auto))`.
 
 ## Contributing
 

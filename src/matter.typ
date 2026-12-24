@@ -1,4 +1,4 @@
-#import "state.typ": page-label, section, sections
+#import "state.typ": appendix-group-start, page-label, section, sections
 #import "rules/text.typ": para-rules
 #import "pages/outlines.typ": outline-entry-rules, outlines
 
@@ -201,14 +201,14 @@
     if back.len() > 0 {
       pagebreak(weak: true)
 
-      if cfg.numbering.back == "front" {
+      if cfg.page-numbers.appendix-count == "front" {
         let end-marker = query(<jilid-marker-front-end>).first()
         let val = counter(page).at(end-marker.location()).first()
         counter(page).update(val + 1)
       }
 
       section.update(sections.back)
-      [#metadata(none) <jilid-section-back>]
+      [#metadata(none)#appendix-group-start]
       if cfg.appendix.group-title != none {
         heading(
           level: 1,
@@ -237,7 +237,7 @@
     [#metadata((
       front: start(<jilid-section-front>),
       body: start(<jilid-section-body>),
-      back: start(<jilid-section-back>),
+      back: start(appendix-group-start),
     )) <jilid-pages>]
   }
 }

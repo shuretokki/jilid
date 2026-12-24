@@ -1,5 +1,5 @@
 #import "cover-options.typ": (
-  check-cover-order, cover-defaults, cover-id-position-rule, cover-label-rule,
+  check-order, cover-defaults, cover-id-position-rule, cover-label-rule,
   cover-rules, cover-text-args, cover-text-styles,
 )
 #import "utils.typ": hook, one-of
@@ -7,16 +7,13 @@
 #let defaults = (
   cover: cover-defaults,
   footer: (
-    enabled: true,
     left: none,
-    show-page-number: true,
-    page-number-align: center,
-    // The text style of `left`.
-    text: (size: 9pt, weight: "bold"),
-    // A function that draws the footer from the page number and the text.
+    center: none,
+    right: none,
+    size: 9pt,
+    weight: "bold",
     render: auto,
   ),
-  typography: (table-size: 10pt),
   text: (font: auto, size: 12pt),
   paragraph: (
     justify: true,
@@ -74,44 +71,38 @@
   ),
   caption: (size: 10pt, gap: 1em, render: auto),
   link: (font: auto, size: 0.85em, fill: blue.darken(20%), underline: true),
-  numbering: (
-    // The page number style before the first chapter, such as "i".
-    front: "i",
-    // "body" continues the chapter page numbers in the appendices.
-    // "front" continues the front matter page numbers.
-    back: "body",
-    // "bottom" puts page numbers in the footer.
-    // "top" puts chapter and appendix page numbers at the top right.
-    // A page that opens a chapter keeps its number at the bottom.
-    position: "bottom",
+  figure: (label: auto),
+  equation: (label: auto),
+  table: (
+    label: auto,
+    size: 10pt,
+    breakable: false,
+    header: (fill: none, weight: "regular"),
+  ),
+  page-numbers: (
+    front: bottom + center,
+    body: bottom + center,
+    chapter-start: bottom + center,
+    appendix: auto,
+    front-numbering: "i",
+    appendix-count: "body",
+    label: auto,
   ),
   outlines: (
-    depth: 3,
-    toc: true,
-    figures: true,
-    tables: true,
-    codes: true,
-    // Show DAFTAR LAMPIRAN if the document has appendices.
-    appendices: true,
-    // List each appendix in DAFTAR ISI too.
-    // If false, DAFTAR ISI lists only the LAMPIRAN title.
-    toc-appendices: false,
-    // The text style of chapter rows in DAFTAR ISI.
-    h1: (weight: "bold"),
-    // The text between an entry and its page number, repeated to fill the line.
-    // none removes it.
+    order: ("contents", "tables", "figures", "code", "appendices"),
+    contents: (
+      title: auto,
+      depth: 3,
+      indent: "title",
+      appendices: false,
+      chapter: (weight: "bold"),
+    ),
+    tables: (title: auto),
+    figures: (title: auto),
+    code: (title: auto),
+    appendices: (title: auto),
     leader: ".",
-    // Where titles start in Daftar Gambar, Tabel, Kode and Lampiran.
-    // "each" starts every title in a list at the same place, after the widest number such as "Gambar 2.10".
-    // "shared" uses one place for all of these lists.
-    // none puts each title right after its number.
     align-titles: "each",
-    // Where titles start in DAFTAR ISI.
-    // "title" lines up the chapter titles, and a row below chapter level starts under the title of the level above.
-    // A length, such as 1cm, also lines up the chapter titles and moves each lower level by that length.
-    // 0cm puts the rows below chapter level at the left.
-    // auto puts each title right after its number and uses the Typst default for the rows below.
-    toc-indent: "title",
   ),
   code: (
     label: auto,
@@ -126,6 +117,13 @@
 #let numbering-rule = (
   check: v => v == none or type(v) in (str, function),
   message: "must be none, a numbering pattern or a function",
+)
+#let is-page-position(v) = (
+  v == none or (type(v) == alignment and v.y in (top, bottom))
+)
+#let page-position-rule = (
+  check: is-page-position,
+  message: "must be none or a top or bottom alignment, e.g. `bottom + right`",
 )
 #let rules = (
   ..cover-rules,
@@ -148,6 +146,15 @@
   "appendix.short-label": cover-label-rule,
   "appendix.group-title": cover-label-rule,
   "code.label": cover-label-rule,
+  "figure.label": cover-label-rule,
+  "equation.label": cover-label-rule,
+  "table.label": cover-label-rule,
+  "page-numbers.label": cover-label-rule,
+  "outlines.contents.title": cover-label-rule,
+  "outlines.tables.title": cover-label-rule,
+  "outlines.figures.title": cover-label-rule,
+  "outlines.code.title": cover-label-rule,
+  "outlines.appendices.title": cover-label-rule,
   "chapter.numbering": numbering-rule,
   "section.numbering": numbering-rule,
   "subsection.numbering": numbering-rule,
@@ -155,10 +162,26 @@
   "appendix.numbering": numbering-rule,
   "chapter.page-break": one-of(true, false),
   "appendix.show-number": one-of(true, false),
-  "numbering.back": one-of("body", "front"),
-  "numbering.position": one-of("bottom", "top"),
+  "table.breakable": one-of(true, false),
+  "page-numbers.front": page-position-rule,
+  "page-numbers.body": page-position-rule,
+  "page-numbers.chapter-start": page-position-rule,
+  "page-numbers.appendix": (
+    check: v => v == auto or is-page-position(v),
+    message: "must be auto, none or a top or bottom alignment",
+  ),
+  "page-numbers.front-numbering": (
+    check: v => type(v) in (str, function),
+    message: "must be a numbering pattern or a function",
+  ),
+  "page-numbers.appendix-count": one-of("body", "front"),
   "outlines.align-titles": one-of("each", "shared", none),
-  "outlines.toc-indent": (
+  "outlines.contents.appendices": one-of(true, false),
+  "outlines.contents.depth": (
+    check: v => type(v) == int and v >= 1,
+    message: "must be a positive integer",
+  ),
+  "outlines.contents.indent": (
     check: v => v in ("title", auto) or type(v) in (length, relative),
     message: "must be \"title\", auto or a length, e.g. `1cm`",
   ),
@@ -168,12 +191,6 @@
   ),
 )
 
-// Options that take any `text` argument, plus `upper` and `underline`.
-// jilid does not check their keys, and a user key replaces only that key.
-#let text-styles = (
-  "footer.text",
-  "outlines.h1",
-)
 #let text-style-paths = (
   cover-text-styles
     + (
@@ -186,6 +203,10 @@
       "caption",
       "link",
       "code",
+      "table",
+      "table.header",
+      "footer",
+      "outlines.contents.chapter",
     )
 )
 
@@ -213,6 +234,9 @@
   if path in text-style-paths {
     choices += cover-text-args.filter(k => k not in schema)
   }
+  if path in ("footer", "outlines.contents.chapter") {
+    choices += ("upper", "underline")
+  }
   for (key, value) in user {
     let name = if path == "" { key } else { path + "." + key }
     assert(
@@ -224,9 +248,13 @@
         + choices.map(k => "`" + k + "`").join(", ")
         + ".",
     )
+    if name == "cover" and value == none {
+      out.insert(key, none)
+      continue
+    }
     let default = schema.at(key, default: none)
     if type(default) == dictionary {
-      let example = if name in text-styles or name in text-style-paths {
+      let example = if name in text-style-paths {
         "size"
       } else {
         default.keys().first()
@@ -243,11 +271,28 @@
           + ": ...)`.",
       )
       let prior = base.at(key)
-      out.insert(key, if name in text-styles { prior + value } else {
-        merge(prior, value, schema: default, path: name, source: source)
-      })
+      if prior == none { prior = default }
+      out.insert(key, merge(
+        prior,
+        value,
+        schema: default,
+        path: name,
+        source: source,
+      ))
     } else {
-      if name == "cover.order" { check-cover-order(value, prefix) }
+      if name == "cover.order" {
+        check-order(
+          value,
+          name,
+          defaults.cover.order,
+          prefix,
+          "block",
+          allow-content: true,
+        )
+      }
+      if name == "outlines.order" {
+        check-order(value, name, defaults.outlines.order, prefix, "list")
+      }
       if name in rules {
         let rule = rules.at(name)
         assert(

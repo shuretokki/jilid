@@ -44,6 +44,43 @@
   "labels.appendix-short": "use `appendix.short-label`",
   "labels.appendices": "use `appendix.group-title`",
   "labels.code": "use `code.label`",
+  "labels.figure": "use `figure.label`",
+  "labels.table": "use `table.label`",
+  "labels.equation": "use `equation.label`",
+  "labels.page": "use `page-numbers.label`",
+  "labels.toc": "use `outlines.contents.title`",
+  "labels.lot": "use `outlines.tables.title`",
+  "labels.lof": "use `outlines.figures.title`",
+  "labels.loc": "use `outlines.code.title`",
+  "labels.appendix-list": "use `outlines.appendices.title`",
+  "labels.bibliography": "use `bibliography-title`",
+  "typography.table-size": "use `table.size`",
+  "numbering.front": "use `page-numbers.front-numbering`",
+  "numbering.back": "use `page-numbers.appendix-count`",
+  "numbering.position": "use `page-numbers: (body: top + right)` for top numbering or keep its default bottom position",
+  "footer.enabled": "remove footer text and `footer.render` and set each `page-numbers` position to `none` to hide both",
+  "footer.show-page-number": "set each `page-numbers` position to `none` to hide numbers",
+  "footer.page-number-align": "set each bottom `page-numbers` position to `bottom +` your horizontal alignment",
+  "footer.text": "put text options directly in `footer`",
+  "outlines.toc": "use `outlines.order` to show or hide `contents`",
+  "outlines.tables": "use `outlines.order` to show or hide `tables`",
+  "outlines.figures": "use `outlines.order` to show or hide `figures`",
+  "outlines.codes": "use `outlines.order` to show or hide `code`",
+  "outlines.appendices": "use `outlines.order` to show or hide `appendices`",
+  "outlines.depth": "use `outlines.contents.depth`",
+  "outlines.toc-appendices": "use `outlines.contents.appendices`",
+  "outlines.h1": "use `outlines.contents.chapter`",
+  "outlines.toc-indent": "use `outlines.contents.indent`",
+  typography: "use `text`, `caption`, `link` and `table`",
+  numbering: "use `page-numbers` for pages and set `numbering` in each heading or appendix group",
+  labels: "set `label` or `title` in each option group, or use `bibliography-title`",
+  include-cover: "use `cover: none` to hide a cover, omit `include-cover` for automatic display, or use `title: []` to show a cover without a title",
+)
+
+#let outline-switches = (
+  "outlines.tables",
+  "outlines.figures",
+  "outlines.appendices",
 )
 
 #let check-replaced-options(options, source: none) = {
@@ -55,8 +92,11 @@
     let opts = if keys.len() == 1 { options } else {
       options.at(keys.first(), default: none)
     }
+    let key = keys.last()
+    if type(opts) != dictionary or key not in opts { continue }
+    if path in outline-switches and type(opts.at(key)) != bool { continue }
     assert(
-      type(opts) != dictionary or keys.last() not in opts,
+      false,
       message: prefix
         + "`"
         + path

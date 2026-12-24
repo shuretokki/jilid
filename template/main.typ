@@ -30,7 +30,8 @@
   // text: (font: "Times New Roman"),
   // chapter: (size: 14pt),
   // margin: "print",
-  // numbering: (position: "top"),
+  // page-numbers: (body: top + right),
+  // table: (breakable: true),
 )
 
 // Halaman depan muncul sebelum daftar isi, sesuai urutan penulisannya.

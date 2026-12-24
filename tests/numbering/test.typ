@@ -6,8 +6,11 @@
 // With `align-titles: none`, each list title comes right after its number.
 #import "/lib.typ": *
 #show: jilid.with(
-  include-cover: false,
-  outlines: (toc: false, align-titles: none),
+  cover: none,
+  outlines: (
+    order: ("tables", "figures", "code", "appendices"),
+    align-titles: none,
+  ),
   appendix: (upper: true),
 )
 

@@ -5,6 +5,7 @@
 // The label that marks where the appendix headings start.
 // `matter.flow` puts it after the appendices title.
 #let appendices-start = <jilid-appendices-start>
+#let contents-title = <jilid-contents-title>
 
 // A list row: `prefix` and `title`, the leader and the page number, linked to `loc`.
 // With a `width`, the prefix goes in a column of that width.
@@ -48,6 +49,7 @@
 
 // The figure number in the lists, such as "Gambar 2.1".
 #let figure-prefix(f) = {
+  if f.numbering == none { return none }
   let loc = f.location()
   let n = counter(figure.where(kind: f.kind)).at(loc).first()
   if f.supplement == [] { figure-number(loc, n) } else {
@@ -62,12 +64,12 @@
 
 // The width of the number column in the list `name`.
 // `name` is "toc", "back" or a figure kind.
-// DAFTAR ISI gets a column unless `toc-indent` is auto.
+// DAFTAR ISI gets a column unless `outlines.contents.indent` is auto.
 // With "shared", the figure, table, code and appendix lists share one width.
 // none puts the number right before the title.
 #let number-width(cfg, name) = {
   let mode = if name != "toc" { cfg.outlines.align-titles } else if (
-    cfg.outlines.toc-indent != auto
+    cfg.outlines.contents.indent != auto
   ) { "each" }
   if mode == none { return none }
   let numbered = query(heading.where(level: 1)).filter(h => (
@@ -76,8 +78,8 @@
   let in-back(h) = section.at(h.location()) == sections.back
   let rows(name) = if name == "toc" {
     numbered
-      .filter(h => cfg.outlines.toc-appendices or not in-back(h))
-      .map(h => styled(cfg.outlines.h1, heading-prefix(cfg, h)))
+      .filter(h => cfg.outlines.contents.appendices or not in-back(h))
+      .map(h => styled(cfg.outlines.contents.chapter, heading-prefix(cfg, h)))
   } else if name == "back" {
     numbered.filter(in-back).map(h => heading-prefix(cfg, h))
   } else {
@@ -121,26 +123,27 @@
 }
 
 // DAFTAR ISI.
-// If `outlines.toc-appendices` is false, it lists only the LAMPIRAN title.
+// if `outlines.contents.appendices` is false, list only group title.
 // DAFTAR LAMPIRAN then lists the appendices.
 #let table-of-contents(cfg) = {
+  let opts = cfg.outlines.contents
   // The headings that DAFTAR ISI lists.
   let target() = {
     let has-appendices = query(appendices-start).len() > 0
-    if has-appendices and not cfg.outlines.toc-appendices {
+    if has-appendices and not opts.appendices {
       selector(heading).before(appendices-start)
     } else { heading }
   }
   // The widest number at each heading level in DAFTAR ISI, such as "BAB VIII" and "1.10.".
   let level-widths() = {
     let hs = query(target()).filter(h => (
-      h.outlined and h.numbering != none and h.level <= cfg.outlines.depth
+      h.outlined and h.numbering != none and h.level <= opts.depth
     ))
-    range(1, cfg.outlines.depth + 1).map(level => widest(
+    range(1, opts.depth + 1).map(level => widest(
       hs
         .filter(h => h.level == level)
         .map(h => if level == 1 {
-          styled(cfg.outlines.h1, heading-prefix(cfg, h))
+          styled(opts.chapter, heading-prefix(cfg, h))
         } else {
           heading-prefix(cfg, h)
         }),
@@ -159,7 +162,7 @@
         it.element.numbering != none and section.at(loc) == sections.back
       )
       let title = h1-title(cfg, it.element.body, appendix: appendix)
-      styled(cfg.outlines.h1, dotted-row(
+      styled(opts.chapter, dotted-row(
         cfg,
         loc,
         heading-prefix(cfg, it.element),
@@ -168,11 +171,10 @@
       ))
     }
   }
-  // Without `toc-indent: auto`, jilid draws the rows below chapter level.
   // "title" starts each row under the title of the level above.
   // A length moves each level by that length.
   show outline.entry: it => {
-    let indent = cfg.outlines.toc-indent
+    let indent = opts.indent
     if it.level < 2 or indent == auto { return it }
     v(0.5em, weak: true)
     context {
@@ -193,38 +195,44 @@
     }
   }
 
-  if cfg.outlines.toc {
-    heading(level: 1, numbering: none)[#cfg.t.toc]
-    context outline(
-      title: none,
-      depth: cfg.outlines.depth,
-      target: target(),
-    )
+  context {
+    let sel = target()
+    if query(sel).any(h => (
+      h.outlined
+        and h.level <= opts.depth
+        and h.at("label", default: none) != contents-title
+    )) {
+      if opts.title != none {
+        [#heading(level: 1, numbering: none, opts.title)#contents-title]
+      } else { pagebreak(weak: true) }
+      outline(title: none, depth: opts.depth, target: sel)
+    }
   }
 }
 
 // DAFTAR TABEL, GAMBAR and KODE.
-#let figure-list(enabled, kind, title) = context {
-  if enabled and query(figure.where(kind: kind)).len() > 0 {
+#let figure-list(kind, title) = context {
+  let target = figure.where(kind: kind)
+  if query(target).any(f => (
+    f.outlined and (f.caption != none or f.numbering != none)
+  )) {
     pagebreak(weak: true)
-    heading(level: 1, numbering: none)[#title]
-    outline(
-      title: none,
-      target: figure.where(kind: kind),
-    )
+    if title != none { heading(level: 1, numbering: none)[#title] }
+    outline(title: none, target: target)
   }
 }
 
 // DAFTAR LAMPIRAN.
 #let appendix-list(cfg) = context {
-  if not cfg.outlines.appendices or query(appendices-start).len() == 0 {
+  if query(appendices-start).len() == 0 {
     return
   }
   let target = heading.where(level: 1).after(appendices-start)
-  if query(target).len() == 0 { return }
+  if not query(target).any(h => h.outlined) { return }
 
   pagebreak(weak: true)
-  heading(level: 1, numbering: none)[#cfg.t.appendix-list]
+  let title = cfg.outlines.appendices.title
+  if title != none { heading(level: 1, numbering: none)[#title] }
   show outline.entry: it => context dotted-row(
     cfg,
     it.element.location(),
@@ -237,9 +245,14 @@
 
 #let outlines(cfg) = {
   set par(leading: 0.65em)
-  table-of-contents(cfg)
-  figure-list(cfg.outlines.tables, table, cfg.t.lot)
-  figure-list(cfg.outlines.figures, image, cfg.t.lof)
-  figure-list(cfg.outlines.codes, raw, cfg.t.loc)
-  appendix-list(cfg)
+  let kinds = (tables: table, figures: image, code: raw)
+  for name in cfg.outlines.order {
+    if name == "contents" {
+      table-of-contents(cfg)
+    } else if name == "appendices" {
+      appendix-list(cfg)
+    } else {
+      figure-list(kinds.at(name), cfg.outlines.at(name).title)
+    }
+  }
 }

@@ -12,6 +12,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Apply layout presets from local dictionaries or a bundled registry.
   Explicit arguments override preset values, and option groups merge by key.
   Presets can lock options, and `unlock` permits overrides by path.
+- Let table figures span pages and style table headers with `table` options.
+- Position page numbers by document part and add left, center, or right footer text.
 
 ### Changed
 
@@ -24,6 +26,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Breaking:** Configure text, paragraphs, lists, headings, appendices, captions,
   web links, and code in their own option groups. Set section numbering by level.
   See [Migrating from 0.2][cover-migration] for replacement paths.
+- **Breaking:** Configure page numbers, tables, figures, equations, footers, and individual outlines in their own groups. Use `cover: none` to hide your cover.
+- **Breaking:** Replace `labels` with group label and title options or `bibliography-title`. For another language, one error lists missing option paths.
+- Custom footer renderers retain `number`, `left`, and `part`, and also receive `center` and `right`.
 
 ## [0.2.0] - 2026-10-06
 

@@ -6,10 +6,12 @@
 #import "rules/text.typ": para-rules, text-rules
 #import "rules/headings.typ": heading-rules
 #import "rules/figures.typ": figure-rules
+#import "rules/tables.typ": table-rules
 #import "rules/refs.typ": ref-rules
-#import "pages/cover.typ": cover-page
+#import "pages/cover.typ": cover-layout, cover-page
 #import "pages/footer.typ": page-footer, page-header
 #import "matter.typ": flow
+#import "state.typ": bibliography-heading
 #import "utils.typ": plain
 
 /// Formats a report, proposal or thesis for an Indonesian university.
@@ -54,7 +56,7 @@
 /// - margin (str, length, dictionary, auto): Set `"digital"` for 1 inch on each side.
 ///   Set `"print"` for a 4 cm left margin and 3 cm elsewhere.
 ///   Set `auto` for Typst's automatic margin.
-/// - include-cover (bool, auto): If `auto`, jilid makes a cover when `title` is not empty.
+/// - bibliography-title (auto, content, str, none): Override or hide your bibliography title.
 /// - preset (none, str, dictionary): Select a bundled name or pass a local dictionary.
 /// - unlock (array): List paths for locked options you want to override.
 /// - body (content): The document. The show rule gives it to jilid.
@@ -94,16 +96,16 @@
   paper: not-set,
   /// `"digital"`, `"print"` or any page margin value.
   margin: not-set,
-  /// If `auto`, jilid makes a cover when `title` is not empty.
-  include-cover: auto,
+  /// Override or hide your bibliography title.
+  bibliography-title: not-set,
   /// Select a bundled preset by name or pass a local dictionary.
   /// Use `none` to skip preset loading.
   preset: none,
   /// List paths for locked options you want to override.
   unlock: (),
+  /// Cover blocks and their order. Use `none` to hide your cover.
   cover: defaults.cover,
   footer: defaults.footer,
-  typography: defaults.typography,
   text: defaults.text,
   paragraph: defaults.paragraph,
   list: defaults.list,
@@ -112,13 +114,14 @@
   subsection: defaults.subsection,
   subsubsection: defaults.subsubsection,
   appendix: defaults.appendix,
-  numbering: defaults.numbering,
+  figure: defaults.figure,
+  equation: defaults.equation,
+  table: defaults.table,
+  page-numbers: defaults.page-numbers,
   outlines: defaults.outlines,
   caption: defaults.caption,
   link: defaults.link,
   code: defaults.code,
-  /// Supply custom words for figures, tables, equations and lists.
-  labels: (:),
   /// The document. The show rule gives it to jilid.
   body,
   ..extra-args,
@@ -133,7 +136,6 @@
     margin,
     faculty,
     university,
-    labels,
     ..cfg,
   ) = resolve-options(
     preset,
@@ -144,10 +146,9 @@
       margin: margin,
       faculty: faculty,
       university: university,
-      labels: labels,
+      bibliography-title: bibliography-title,
       cover: cover,
       footer: footer,
-      typography: typography,
       text: text,
       paragraph: paragraph,
       list: list,
@@ -156,7 +157,10 @@
       subsection: subsection,
       subsubsection: subsubsection,
       appendix: appendix,
-      numbering: numbering,
+      figure: figure,
+      equation: equation,
+      table: table,
+      page-numbers: page-numbers,
       outlines: outlines,
       caption: caption,
       link: link,
@@ -195,11 +199,18 @@
         ),
       )
   )
-  let shown = if include-cover == auto { title not in ("", none) } else {
-    include-cover
+  let shown = cfg.cover != none and title not in ("", none)
+  let plan = if shown and cfg.cover.render == auto {
+    cover-layout(cfg.cover, cfg.info, cfg.lang)
+  } else {
+    (entries: (), missing: ())
   }
-  let cover-content = if shown { cover-page(cfg) }
-  cfg = resolve-labels(cfg, labels)
+  cfg = resolve-labels(
+    cfg,
+    missing: plan.missing,
+    has-bibliography: bibliography != none,
+  )
+  let cover-content = if shown { cover-page(cfg, plan.entries) }
 
   // Turn the student names into plain text for the PDF metadata.
   set document(title: title, author: students.map(s => plain(s.name)))
@@ -219,8 +230,8 @@
   show: ref-rules.with(cfg)
 
   show: it => {
-    cover-content
-    flow(cfg, it)
+    if shown { table-rules(defaults.table, cover-content) }
+    table-rules(cfg.table, flow(cfg, it))
   }
 
   show: para-rules.with(cfg)
@@ -229,7 +240,13 @@
 
   if bibliography != none {
     pagebreak(weak: true)
-    heading(level: 1, numbering: none)[#cfg.t.bibliography]
+    if cfg.bibliography-title != none {
+      [#heading(
+          level: 1,
+          numbering: none,
+          cfg.bibliography-title,
+        )#bibliography-heading]
+    }
     set std.bibliography(title: none)
     bibliography
   }

@@ -1,5 +1,5 @@
 #import "config.typ": defaults, merge
-#import "labels.typ": strings
+#import "cover-options.typ": cover-label-rule
 #import "validate.typ": check-args, check-replaced-options
 
 #let not-set = () => none
@@ -9,6 +9,7 @@
   margin: "digital",
   university: "",
   faculty: "",
+  bibliography-title: auto,
 )
 #let installed-version = toml("../typst.toml").package.version
 #let parse-version(s) = version(s.split(".").map(int))
@@ -140,7 +141,7 @@
 /// - user: Explicit options and `not-set` markers for omitted scalar options.
 /// - unlock: Paths selected for lock overrides.
 ///
-/// Returns option groups, scalar options, and label overrides.
+/// Returns option groups and scalar options.
 #let resolve-options(preset, registry, user, unlock: ()) = {
   assert(
     type(unlock) == array and unlock.all(path => type(path) == str),
@@ -148,7 +149,6 @@
   )
   let cfg = defaults
   let scalars = scalar-defaults
-  let labels = (:)
   let locks = (:)
   let options = (:)
   let source = none
@@ -160,17 +160,6 @@
     check-replaced-options(options, source: source)
     let msg = "jilid: " + source + " "
     let groups = options
-    labels = groups.remove("labels", default: (:))
-    assert(
-      type(labels) == dictionary,
-      message: msg + "requires a `labels` dictionary.",
-    )
-    for key in labels.keys() {
-      assert(
-        key in strings,
-        message: msg + "has unknown option `labels." + key + "`.",
-      )
-    }
     for (key, val) in scalar-defaults {
       scalars.insert(key, groups.remove(key, default: val))
     }
@@ -179,6 +168,13 @@
       type(scalars.lang) == str,
       message: msg + "requires a string `lang`.",
     )
+    assert(
+      (cover-label-rule.check)(scalars.bibliography-title),
+      message: msg
+        + "option `bibliography-title` "
+        + cover-label-rule.message
+        + ".",
+    )
     cfg = merge(defaults, groups, source: source)
   }
 
@@ -186,18 +182,17 @@
   for (key, val) in defaults {
     if user.at(key, default: not-set) == val { let _ = user.remove(key) }
   }
-  let base = cfg + scalars + (labels: labels)
-  let given = user.remove("labels", default: (:))
-  assert(
-    type(given) == dictionary,
-    message: "jilid: `labels` must be a dictionary.",
-  )
-  labels += given
+  let base = cfg + scalars
   for key in scalar-defaults.keys() {
     let val = user.remove(key, default: not-set)
     if val != not-set { scalars.insert(key, val) }
   }
-  let out = merge(cfg, user) + scalars + (labels: labels)
+  assert(type(scalars.lang) == str, message: "jilid: `lang` must be a string.")
+  assert(
+    (cover-label-rule.check)(scalars.bibliography-title),
+    message: "jilid: `bibliography-title` " + cover-label-rule.message + ".",
+  )
+  let out = merge(cfg, user) + scalars
   check-locks(locks, unlock, options, base, out, source)
   out
 }

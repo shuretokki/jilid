@@ -1,56 +1,85 @@
-#import "../state.typ": footer-text, page-format, section, sections
+#import "../state.typ": (
+  appendix-group-start, bibliography-heading, footer-text, page-format, section,
+  sections,
+)
 #import "../utils.typ": styled
 
-// If `numbering.position` is "top", chapter and appendix pages show the number at the top right.
-// A page that opens a chapter keeps it at the bottom.
-#let number-on-top(cfg, sec) = (
-  cfg.numbering.position == "top"
-    and sec in (sections.main, sections.back)
-    and not query(heading.where(level: 1)).any(h => (
-      h.location().page() == here().page()
+#let footer-gap-em = 0.2em
+
+/// Select a number position for a page in context.
+///
+/// - cfg: Document options with resolved page number settings.
+/// - sec: Document part at this page.
+///
+/// Return an alignment, or `none` if this page has no printed number.
+#let number-position(cfg, sec) = {
+  let opts = cfg.page-numbers
+  if sec == sections.cover { return none }
+  if sec == sections.front { return opts.front }
+  let pos = if sec == sections.back and opts.appendix != auto {
+    opts.appendix
+  } else { opts.body }
+  if pos == opts.chapter-start { return pos }
+  let page = here().page()
+  let opens = if sec == sections.back {
+    query(appendix-group-start).any(m => m.location().page() == page)
+  } else {
+    query(heading.where(level: 1)).any(h => (
+      h.location().page() == page
+        and h.at("label", default: none) != bibliography-heading
     ))
-)
+  }
+  if opens { opts.chapter-start } else { pos }
+}
 
 #let page-number(cfg, sec) = text(size: cfg.text.size, numbering(
   page-format(cfg, sec),
   counter(page).get().first(),
 ))
 
-// Show the page number at the top right if `number-on-top` allows it.
 #let page-header(cfg) = context {
   let sec = section.get()
-  if cfg.footer.show-page-number and number-on-top(cfg, sec) {
-    align(right, page-number(cfg, sec))
+  let pos = number-position(cfg, sec)
+  if pos != none and pos.y == top {
+    align(if pos.x == none { center } else { pos.x }, page-number(cfg, sec))
   }
 }
 
-// The built-in footer: the text above the page number.
-// It gets the same data as a `footer.render` hook.
-#let default-footer(f, it) = [
-  #if it.left != none [
-    #align(left, styled(f.text, it.left))
-    #v(0.2em)
-  ]
-  #if it.number != none [
-    #align(f.page-number-align, it.number)
-  ]
-]
+#let default-footer(style, pos, it) = {
+  let parts = ((left, it.left), (center, it.center), (right, it.right))
+  let slots = parts.filter(((_, val)) => val != none)
+  if slots.len() == 1 {
+    let (x, val) = slots.first()
+    align(x, styled(style, val))
+  } else if slots.len() > 1 {
+    grid(
+      columns: (1fr, 1fr, 1fr),
+      align: (left, center, right),
+      ..parts.map(((_, val)) => [#styled(style, val)]),
+    )
+  }
+  if slots.len() > 0 { v(footer-gap-em) }
+  if it.number != none {
+    align(if pos.x == none { center } else { pos.x }, it.number)
+  }
+}
 
 #let page-footer(cfg) = context {
-  let f = cfg.footer
   let sec = section.get()
-  if sec == sections.cover or not f.enabled {
-    return none
-  }
+  if sec == sections.cover { return none }
   set par(first-line-indent: 0pt)
 
-  let left-text = footer-text.get()
-  let render = if f.render == auto { default-footer.with(f) } else { f.render }
-  render((
-    number: if f.show-page-number and not number-on-top(cfg, sec) {
-      page-number(cfg, sec)
-    },
-    left: if left-text == none { f.left } else { left-text },
+  let pos = number-position(cfg, sec)
+  let style = cfg.footer
+  let hook = style.remove("render")
+  let left = style.remove("left")
+  let val = footer-text.get()
+  let args = (
+    number: if pos != none and pos.y == bottom { page-number(cfg, sec) },
+    left: if val == none { left } else { val },
+    center: style.remove("center"),
+    right: style.remove("right"),
     part: sec,
-  ))
+  )
+  if hook == auto { default-footer(style, pos, args) } else { hook(args) }
 }

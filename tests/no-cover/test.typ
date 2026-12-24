@@ -5,12 +5,12 @@
 #import "/lib.typ": *
 #show: jilid.with(
   title: "Tanpa Sampul",
-  include-cover: false,
-  outlines: (toc: false),
+  cover: none,
+  outlines: (order: ("tables", "figures", "code", "appendices")),
   chapter: (upper: false, numbering: "1"),
   section: (numbering: "1.a."),
   link: (font: "Libertinus Serif", underline: false),
-  numbering: (front: "a"),
+  page-numbers: (front-numbering: "a"),
   footer: (
     render: it => [
       #line(length: 100%, stroke: 0.5pt + luma(150))

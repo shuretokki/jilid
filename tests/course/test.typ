@@ -2,7 +2,7 @@
 // The cover stays a report cover, even with the kind SKRIPSI.
 // Chapters do not start on a new page.
 // The program is above the university, and the faculty line is hidden.
-// With `toc-indent: auto`, DAFTAR ISI puts each chapter title right after its number.
+// with `outlines.contents.indent: auto`, each chapter title follows its number.
 #import "/lib.typ": *
 #show: jilid.with(
   title: [Laporan Praktikum Basis Data],
@@ -42,7 +42,7 @@
   year: "2026",
   chapter: (size: 14pt, above: 0pt, below: 12pt, page-break: false),
   code: (zebraw: false),
-  outlines: (toc-indent: auto),
+  outlines: (contents: (indent: auto)),
 )
 
 = Pertama

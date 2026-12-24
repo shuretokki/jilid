@@ -19,7 +19,7 @@
     logo: (width: 4cm),
     students: (size: 10pt, label: [Disusun oleh : \ Kelompok 3]),
   ),
-  outlines: (toc: false),
+  outlines: (order: ("tables", "figures", "code", "appendices")),
 )
 
 = Satu

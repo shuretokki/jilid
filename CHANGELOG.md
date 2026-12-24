@@ -5,6 +5,48 @@ All notable changes to jilid are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.3.0 (2026-12-24)
+
+### Breaking Changes
+
+- edit covers through named blocks (#23)
+- group text and heading options by what they affect (#24)
+- group page number, table, footer and outline options (#25)
+
+#### Options are grouped by what they change on a page
+
+Each group holds every setting for one thing, including its printed words. Replaced 0.2 options stop with one error that lists each replacement.
+
+- `cover` has one block per argument, and `cover.order` sets page order.
+- `chapter`, `section`, `subsection`, `subsubsection`, and `appendix` replace `headings`, `numbering`, and their labels.
+- `page-numbers`, `table`, `figure`, `caption`, `link`, `list`, and `references` replace settings from `typography`, `paragraph`, and `footer`.
+- `labels` and `include-cover` are gone. Set words in their own group, and hide a cover with `cover: none`.
+
+Some default looks change too:
+
+- Covers have more space between blocks. Lecturer names are bold. Cover detail values print in bold capitals, and their labels in regular weight.
+- Cover IDs print without NIP or NIM. Bring them back with `lecturers: (id-label: auto)` and `students: (id-label: auto)` inside `cover`.
+- Footer text and page number share one row when there is room.
+- A cover taller than one page stops with an error.
+
+See "Migrating from 0.2" in `README.md` for every replaced name.
+
+### Features
+
+- load university presets with user overrides (#22)
+- add spacing, line and position options for campus guides (#32)
+- loosen cover spacing and tidy the default footer (#33)
+- add preset for Unmul FKIP 2025 (#34)
+- add right-hand chapters, footnote size and minimum list items (#36)
+- add preset for IAIN Curup 2023 (#37)
+- list every replaced option in one error (#42)
+
+### Fixes
+
+- number a bibliography's first page like a chapter opening (#35)
+- handle typed cover labels, untitled bibliographies and blank pages (#38)
+- number each appendix opening like a chapter opening (#41)
+
 ## 0.2.0 (2026-10-06)
 
 This release changes how you write front matter and appendices, and it changes some default

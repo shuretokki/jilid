@@ -15,7 +15,7 @@ You need your campus guide as a public link and a GitHub account. You do not nee
 4. **Test it.** Run `just presets`. Copy `tests/preset-unmul-fkip/test.typ` to `tests/preset-<name>/test.typ` and select your preset there. Run `just test-update preset-<name>`, look at each image in its `ref` folder, then run `just check`.
 5. **Open a pull request.** Add a row to [bundled presets](../README.md#bundled-presets). Link your guide, and list every value that you chose yourself because your guide leaves it open or contradicts itself.
 
-If you cannot write Typst, open a feature request with a link to your guide.
+If you cannot write Typst, open a [campus preset request](https://github.com/shuretokki/jilid/issues/new/choose).
 
 ### Example
 

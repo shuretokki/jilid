@@ -34,10 +34,10 @@
 
 #figure(
   table(
-    columns: 3,
+    columns: (1fr, 2fr, 2fr),
     table.header([Kolom 1], [Kolom 2], [Kolom 3]),
-    [a], [b], [c],
-    [d], [e], [f],
+    lorem(2), lorem(8), lorem(6),
+    lorem(3), lorem(5), lorem(9),
   ),
   caption: [Judul Tabel],
 )

@@ -36,7 +36,15 @@
 #lorem(20)
 
 #for n in range(6) {
-  figure(table([Isi]), caption: [Judul Tabel])
+  figure(
+    table(
+      columns: (1fr, 2fr, 2fr),
+      table.header([Kolom 1], [Kolom 2], [Kolom 3]),
+      lorem(2), lorem(8), lorem(6),
+      lorem(3), lorem(5), lorem(9),
+    ),
+    caption: [Judul Tabel],
+  )
 }
 #figure(rect(width: 4cm, height: 2cm), caption: [Judul Gambar])
 

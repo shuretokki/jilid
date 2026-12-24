@@ -198,10 +198,14 @@ To override a preset setting, pass only that setting in its group.
 
 #### Bundled presets
 
+<!-- presets:start -->
+
 | Name | For | Guide | Status |
 | --- | --- | --- | --- |
 | `iain-curup-2023` | Institut Agama Islam Negeri Curup | [2023, in Indonesian](https://lpm.iaincurup.ac.id/wp-content/uploads/2024/02/1.BUKU-PEDOMAN-PENULISAN-SKRIPSI-2023.pdf) | `guide-based` |
 | `unmul-fkip-2025` | Universitas Mulawarman, Fakultas Keguruan dan Ilmu Pendidikan | [2025, in Indonesian](https://mucm.unmul.ac.id/file/loadimage/77/files/Pedoman-Tugas-Akhir.pdf) | `guide-based` |
+
+<!-- presets:end -->
 
 These presets are unofficial. They follow published guides, and no university has reviewed or endorsed them.
 Check your current guide and ask your supervisor before you submit.

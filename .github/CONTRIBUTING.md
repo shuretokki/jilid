@@ -163,6 +163,8 @@ Start Docker first. This check downloads Typst dependencies and a pinned checker
 just watch              # preview template/main.typ with this checkout
 just fmt                # format all .typ files
 just new-test name      # create tests/name/test.typ
+just new-preset name    # create a university preset and its visual test
+just presets            # update presets/mod.typ and README's bundled presets
 just test-update name   # accept new reference images
 just thumbnail          # regenerate thumbnail.png from template/main.typ
 just example            # regenerate docs/example.pdf

@@ -56,6 +56,9 @@ Any other key SHALL stop with an error that names its preset.
 
 `presets/mod.typ` SHALL list every bundled preset, because Typst import paths must be literal.
 A recipe generates that file, and `just check` SHALL fail when it is out of date.
+That recipe also generates README's table of bundled presets from `meta` and `options`.
+`just check` SHALL fail when a bundled preset has a wrong name or year, an unknown status, no contributor, no university, an invalid lock, or no visual test. A status other than `unofficial` SHALL require a guide link.
+`just new-preset <name>` SHALL create a preset file and its visual test.
 Published packages SHALL include `presets/`.
 
 ### Precedence

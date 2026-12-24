@@ -58,12 +58,19 @@ typst-check: _example-check docs-check _typst-parallel-checks
 [parallel]
 _typst-parallel-checks: presets-check typst-format-check shellcheck typst-lint test
 
-# regenerate presets/mod.typ from bundled preset files
+# update presets/mod.typ and README's bundled presets table
 [group("typst")]
 [positional-arguments]
 [script("bash", "-euo", "pipefail")]
 @presets mode="write":
     bash scripts/presets.sh "$1"
+
+# create a university preset and its visual test
+[group("typst")]
+[positional-arguments]
+[script("bash", "-euo", "pipefail")]
+@new-preset name:
+    bash scripts/new-preset.sh "$1"
 
 [private]
 @presets-check:

@@ -3,6 +3,8 @@
 A preset turns a campus writing guide into Jilid options.
 This page explains how to add one and which rules every bundled preset follows.
 
+Bahasa Indonesia: [Tambahkan kampus Anda](./presets.id.md)
+
 ## Add your university
 
 You need your campus guide as a public link and a GitHub account. You do not need to edit `src/`.

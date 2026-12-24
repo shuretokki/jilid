@@ -31,8 +31,8 @@ used by your agent. The first command previews the changes. The second writes
 them. CI does not install skills.
 
 ```sh
-just specscore-skills /path/to/skills
-just specscore-skills /path/to/skills apply
+specscore --no-telemetry skills sync --dir /path/to/skills --dry-run
+specscore --no-telemetry skills sync --dir /path/to/skills
 ```
 
 ## Releasing (maintainer)

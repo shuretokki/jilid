@@ -15,7 +15,10 @@
 #assert.eq(prefixed(rect(), circle(), sep: br), [#rect()#br#circle()])
 
 #let numbers = (body: bottom + right, appendix-count: "front")
-#let cfg = (page-numbers: defaults.page-numbers + numbers)
+#let cfg = (
+  appendix: defaults.appendix,
+  page-numbers: defaults.page-numbers + numbers,
+)
 
 #let tbl(name) = figure(table([#name]), caption: [#name])
 
@@ -57,7 +60,7 @@ Isi.#footnote[#metadata(none)<note>#context [#metadata(text.size)<note-size>]Cat
 #appendix(title: [Foto])[
   #metadata(none)<second-appendix>
   #context [#metadata(number-position(cfg, section.get()))<appendix-number>]
-  #let own = (page-numbers: cfg.page-numbers + (appendix: none))
+  #let own = cfg + (page-numbers: cfg.page-numbers + (appendix: none))
   #context [#metadata(number-position(own, section.get()))<own-number>]
 ]
 

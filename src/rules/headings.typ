@@ -1,4 +1,4 @@
-#import "../state.typ": section, sections
+#import "../state.typ": has-divider, section, sections
 #import "../pages/breaks.typ": opening-break
 #import "../utils.typ": h1-title, heading-number, section-style, styled
 
@@ -18,6 +18,7 @@
     "label",
     "short-label",
     "group-title",
+    "divider-page",
     "numbering",
     "show-number",
     "upper",
@@ -58,19 +59,26 @@
           [#n \ #title]
         }
 
-        // The first appendix shares its page with the LAMPIRAN title.
+        // the first appendix shares its page with the LAMPIRAN title, unless that title has a divider page.
         let first-appendix = appendix and counter(heading).get().first() == 1
-        if chapter.page-break != false and not first-appendix {
+        let divider = has-divider(cfg) and sec == sections.back
+        if divider or (chapter.page-break != false and not first-appendix) {
           if sec == sections.main { opening-break(cfg) } else {
             pagebreak(weak: true)
           }
         }
 
-        align(if appendix { left } else { center })[
-          #v(chapter.above)
-          #styled(chapter-style, [#label])
-          #v(chapter.below)
-        ]
+        if divider and not numbered {
+          v(1fr)
+          align(center, styled(chapter-style, label))
+          v(1fr)
+        } else {
+          align(if appendix { left } else { center })[
+            #v(chapter.above)
+            #styled(chapter-style, [#label])
+            #v(chapter.below)
+          ]
+        }
       }
     } else {
       let style = section-style(cfg, it.level)

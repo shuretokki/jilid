@@ -5,6 +5,16 @@
 #let sections = (cover: "cover", front: "front", main: "main", back: "back")
 #let section = state("jilid-section", sections.front)
 #let appendix-group-start = <jilid-section-back>
+
+/// Tell whether an appendix group title has its own page.
+///
+/// - cfg: Document options.
+///
+/// Return false if no group title is set.
+#let has-divider(cfg) = (
+  cfg.appendix.divider-page and cfg.appendix.group-title != none
+)
+
 #let bibliography-start = <jilid-bibliography-start>
 
 // The text from `set-footer-text`.

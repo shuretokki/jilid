@@ -18,7 +18,7 @@
     paper: "a5",
     university: [Example],
     faculty: [Engineering],
-    headings: (h1: (size: 16pt)),
+    chapter: (size: 16pt),
     footer: (text: (size: 11pt, fill: gray)),
     labels: (figure: "Fig.", table: "Tab."),
     code: (zebraw: (lang: false)),
@@ -39,7 +39,7 @@
     + (
       locks: (
         paper: (reason: "Use A5 paper", page: 27),
-        "headings.h1.size": (reason: "Use 16 pt for chapter titles", page: 11),
+        "chapter.size": (reason: "Use 16 pt for chapter titles", page: 11),
         "footer.text.fill": (reason: "Use gray footer text", page: 12),
         "labels.figure": (reason: "Use an abbreviated figure label", page: 13),
         "code.zebraw.lang": (reason: "Hide code language names", page: 14),
@@ -50,7 +50,7 @@
   preset-fixture
     + (
       locks: (
-        "headings.h1": (reason: "Use a fixed chapter title style", page: 11),
+        chapter: (reason: "Use a fixed chapter title style", page: 11),
       ),
     )
 )
@@ -75,16 +75,16 @@
 }
 
 #let resolved = resolve-options("example-ft", registry, (
-  headings: (h1: (below: 9pt)),
+  chapter: (below: 9pt),
   footer: (text: (weight: "regular")),
   labels: (figure: "Figure"),
   code: (zebraw: false),
 ))
 #assert.eq(
-  resolved.headings.h1,
-  defaults.headings.h1 + (size: 16pt, below: 9pt),
+  resolved.chapter,
+  defaults.chapter + (size: 16pt, below: 9pt),
 )
-#assert.eq(resolved.headings.h2, defaults.headings.h2)
+#assert.eq(resolved.section, defaults.section)
 #assert.eq(resolved.footer.text, (size: 11pt, weight: "regular", fill: gray))
 #assert.eq(resolved.labels, (figure: "Figure", table: "Tab."))
 #assert.eq(resolved.code.zebraw, false)
@@ -93,6 +93,12 @@
   defaults.cover + (title: defaults.cover.title + (size: 14pt)),
 )
 #assert.eq(catch(() => jilid(preset: cover-preset, [])), none)
+#assert.eq(catch(() => jilid(preset: locked-preset, [])), none)
+#assert.eq(resolve-options(locked-preset, registry, defaults), resolve-options(
+  locked-preset,
+  registry,
+  (:),
+))
 #assert.eq(
   catch(() => jilid(preset: cover-preset, cover: (students: (columns: 2)), [])),
   none,
@@ -164,7 +170,7 @@
   auto,
 )
 #assert.eq(resolve-options(none, registry, (margin: auto)).margin, auto)
-#assert.eq(resolve-options(none, registry, (:)).headings, defaults.headings)
+#assert.eq(resolve-options(none, registry, (:)).chapter, defaults.chapter)
 #assert.eq(resolve-options(none, registry, (:)).margin, "digital")
 #assert.eq(catch(() => jilid([])), none)
 #assert.eq(catch(() => jilid(preset: none, margin: auto, [])), none)
@@ -217,31 +223,27 @@
 )
 #fails-with(
   () => resolve-options(locked-preset, registry, (
-    headings: (h1: (size: 15pt)),
+    chapter: (size: 15pt),
   )),
-  "headings.h1.size",
+  "chapter.size",
   "Use 16 pt for chapter titles",
   "Guide page 11",
 )
 #assert.eq(
-  resolve-options(locked-preset, registry, (headings: (h1: (below: 7pt))))
-    .headings
-    .h1,
-  defaults.headings.h1 + (size: 16pt, below: 7pt),
+  resolve-options(locked-preset, registry, (chapter: (below: 7pt))).chapter,
+  defaults.chapter + (size: 16pt, below: 7pt),
 )
 #assert.eq(
   resolve-options(preset-with-group-lock, registry, (
-    headings: (h1: (below: defaults.headings.h1.below)),
-  ))
-    .headings
-    .h1,
-  defaults.headings.h1 + (size: 16pt),
+    chapter: (below: defaults.chapter.below),
+  )).chapter,
+  defaults.chapter + (size: 16pt),
 )
 #fails-with(
   () => resolve-options(preset-with-group-lock, registry, (
-    headings: (h1: (below: 7pt)),
+    chapter: (below: 7pt),
   )),
-  "headings.h1",
+  "chapter",
   "Use a fixed chapter title style",
 )
 #fails-with(
@@ -269,7 +271,7 @@
     preset-fixture
       + (
         locks: (
-          "headings.h1.below": (
+          "chapter.below": (
             reason: "Use a fixed space below headings",
             page: 11,
           ),
@@ -278,7 +280,7 @@
     registry,
     (:),
   ),
-  "headings.h1.below",
+  "chapter.below",
   "has no value in preset options",
 )
 #fails-with(
@@ -307,13 +309,13 @@
   () => resolve-options(
     preset-fixture
       + (
-        options: (headings: (h1: (sise: 16pt))),
+        options: (chapter: (sise: 16pt)),
       ),
     registry,
     (:),
   ),
   "example-ft-2025",
-  "unknown option `headings.h1.sise`",
+  "unknown option `chapter.sise`",
 )
 #let meta-without-status = preset-fixture.meta
 #let _ = meta-without-status.remove("status")

@@ -27,7 +27,8 @@
   //   logo: (width: 5cm),
   //   students: (id-pos: "below"),
   // ),
-  // typography: (font-family: "Times New Roman"),
+  // text: (font: "Times New Roman"),
+  // chapter: (size: 14pt),
   // margin: "print",
   // numbering: (position: "top"),
 )

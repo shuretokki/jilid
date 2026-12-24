@@ -1,5 +1,6 @@
 #import "@preview/zebraw:0.6.3": zebraw
 #import "../state.typ": section, sections
+#import "../utils.typ": styled
 
 // The number of the `n`-th item at `loc`.
 // It gives "2.3" in a chapter and "3" in the front matter.
@@ -11,14 +12,19 @@
 
 // Rules for figures, captions, equations and code blocks.
 #let figure-rules(cfg, body) = {
-  set figure(gap: cfg.typography.caption-gap, placement: none)
+  let caption = cfg.caption
+  let gap = caption.remove("gap")
+  let hook = caption.remove("render")
+  set figure(gap: gap, placement: none)
 
-  let default-caption(it) = [*#it.supplement #it.number:* #it.body]
-  let render-caption = if cfg.typography.caption == auto {
-    default-caption
-  } else { cfg.typography.caption }
-  show figure.caption: it => text(
-    size: cfg.typography.caption-size,
+  let default-caption(it) = if it.supplement == [] {
+    [*#it.number:* #it.body]
+  } else {
+    [*#it.supplement #it.number:* #it.body]
+  }
+  let render-caption = if hook == auto { default-caption } else { hook }
+  show figure.caption: it => styled(
+    caption,
     render-caption((
       supplement: it.supplement,
       number: context it.counter.display(it.numbering),
@@ -40,7 +46,9 @@
 
   show figure.where(kind: image): set figure(supplement: cfg.t.figure)
   show figure.where(kind: table): set figure(supplement: cfg.t.table)
-  show figure.where(kind: raw): set figure(supplement: cfg.t.code)
+  show figure.where(kind: raw): set figure(
+    supplement: if cfg.code.label == none { [] } else { cfg.code.label },
+  )
 
   show figure.where(kind: table): it => {
     set figure.caption(position: top)
@@ -71,10 +79,10 @@
     let options = if type(z) == dictionary { z } else { (:) }
     zebraw(background-color: cfg.code.fill, ..options, it)
   }
-  let code-font = if cfg.code.font == auto { (:) } else {
-    (font: cfg.code.font)
-  }
-  show raw: set text(..code-font, size: cfg.code.size)
+  let style = cfg.code
+  for key in ("label", "zebraw", "fill") { let _ = style.remove(key) }
+  if style.font == auto { let _ = style.remove("font") }
+  show raw: set text(..style)
 
   body
 }

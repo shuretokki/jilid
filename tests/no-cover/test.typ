@@ -7,9 +7,10 @@
   title: "Tanpa Sampul",
   include-cover: false,
   outlines: (toc: false),
-  headings: (h1: (uppercase: false)),
-  typography: (url: (font: "Libertinus Serif", underline: false)),
-  numbering: (front: "a", heading: "1.a.", chapter: "1"),
+  chapter: (upper: false, numbering: "1"),
+  section: (numbering: "1.a."),
+  link: (font: "Libertinus Serif", underline: false),
+  numbering: (front: "a"),
   footer: (
     render: it => [
       #line(length: 100%, stroke: 0.5pt + luma(150))

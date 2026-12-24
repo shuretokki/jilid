@@ -21,6 +21,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `cover.render` functions receive raw cover data keyed by argument name.
 - **Breaking:** Cover defaults use group-based spacing, bold lecturer names,
   and bold uppercase detail values. See [Migrating from 0.2][cover-migration].
+- **Breaking:** Configure text, paragraphs, lists, headings, appendices, captions,
+  web links, and code in their own option groups. Set section numbering by level.
+  See [Migrating from 0.2][cover-migration] for replacement paths.
 
 ## [0.2.0] - 2026-10-06
 

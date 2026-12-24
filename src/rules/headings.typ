@@ -1,5 +1,5 @@
 #import "../state.typ": section, sections
-#import "../utils.typ": h1-number, h1-title
+#import "../utils.typ": h1-title, heading-number, section-style, styled
 
 // The heading look in each part:
 // - Front matter: centered and never numbered.
@@ -7,16 +7,30 @@
 // - Appendices: "Lampiran 1. Title", on the left.
 // Each chapter restarts the figure, table, code and equation counters.
 #let heading-rules(cfg, body) = {
-  let hs = cfg.headings
-  set heading(numbering: cfg.numbering.heading, supplement: cfg.t.section)
+  let chapter = cfg.chapter
+  let chapter-style = chapter
+  for key in ("label", "numbering", "upper", "above", "below", "page-break") {
+    let _ = chapter-style.remove(key)
+  }
+  let appendix-style = cfg.appendix
+  for key in (
+    "label",
+    "short-label",
+    "group-title",
+    "numbering",
+    "show-number",
+    "upper",
+  ) {
+    let _ = appendix-style.remove(key)
+  }
+  set heading(
+    numbering: (..nums) => heading-number(cfg, section.get(), nums.pos()),
+    supplement: if cfg.section.label == none { [] } else { cfg.section.label },
+  )
 
   show heading: it => {
     set text(weight: "bold")
     set par(first-line-indent: 0pt)
-
-    let number = if it.numbering != none {
-      counter(heading).display(it.numbering)
-    }
 
     if it.level == 1 {
       counter(figure.where(kind: image)).update(0)
@@ -31,12 +45,13 @@
         let title = h1-title(cfg, it.body, appendix: appendix)
 
         // "BAB I \ TITLE", "Lampiran 1. Title" or only the title.
-        let n = h1-number(cfg, sec, counter(heading).get().first())
+        let n = if numbered { heading-number(cfg, sec, counter(heading).get()) }
         let label = if not numbered {
           title
-        } else if appendix and cfg.numbering.appendix-prefix {
-          [#n. #text(weight: "regular", title)]
         } else if appendix {
+          let title = styled(appendix-style, title)
+          if cfg.appendix.show-number and n != none [#n. #title] else { title }
+        } else if n == none {
           title
         } else {
           [#n \ #title]
@@ -44,22 +59,35 @@
 
         // The first appendix shares its page with the LAMPIRAN title.
         let first-appendix = appendix and counter(heading).get().first() == 1
-        if hs.h1.pagebreak and not first-appendix { pagebreak(weak: true) }
+        if chapter.page-break and not first-appendix { pagebreak(weak: true) }
 
         align(if appendix { left } else { center })[
-          #v(hs.h1.above)
-          #text(size: hs.h1.size, weight: "bold")[#label]
-          #v(hs.h1.below)
+          #v(chapter.above)
+          #styled(chapter-style, [#label])
+          #v(chapter.below)
         ]
       }
     } else {
-      // Levels deeper than 4 use `h4`.
-      let style = hs.at("h" + str(calc.min(it.level, 4)))
-      v(style.above, weak: true)
-      text(size: style.size)[
-        #h(style.indent)#if number != none [#number.trim() ]#it.body
-      ]
-      v(style.below, weak: true)
+      let style = section-style(cfg, it.level)
+      let above = style.remove("above")
+      let below = style.remove("below")
+      let x = style.remove("indent")
+      let up = style.remove("upper")
+      let _ = style.remove("numbering")
+      let _ = style.remove("label", default: none)
+      let title = if up { upper(it.body) } else { it.body }
+      v(above, weak: true)
+      context {
+        let n = heading-number(
+          cfg,
+          section.get(),
+          counter(heading).get(),
+          pattern: it.numbering,
+        )
+        if type(n) == str { n = n.trim() }
+        styled(style, [#h(x)#if n != none [#n ]#title])
+      }
+      v(below, weak: true)
     }
   }
 

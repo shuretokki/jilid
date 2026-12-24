@@ -30,8 +30,8 @@
       emph(it.left), if it.number != none [Halaman #it.number],
     ),
   ),
-  typography: (
-    caption: it => strong[#it.supplement #it.number. #it.body],
+  caption: (
+    render: it => strong[#it.supplement #it.number. #it.body],
   ),
   outlines: (toc: false),
 )

@@ -1,5 +1,5 @@
 #import "../state.typ": page-label, section, sections
-#import "../utils.typ": h1-number, h1-title, styled
+#import "../utils.typ": h1-title, heading-number, styled
 #import "../rules/figures.typ": figure-number
 
 // The label that marks where the appendix headings start.
@@ -31,25 +31,28 @@
   })
 }
 
-// The number before a title in the lists, such as "BAB II" or "Lampiran 1.".
-// Appendices get it if `numbering.appendix-prefix` is true.
-#let entry-prefix(cfg, sec, n) = {
-  let number = h1-number(cfg, sec, n)
-  if sec == sections.main { number } else if (
-    sec == sections.back and cfg.numbering.appendix-prefix
-  ) [#number.]
-}
-
-#let heading-prefix(cfg, h) = if h.numbering != none {
+#let heading-prefix(cfg, h) = {
   let loc = h.location()
-  entry-prefix(cfg, section.at(loc), counter(heading).at(loc).first())
+  let sec = section.at(loc)
+  let n = heading-number(
+    cfg,
+    sec,
+    counter(heading).at(loc),
+    pattern: h.numbering,
+  )
+  if n == none { return none }
+  if h.level == 1 and sec == sections.back {
+    if cfg.appendix.show-number [#n.]
+  } else { [#n] }
 }
 
 // The figure number in the lists, such as "Gambar 2.1".
 #let figure-prefix(f) = {
   let loc = f.location()
   let n = counter(figure.where(kind: f.kind)).at(loc).first()
-  [#f.supplement #figure-number(loc, n)]
+  if f.supplement == [] { figure-number(loc, n) } else {
+    [#f.supplement #figure-number(loc, n)]
+  }
 }
 
 #let widest(items) = calc.max(
@@ -88,9 +91,7 @@
   widest(names.map(rows).flatten())
 }
 
-// Figure rows in every outline, also outlines that the user places:
-// "Gambar 2.1  Caption .... 12".
-#let figure-entry-rules(cfg, body) = {
+#let outline-entry-rules(cfg, body) = {
   show outline.entry: it => {
     if (
       it.element != none
@@ -105,6 +106,12 @@
         width: number-width(cfg, it.element.kind),
         sep: [ #h(0.5em) ],
       )
+    } else if it.element != none and it.element.func() == heading {
+      let loc = it.element.location()
+      context link(loc, it.indented(
+        heading-prefix(cfg, it.element),
+        it.inner(),
+      ))
     } else {
       it
     }
@@ -135,7 +142,7 @@
         .map(h => if level == 1 {
           styled(cfg.outlines.h1, heading-prefix(cfg, h))
         } else {
-          numbering(h.numbering, ..counter(heading).at(h.location()))
+          heading-prefix(cfg, h)
         }),
     ))
   }
@@ -179,7 +186,7 @@
       pad(left: x, dotted-row(
         cfg,
         it.element.location(),
-        it.prefix(),
+        heading-prefix(cfg, it.element),
         it.element.body,
         width: widths.at(it.level - 1),
       ))

@@ -8,7 +8,7 @@
 #show: jilid.with(
   include-cover: false,
   outlines: (toc: false, align-titles: none),
-  headings: (appendix: (uppercase: true)),
+  appendix: (upper: true),
 )
 
 #frontmatter(title: [Kata Pengantar])[

@@ -32,18 +32,8 @@
 ///
 /// = Options
 ///
-/// Each option group takes a dictionary with only the keys that you change, such as `footer: (left: [Laporan Akhir])`.
-/// These are the keys of each group:
-///
-/// / footer: `enabled`, `left`, `show-page-number`, `page-number-align`, `text`, `render`
-/// / typography: `font-family`, `font-size`, `caption-size`, `caption-gap`, `table-size`, `url`, `caption`
-/// / paragraph: `justify`, `indent`, `leading`, `spacing`, `list-indent`, `marker-width`
-/// / numbering: `front`, `back`, `position`, `chapter`, `appendix`, `heading`, `appendix-prefix`
-/// / outlines: `depth`, `toc`, `figures`, `tables`, `codes`, `appendices`, `toc-appendices`, `h1`, `leader`, `align-titles`, `toc-indent`
-/// / headings: `h1`, `h2`, `h3`, `h4`, `appendix`
-/// / code: `fill`, `font`, `size`, `zebraw`
-///
-/// The README gives the type, the default value and a description for each key.
+/// Pass only changed settings, such as `chapter: (size: 14pt)`.
+/// See README option sections for available keys and defaults.
 ///
 /// - title (content, str): The document title. If it is not empty, jilid makes a cover.
 /// - kind (content, str, none): The document type, such as Laporan Praktikum or Skripsi.
@@ -67,14 +57,6 @@
 /// - include-cover (bool, auto): If `auto`, jilid makes a cover when `title` is not empty.
 /// - preset (none, str, dictionary): Select a bundled name or pass a local dictionary.
 /// - unlock (array): List paths for locked options you want to override.
-/// - footer (dictionary): The footer text and page number.
-/// - typography (dictionary): The fonts and text sizes.
-/// - paragraph (dictionary): The paragraph and list layout.
-/// - numbering (dictionary): The number styles for pages, chapters, sections and appendices.
-/// - outlines (dictionary): The lists of contents, figures, tables, code and appendices.
-/// - headings (dictionary): The heading sizes and space.
-/// - code (dictionary): The code block style.
-/// - labels (dictionary): Replacements for the words that jilid prints, such as `(figure: "Gbr.")`.
 /// - body (content): The document. The show rule gives it to jilid.
 /// -> content
 #let jilid(
@@ -120,25 +102,31 @@
   /// List paths for locked options you want to override.
   unlock: (),
   cover: defaults.cover,
-  /// The footer text and page number.
-  footer: (:),
-  /// The fonts and text sizes.
-  typography: (:),
-  /// The paragraph and list layout.
-  paragraph: (:),
-  /// The number styles for pages, chapters, sections and appendices.
-  numbering: (:),
-  /// The lists of contents, figures, tables, code and appendices.
-  outlines: (:),
-  /// The heading sizes and space.
-  headings: (:),
-  /// The code block style.
-  code: (:),
-  /// Replacements for the words that jilid prints, such as `(figure: "Gbr.")`.
+  footer: defaults.footer,
+  typography: defaults.typography,
+  text: defaults.text,
+  paragraph: defaults.paragraph,
+  list: defaults.list,
+  chapter: defaults.chapter,
+  section: defaults.section,
+  subsection: defaults.subsection,
+  subsubsection: defaults.subsubsection,
+  appendix: defaults.appendix,
+  numbering: defaults.numbering,
+  outlines: defaults.outlines,
+  caption: defaults.caption,
+  link: defaults.link,
+  code: defaults.code,
+  /// Supply custom words for figures, tables, equations and lists.
   labels: (:),
   /// The document. The show rule gives it to jilid.
   body,
+  ..extra-args,
 ) = {
+  assert(
+    extra-args.pos().len() == 0,
+    message: "jilid: expected one document body.",
+  )
   let (
     lang,
     paper,
@@ -160,11 +148,20 @@
       cover: cover,
       footer: footer,
       typography: typography,
+      text: text,
       paragraph: paragraph,
+      list: list,
+      chapter: chapter,
+      section: section,
+      subsection: subsection,
+      subsubsection: subsubsection,
+      appendix: appendix,
       numbering: numbering,
       outlines: outlines,
-      headings: headings,
+      caption: caption,
+      link: link,
       code: code,
+      ..extra-args.named(),
     ),
     unlock: unlock,
   )
@@ -202,7 +199,7 @@
     include-cover
   }
   let cover-content = if shown { cover-page(cfg) }
-  cfg += (t: resolve-labels(labels, lang))
+  cfg = resolve-labels(cfg, labels)
 
   // Turn the student names into plain text for the PDF metadata.
   set document(title: title, author: students.map(s => plain(s.name)))

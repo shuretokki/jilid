@@ -1,6 +1,6 @@
 #import "cover-options.typ": (
-  check-cover-order, cover-defaults, cover-id-position-rule, cover-rules,
-  cover-text-args, cover-text-styles,
+  check-cover-order, cover-defaults, cover-id-position-rule, cover-label-rule,
+  cover-rules, cover-text-args, cover-text-styles,
 )
 #import "utils.typ": hook, one-of
 
@@ -16,29 +16,64 @@
     // A function that draws the footer from the page number and the text.
     render: auto,
   ),
-  typography: (
-    font-family: auto,
-    font-size: 12pt,
-    caption-size: 10pt,
-    caption-gap: 1em,
-    table-size: 10pt,
-    // The text style of web links.
-    // `font: auto` uses the code font.
-    url: (font: auto, size: 0.85em, fill: blue.darken(20%), underline: true),
-    // A function that draws each caption from its parts.
-    caption: auto,
-  ),
+  typography: (table-size: 10pt),
+  text: (font: auto, size: 12pt),
   paragraph: (
     justify: true,
     indent: 0.63cm,
     leading: 0.575em,
     spacing: 1.15em,
-    // The space before numbered and bullet markers.
-    list-indent: 0cm,
-    // The width of the marker column.
-    // The list text starts after it.
-    marker-width: 0.75cm,
   ),
+  list: (indent: 0cm, marker-width: 0.75cm),
+  chapter: (
+    label: auto,
+    numbering: "I",
+    size: 12pt,
+    weight: "bold",
+    upper: true,
+    above: 24pt,
+    below: 18pt,
+    page-break: true,
+  ),
+  section: (
+    label: auto,
+    numbering: "1.1.",
+    size: 12pt,
+    weight: "bold",
+    upper: false,
+    above: 24pt,
+    below: 18pt,
+    indent: 0cm,
+  ),
+  subsection: (
+    numbering: "1.1.1.",
+    size: 12pt,
+    weight: "bold",
+    upper: false,
+    above: 14pt,
+    below: 18pt,
+    indent: 0cm,
+  ),
+  subsubsection: (
+    numbering: "1.1.1.1.",
+    size: 12pt,
+    weight: "bold",
+    upper: false,
+    above: 12pt,
+    below: 18pt,
+    indent: 0cm,
+  ),
+  appendix: (
+    label: auto,
+    short-label: auto,
+    group-title: auto,
+    numbering: "1",
+    show-number: true,
+    weight: "regular",
+    upper: false,
+  ),
+  caption: (size: 10pt, gap: 1em, render: auto),
+  link: (font: auto, size: 0.85em, fill: blue.darken(20%), underline: true),
   numbering: (
     // The page number style before the first chapter, such as "i".
     front: "i",
@@ -49,16 +84,6 @@
     // "top" puts chapter and appendix page numbers at the top right.
     // A page that opens a chapter keeps its number at the bottom.
     position: "bottom",
-    // The chapter number style.
-    // "I" gives BAB I, and "1" gives BAB 1.
-    chapter: "I",
-    // The appendix number style.
-    // "1" gives Lampiran 1, and "A" gives Lampiran A.
-    appendix: "1",
-    // The section number style inside a chapter, such as "1.1.".
-    heading: "1.1.",
-    // Put "Lampiran 1." before each appendix title.
-    appendix-prefix: true,
   ),
   outlines: (
     depth: 3,
@@ -88,23 +113,8 @@
     // auto puts each title right after its number and uses the Typst default for the rows below.
     toc-indent: "title",
   ),
-  headings: (
-    // Chapter titles and front matter titles.
-    h1: (
-      size: 12pt,
-      above: 24pt,
-      below: 18pt,
-      pagebreak: true,
-      uppercase: true,
-    ),
-    h2: (size: 12pt, above: 24pt, below: 18pt, indent: 0cm),
-    h3: (size: 12pt, above: 14pt, below: 18pt, indent: 0cm),
-    h4: (size: 12pt, above: 12pt, below: 18pt, indent: 0cm),
-    // Numbered appendix titles, on their page and in the lists.
-    // The LAMPIRAN-LAMPIRAN title follows `h1`.
-    appendix: (uppercase: false),
-  ),
   code: (
+    label: auto,
     fill: luma(240),
     font: auto,
     size: 10pt,
@@ -113,6 +123,10 @@
 )
 
 // The values that each option accepts.
+#let numbering-rule = (
+  check: v => v == none or type(v) in (str, function),
+  message: "must be none, a numbering pattern or a function",
+)
 #let rules = (
   ..cover-rules,
   "cover.logo.width": (
@@ -127,7 +141,20 @@
   ),
   "cover.render": hook,
   "footer.render": hook,
-  "typography.caption": hook,
+  "caption.render": hook,
+  "chapter.label": cover-label-rule,
+  "section.label": cover-label-rule,
+  "appendix.label": cover-label-rule,
+  "appendix.short-label": cover-label-rule,
+  "appendix.group-title": cover-label-rule,
+  "code.label": cover-label-rule,
+  "chapter.numbering": numbering-rule,
+  "section.numbering": numbering-rule,
+  "subsection.numbering": numbering-rule,
+  "subsubsection.numbering": numbering-rule,
+  "appendix.numbering": numbering-rule,
+  "chapter.page-break": one-of(true, false),
+  "appendix.show-number": one-of(true, false),
   "numbering.back": one-of("body", "front"),
   "numbering.position": one-of("bottom", "top"),
   "outlines.align-titles": one-of("each", "shared", none),
@@ -145,8 +172,21 @@
 // jilid does not check their keys, and a user key replaces only that key.
 #let text-styles = (
   "footer.text",
-  "typography.url",
   "outlines.h1",
+)
+#let text-style-paths = (
+  cover-text-styles
+    + (
+      "text",
+      "chapter",
+      "section",
+      "subsection",
+      "subsubsection",
+      "appendix",
+      "caption",
+      "link",
+      "code",
+    )
 )
 
 // The margins for `margin: "print"` and `margin: "digital"`.
@@ -170,7 +210,7 @@
     "jilid: " + source + ": "
   }
   let choices = schema.keys()
-  if path in cover-text-styles {
+  if path in text-style-paths {
     choices += cover-text-args.filter(k => k not in schema)
   }
   for (key, value) in user {
@@ -186,7 +226,7 @@
     )
     let default = schema.at(key, default: none)
     if type(default) == dictionary {
-      let example = if name in text-styles or name in cover-text-styles {
+      let example = if name in text-styles or name in text-style-paths {
         "size"
       } else {
         default.keys().first()

@@ -1,6 +1,6 @@
 #import "state.typ": page-label, section, sections
 #import "rules/text.typ": para-rules
-#import "pages/outlines.typ": figure-entry-rules, outlines
+#import "pages/outlines.typ": outline-entry-rules, outlines
 
 // Fail on a level-1 heading that is written with `=` in `fn`.
 #let check-body(body, fn) = {
@@ -158,7 +158,9 @@
 #let render-appendix(cfg, m, n) = {
   let v = m.value
   let title = heading(level: 1, if v.title == none [] else { v.title })
-  let prefix = [#cfg.t.appendix-short#numbering(cfg.numbering.appendix, n).]
+  let prefix = if cfg.appendix.numbering != none {
+    [#cfg.appendix.short-label#numbering(cfg.appendix.numbering, n).]
+  }
   let body = {
     set figure(outlined: false, numbering: x => [#prefix#x])
     set math.equation(numbering: x => [(#prefix#x)])
@@ -174,7 +176,7 @@
   section.update(sections.front)
   counter(page).update(1)
 
-  show: figure-entry-rules.with(cfg)
+  show: outline-entry-rules.with(cfg)
 
   [#metadata(none) <jilid-section-front>]
   context {
@@ -207,7 +209,13 @@
 
       section.update(sections.back)
       [#metadata(none) <jilid-section-back>]
-      heading(level: 1, numbering: none, outlined: true)[#cfg.t.appendices]
+      if cfg.appendix.group-title != none {
+        heading(
+          level: 1,
+          numbering: none,
+          outlined: true,
+        )[#cfg.appendix.group-title]
+      }
       [#metadata(none) <jilid-appendices-start>]
       counter(heading).update(0)
 

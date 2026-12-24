@@ -1,6 +1,6 @@
 #import "config.typ": margin-presets
 
-#let replaced-cover-options = (
+#let replaced-options = (
   "cover.top": "set `above` on your first visible block",
   "cover.logo-width": "use `cover.logo.width`",
   "cover.kind-pos": "move `kind` in `cover.order`",
@@ -25,17 +25,38 @@
   "labels.faculty": "use `cover.faculty.label`",
   "labels.department": "use `cover.department.label`",
   "labels.program": "use `cover.program.label`",
+  headings: "use `chapter`, `section`, `subsection`, `subsubsection` and `appendix` for `h1`, `h2`, `h3`, `h4` and `appendix`. Rename `uppercase` to `upper` and `pagebreak` to `page-break`",
+  "typography.font-family": "use `text.font`",
+  "typography.font-size": "use `text.size`",
+  "typography.caption-size": "use `caption.size`",
+  "typography.caption-gap": "use `caption.gap`",
+  "typography.caption": "use `caption.render`",
+  "typography.url": "use `link`",
+  "paragraph.list-indent": "use `list.indent`",
+  "paragraph.marker-width": "use `list.marker-width`",
+  "numbering.chapter": "use `chapter.numbering`",
+  "numbering.heading": "use `section.numbering`, `subsection.numbering` and `subsubsection.numbering`",
+  "numbering.appendix": "use `appendix.numbering`",
+  "numbering.appendix-prefix": "use `appendix.show-number`",
+  "labels.chapter": "use `chapter.label`",
+  "labels.section": "use `section.label`",
+  "labels.appendix": "use `appendix.label`",
+  "labels.appendix-short": "use `appendix.short-label`",
+  "labels.appendices": "use `appendix.group-title`",
+  "labels.code": "use `code.label`",
 )
 
-#let check-replaced-cover-options(options, source: none) = {
+#let check-replaced-options(options, source: none) = {
   let prefix = if source == none { "jilid: " } else {
     "jilid: " + source + ": "
   }
-  for (path, replacement) in replaced-cover-options {
-    let (group, key) = path.split(".")
-    let opts = options.at(group, default: none)
+  for (path, replacement) in replaced-options {
+    let keys = path.split(".")
+    let opts = if keys.len() == 1 { options } else {
+      options.at(keys.first(), default: none)
+    }
     assert(
-      type(opts) != dictionary or key not in opts,
+      type(opts) != dictionary or keys.last() not in opts,
       message: prefix
         + "`"
         + path

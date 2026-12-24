@@ -53,8 +53,9 @@
 
 #figure(
   table(
-    columns: 1,
-    [x],
+    columns: (1fr, 2fr),
+    lorem(2), lorem(8),
+    lorem(3), lorem(6),
   ),
   caption: [Tabel],
 )

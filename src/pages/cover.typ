@@ -4,10 +4,10 @@
 
 #let top-space-cm = 2cm
 #let min-share-cm = 0.5cm
-#let title-gap-cm = 0.1cm
-#let detail-gap-cm = 0.5cm
-#let people-gap-cm = 0.2cm
-#let institution-gap-cm = 0.1cm
+#let title-gap-cm = 0.6cm
+#let detail-gap-cm = 0.6cm
+#let people-gap-cm = 0.5cm
+#let institution-gap-cm = 0.25cm
 #let student-column-gutter-em = 1.5em
 #let student-grid-gap-em = 1em
 #let student-cell-inset-pt = 4pt
@@ -95,10 +95,14 @@
   )))
 }
 
-#let institution-line(style, value, words, cols) = styled(
-  style,
-  if visible(words.label) { prefixed(words.label, value) } else { value },
-)
+// if a line is too wide, break after its label. A break elsewhere can leave one word alone.
+#let institution-line(style, value, words, cols) = {
+  if not visible(words.label) { return styled(style, value) }
+  let row = styled(style, prefixed(words.label, value))
+  layout(size => if measure(row).width <= size.width { row } else {
+    styled(style, prefixed(words.label, value, sep: linebreak()))
+  })
+}
 
 #let blocks = (
   title: ("titles", title-gap-cm, text-line),

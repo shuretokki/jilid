@@ -8,10 +8,11 @@
 #import "rules/figures.typ": figure-rules
 #import "rules/tables.typ": table-rules
 #import "rules/refs.typ": ref-rules
+#import "state.typ": bibliography-start
+#import "pages/breaks.typ": opening-break
 #import "pages/cover.typ": cover-layout, cover-page
 #import "pages/footer.typ": page-footer, page-header
 #import "matter.typ": flow
-#import "state.typ": bibliography-heading
 #import "utils.typ": plain
 
 /// Formats a report, proposal or thesis for an Indonesian university.
@@ -56,9 +57,8 @@
 /// - margin (str, length, dictionary, auto): Set `"digital"` for 1 inch on each side.
 ///   Set `"print"` for a 4 cm left margin and 3 cm elsewhere.
 ///   Set `auto` for Typst's automatic margin.
-/// - bibliography-title (auto, content, str, none): Override or hide your bibliography title.
 /// - preset (none, str, dictionary): Select a bundled name or pass a local dictionary.
-/// - unlock (array): List paths for locked options you want to override.
+/// - override (array): List option paths to bypass their preset locks.
 /// - body (content): The document. The show rule gives it to jilid.
 /// -> content
 #let jilid(
@@ -96,13 +96,13 @@
   paper: not-set,
   /// `"digital"`, `"print"` or any page margin value.
   margin: not-set,
-  /// Override or hide your bibliography title.
-  bibliography-title: not-set,
+  /// Set a custom bibliography title and control spacing within and between entries.
+  references: defaults.references,
   /// Select a bundled preset by name or pass a local dictionary.
   /// Use `none` to skip preset loading.
   preset: none,
-  /// List paths for locked options you want to override.
-  unlock: (),
+  /// List option paths to bypass their preset locks.
+  override: (),
   /// Cover blocks and their order. Use `none` to hide your cover.
   cover: defaults.cover,
   /// Set footer text, alignment, and style.
@@ -123,11 +123,11 @@
   subsubsection: defaults.subsubsection,
   /// Set appendix titles, numbering, and labels.
   appendix: defaults.appendix,
-  /// Set figure labels for captions, lists, and references.
+  /// Set image figure labels and space above and below each figure.
   figure: defaults.figure,
   /// Set labels for equation references.
   equation: defaults.equation,
-  /// Set table labels, cell style, and page breaks.
+  /// Set table labels, cell styles, borders, spacing, and page breaks.
   table: defaults.table,
   /// Set page number positions, formats, and reference labels.
   page-numbers: defaults.page-numbers,
@@ -135,6 +135,8 @@
   outlines: defaults.outlines,
   /// Set caption spacing and appearance.
   caption: defaults.caption,
+  /// Set footnote text size.
+  footnote: defaults.footnote,
   /// Set web link font, size, color, and underline.
   link: defaults.link,
   /// Set code block highlighting, labels, and text style.
@@ -163,7 +165,7 @@
       margin: margin,
       faculty: faculty,
       university: university,
-      bibliography-title: bibliography-title,
+      references: references,
       cover: cover,
       footer: footer,
       text: text,
@@ -180,11 +182,12 @@
       page-numbers: page-numbers,
       outlines: outlines,
       caption: caption,
+      footnote: footnote,
       link: link,
       code: code,
       ..extra-args.named(),
     ),
-    unlock: unlock,
+    override: override,
   )
   check-args(
     logo: logo,
@@ -256,15 +259,26 @@
   body
 
   if bibliography != none {
-    pagebreak(weak: true)
-    if cfg.bibliography-title != none {
-      [#heading(
-          level: 1,
-          numbering: none,
-          cfg.bibliography-title,
-        )#bibliography-heading]
+    opening-break(cfg)
+    [#metadata(none)#bibliography-start]
+    let refs = cfg.references
+    if refs.title != none {
+      heading(
+        level: 1,
+        numbering: none,
+        refs.title,
+      )
     }
     set std.bibliography(title: none)
+    show std.bibliography: set par(leading: refs.leading) if (
+      refs.leading != auto
+    )
+    show std.bibliography: set par(spacing: refs.spacing) if (
+      refs.spacing != auto
+    )
+    show std.bibliography: set block(
+      spacing: refs.spacing,
+    ) if refs.spacing != auto
     bibliography
   }
 }

@@ -1,5 +1,6 @@
 #import "state.typ": appendix-group-start, page-label, section, sections
 #import "rules/text.typ": para-rules
+#import "pages/breaks.typ": opening-break
 #import "pages/outlines.typ": outline-entry-rules, outlines
 
 // Fail on a level-1 heading that is written with `=` in `fn`.
@@ -189,7 +190,7 @@
   outlines(cfg)
 
   [#metadata(none) <jilid-marker-front-end>]
-  pagebreak(weak: true)
+  opening-break(cfg)
   section.update(sections.main)
   counter(page).update(1)
   counter(heading).update(0)
@@ -199,12 +200,13 @@
   context {
     let back = blocks-of(sections.back)
     if back.len() > 0 {
-      pagebreak(weak: true)
+      opening-break(cfg)
 
       if cfg.page-numbers.appendix-count == "front" {
         let end-marker = query(<jilid-marker-front-end>).first()
         let val = counter(page).at(end-marker.location()).first()
-        counter(page).update(val + 1)
+        let main = query(<jilid-section-body>).first().location().page()
+        counter(page).update(val + main - end-marker.location().page())
       }
 
       section.update(sections.back)

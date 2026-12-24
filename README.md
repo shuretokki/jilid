@@ -163,9 +163,6 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
   default: `none`\
   Pass a call to [`bibliography`][bibliography-fn], such as `bibliography("refs.bib", style: "apa")`.
 
-- `bibliography-title`\
-  Defaults to `auto` (DAFTAR PUSTAKA or BIBLIOGRAPHY). Use `none` to hide this title or supply your own text or content.
-
 - `lang`\
   type: [str]\
   default: `"id"`\
@@ -184,9 +181,9 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
 ### Select a preset
 
 - `preset` defaults to `none`. Pass a bundled name or a local dictionary.
-  This release has an empty bundled registry.
-- `unlock` defaults to `()`. To change a locked option, list its path in
-  `unlock`, such as `unlock: ("paper",)`. Each path must match a preset lock.
+  See [bundled presets](#bundled-presets) for names.
+- `override` defaults to `()`. To change a locked option, list its path in
+  `override`, such as `override: ("paper",)`. Each path must match a preset lock.
 
 A bundled name has a four-digit guide year, as in `example-ft-2025`. A name
 without its year picks its newest year in your installed Jilid version. Use
@@ -198,6 +195,27 @@ you pass. Option groups merge by key. Explicit defaults such as
 Typst's automatic margin. `university` and `faculty` supply cover text.
 A group dictionary equal to its full default leaves preset values in place.
 To override a preset setting, pass only that setting in its group.
+
+#### Bundled presets
+
+| Name | For | Guide | Status |
+| --- | --- | --- | --- |
+| `iain-curup-2023` | Institut Agama Islam Negeri Curup | [2023, in Indonesian](https://lpm.iaincurup.ac.id/wp-content/uploads/2024/02/1.BUKU-PEDOMAN-PENULISAN-SKRIPSI-2023.pdf) | `guide-based` |
+| `unmul-fkip-2025` | Universitas Mulawarman, Fakultas Keguruan dan Ilmu Pendidikan | [2025, in Indonesian](https://mucm.unmul.ac.id/file/loadimage/77/files/Pedoman-Tugas-Akhir.pdf) | `guide-based` |
+
+These presets are unofficial. They follow published guides, and no university has reviewed or endorsed them.
+Check your current guide and ask your supervisor before you submit.
+A `guide-based` preset was compared with its guide by a maintainer. To add your campus, read `docs/presets.md` in [Jilid's repository](https://github.com/shuretokki/jilid).
+A preset covers layout only. Write approval pages, statements and inner covers yourself, and add your university's logo.
+
+`iain-curup-2023` fills in values that its guide leaves open:
+
+- B5 is ISO B5, 17.6 by 25 cm. Your print shop may use JIS B5, 18.2 by 25.7 cm. For that size, use `override: ("paper",), paper: "jis-b5"`.
+- Your right margin is 3 cm. Change it with `margin`.
+- Cover text sizes follow a sample cover on page 51, which differs from a written rule on page 17.
+- Print your statement of purpose with `cover-details: (([], [Diajukan untuk ...]),)`.
+
+Both presets use Times New Roman. In Typst's web app, upload its font files to your project. Without that font, Typst prints a warning and uses another one.
 
 #### Use a local preset
 
@@ -231,7 +249,7 @@ Import this dictionary in your report and pass it to `jilid`.
 
 Jilid treats local presets as unofficial. Use `meta.min-version` to specify
 which Jilid version your preset requires. Presets can set `lang`, `paper`,
-`margin`, `university`, `faculty`, `bibliography-title`, and any option group. Set report
+`margin`, `university`, `faculty`, and any option group. Set report
 details such as `title`, `students`, or `logo` in your report.
 
 To lock a setting, set its value in `options` and add its path to `locks`.
@@ -266,6 +284,7 @@ Use `cover: none` to hide your cover. Use `title: []` for a cover without a titl
   Print in bold capitals.
 - `faculty`, `department`, `program`\
   Print in bold capitals and accept `label` as a prefix that takes their style.
+  A line too wide for its page breaks after its label.
 - `render`\
   Defaults to `auto`. To draw your own cover, provide a function that takes one dictionary.
   Its keys match `jilid`'s cover data arguments, including `cover-details`.
@@ -289,11 +308,12 @@ Every text block accepts [`text`][text] settings such as `size`, `weight`, `fill
 plus `upper` and `underline`. Text without a listed size inherits your document text size.
 Other labels and IDs follow their block's size and use regular weight. To style a label, pass styled content.
 
-Set `label` or `id-label` to `auto` for built-in wording, `none` to hide it, or your own text or content.
+`label` defaults to `auto`, which prints built-in wording. `id-label` defaults to `none`, which prints IDs alone.
+Set either to `auto` for built-in wording, `none` to hide it, or your own text or content, as in `students: (id-label: "NIM")`.
 Indonesian defaults include “Mata Kuliah :”, “Dosen Pengampu :”, “Disusun oleh :”,
 “FAKULTAS”, “JURUSAN”, and “PROGRAM STUDI”. English uses “Course :”, “Lecturer :”,
-“Prepared by :”, “FACULTY OF”, “DEPARTMENT OF”, and “STUDY PROGRAM OF”. Both use “NIP”
-for lecturer IDs and “NIM” for student IDs. For another language, supply each visible cover label.
+“Prepared by :”, “FACULTY OF”, “DEPARTMENT OF”, and “STUDY PROGRAM OF”. For `id-label`, both use “NIP”
+for lecturers and “NIM” for students. For another language, supply each visible cover label.
 
 When a cover is too tall, Jilid reports its excess height. Reduce block sizes, logo width,
 or `above` gaps, or increase student columns.
@@ -363,7 +383,7 @@ Groups that style text accept extra named [`text`][text] settings such as `track
 ### `page-numbers`
 
 - `front`, `body`, `chapter-start`\
-  Default to `bottom + center`. `chapter-start` applies to pages that open a chapter or your appendix group.
+  Default to `bottom + center`. `chapter-start` applies to pages that open a chapter, your bibliography or your appendix group.
 - `appendix`\
   Defaults to `auto` and follows `body` on other appendix pages.
 - `front-numbering`\
@@ -372,6 +392,9 @@ Groups that style text accept extra named [`text`][text] settings such as `track
   Defaults to `"body"`. Set `"front"` to continue front matter numbering in appendices.
 - `label`\
   Defaults to `auto` (halaman or page). Use `none` to omit this word in references.
+- `edge`\
+  Defaults to `auto`, which keeps standard header and footer placement. Use a length such as `2cm` to place a top number's upper edge or a bottom number's lower edge that far from its page edge.
+  Standard footer text sits above a bottom number. A custom `footer.render` controls its own layout.
 
 Use a top or bottom [alignment], such as `top + right` or `bottom + left`.
 Set a position to `none` to hide its page number. For example, `page-numbers: (body: bottom + right)` keeps opening numbers centered and other chapter page numbers at bottom right.
@@ -388,6 +411,7 @@ Set a position to `none` to hide its page number. For example, `page-numbers: (b
   Space around titles, `24pt` above and `18pt` below by default.
 - `page-break`\
   Defaults to `true`. Set `false` to let a chapter start on an existing page.
+  Set `"odd"` for double-sided printing. Each chapter, bibliography and appendix group then opens on a right-hand page, and an added blank page has no number or footer.
 
 Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above your title.
 
@@ -443,6 +467,11 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
   Defaults to `auto`. Pass a function that receives `supplement`, `number`, `body`, and `kind` in one dictionary.
   For example, use `render: it => strong[#it.supplement #it.number. #it.body]`.
 
+### `footnote`
+
+- `size`\
+  Defaults to `auto`, which prints footnotes slightly smaller than body text. Use a size such as `10pt`.
+
 ### `link`
 
 - `font`\
@@ -458,6 +487,11 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
   Set options for each list, for example `outlines: (contents: (title: [ISI]))`.
 - `contents.title`, `tables.title`, `figures.title`, `code.title`, `appendices.title`\
   Default to `auto`, which uses a built-in title. For Indonesian, these are DAFTAR ISI, DAFTAR TABEL, DAFTAR GAMBAR, DAFTAR KODE, and DAFTAR LAMPIRAN. Set `none` to show a list without its title.
+- `tables.min-items`, `figures.min-items`, `code.min-items`, `appendices.min-items`\
+  Default to `1`. A list prints only when it has at least this many entries. For a guide that asks for a table list above five tables, use `outlines: (tables: (min-items: 6))`.
+- `leading`, `spacing`\
+  Each list accepts both keys. `leading` sets space between lines within a row, and `spacing` sets space between rows.
+  Both default to `auto` and apply at every level in your contents list.
 - `contents.depth`\
   Defaults to `3` heading levels.
 - `contents.appendices`\
@@ -474,7 +508,9 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
 ### `footer`
 
 - `left`, `center`, `right`\
-  Default to `none`. Set content for any of these positions. A bottom page number appears below this row. A top page number appears independently in your header.
+  Default to `none`. Set content for any of these positions. A bottom page number shares this row when its place is free and goes below it otherwise. A top page number appears independently in your header.
+- `line`\
+  Defaults to `false`. Set `true` to draw a thin line above your footer.
 - `size`, `weight`\
   Default to `9pt` and `"bold"`. Add other [`text`][text] options directly to `footer`.
 - `render`\
@@ -526,6 +562,8 @@ Use this show rule to add “Halaman” before each footer number.
 
 - `label`\
   Defaults to `auto` (Gambar or Figure) in captions, lists, and references. Use `none` to hide this word or supply your own, such as `figure: (label: "Gbr.")`.
+- `above`, `below`\
+  Set space around image figures. Both default to `auto`.
 
 ### `equation`
 
@@ -542,6 +580,18 @@ Use this show rule to add “Halaman” before each footer number.
   Defaults to `false`. Use `true` to let table figures span pages.
 - `header`, `header.fill`, `header.weight`\
   Style explicit `table.header` cells or use first-row cells in tables without an explicit header. Default values `(fill: none, weight: "regular")` keep existing styling.
+- `lines`\
+  Defaults to `"all"`. Use `"horizontal"` for horizontal cell borders or `"none"` to remove default borders.
+  A Typst `table` stroke takes precedence. Cover and signature tables keep their own borders.
+- `above`, `below`\
+  Set space around table figures. Both default to `auto`.
+
+### `references`
+
+- `title`\
+  Defaults to `auto` (DAFTAR PUSTAKA or BIBLIOGRAPHY). Use `none` to hide this title or supply your own text or content.
+- `leading`, `spacing`\
+  Set space between lines within an entry and space between entries, respectively. Both default to `auto`.
 
 ## Functions
 
@@ -611,10 +661,10 @@ Use this show rule to add “Halaman” before each footer number.
 | `footer.text` | Move its text styles directly into `footer`. |
 | `outlines.toc`, `outlines.tables`, `outlines.figures`, `outlines.codes`, `outlines.appendices` booleans | List visible names in `outlines.order`. Use `contents` for `toc` and `code` for `codes`. |
 | `outlines.depth`, `outlines.toc-appendices`, `outlines.h1`, `outlines.toc-indent` | `outlines.contents.depth`, `outlines.contents.appendices`, `outlines.contents.chapter`, `outlines.contents.indent` |
-| `labels` | Set `label` or `title` in each option group, or use `bibliography-title`. |
+| `labels` | Set `label` or `title` in each option group, including `references.title`. |
 | `labels.figure`, `labels.table`, `labels.equation`, `labels.page` | `figure.label`, `table.label`, `equation.label`, `page-numbers.label` |
 | `labels.toc`, `labels.lot`, `labels.lof`, `labels.loc`, `labels.appendix-list` | `outlines.contents.title`, `outlines.tables.title`, `outlines.figures.title`, `outlines.code.title`, `outlines.appendices.title` |
-| `labels.bibliography` | `bibliography-title` |
+| `labels.bibliography` | `references.title` |
 
 ## Migrating from 0.1
 

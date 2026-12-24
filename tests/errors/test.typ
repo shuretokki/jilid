@@ -25,6 +25,13 @@
 #fails-with("unknown option `cover.titel-size`", cover: (titel-size: 20pt))
 #fails-with("unknown option `chapter.sise`", "`size`", chapter: (sise: 14pt))
 #fails-with("`chapter` expects a dictionary", chapter: auto)
+#fails-with("`chapter.page-break` must be", "\"odd\"", chapter: (
+  page-break: "even",
+))
+#fails-with("`footnote.size` must be", footnote: (size: 0.8em))
+#fails-with("`outlines.tables.min-items` must be", outlines: (
+  tables: (min-items: 0),
+))
 #fails-with("unknown option `chapters`", chapters: (:))
 #for group in defaults.keys() {
   let args = ((group, (sise: 12pt)),).to-dict()
@@ -51,14 +58,14 @@
   "`outlines.figures.title`",
   "`outlines.code.title`",
   "`outlines.appendices.title`",
-  "`bibliography-title`",
+  "`references.title`",
   "`cover.course.label`",
   lang: "de",
   title: [Titel],
   course: [Kurs],
   bibliography: bibliography("/tests/assets/refs.bib"),
 )
-#fails-with("`labels` was replaced", "`bibliography-title`", labels: (
+#fails-with("`labels` was replaced", "`references.title`", labels: (
   tittle: [X],
 ))
 #fails-with("`logo` must be content", logo: "x.png")
@@ -78,6 +85,14 @@
   appendix-count: "Body",
 ))
 #fails-with("`page-numbers.body` must be", page-numbers: (body: left + horizon))
+#fails-with("`page-numbers.edge` must be", page-numbers: (edge: 2))
+#fails-with("`references.title` must be", references: (title: 2))
+#fails-with("`references.leading` must be", references: (leading: false))
+#fails-with("`outlines.tables.spacing` must be", outlines: (
+  tables: (spacing: none),
+))
+#fails-with("`figure.below` must be", figure: (below: "wide"))
+#fails-with("`table.lines` must be one of", table: (lines: "vertical"))
 #fails-with("`table.breakable` must be one of", table: (breakable: "yes"))
 #fails-with("unknown option `table.header.fil`", "`fill`", table: (
   header: (fil: red),
@@ -197,7 +212,7 @@
     page-numbers: (label: "Seite", front-numbering: n => text(str(n))),
     outlines: (order: ("contents",), contents: (title: [Inhalt])),
     bibliography: bibliography("/tests/assets/refs.bib"),
-    bibliography-title: [Literatur],
+    references: (title: [Literatur]),
     title: [Titel],
     course: [Kurs],
     cover: (course: (label: [Kurs])),
@@ -227,7 +242,7 @@
   cover-data,
   "de",
 ).entries
-#assert.eq(entries.map(e => e.above), (2cm, 0.5cm, 0.5cm, 0.1cm))
+#assert.eq(entries.map(e => e.above), (2cm, 0.6cm, 0.6cm, 0.6cm))
 #assert.eq((entries.at(2).draw)(1), [Own text])
 #assert.eq(
   cover-layout(
@@ -245,7 +260,6 @@
     "cover.course.label",
     "cover.lecturers.label",
     "cover.students.label",
-    "cover.students.id-label",
   ),
 )
 #assert.eq(

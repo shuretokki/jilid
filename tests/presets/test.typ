@@ -2,75 +2,8 @@
 #import "/lib.typ": jilid
 #import "/src/config.typ": defaults
 #import "/src/preset.typ": installed-version, load-preset, resolve-options
-
-#let preset-fixture = (
-  meta: (
-    name: "example-ft-2025",
-    status: "guide-based",
-    guide-url: none,
-    guide-year: 2025,
-    contributor: "Fixture",
-    min-version: installed-version,
-  ),
-  options: (
-    lang: "en",
-    margin: "print",
-    paper: "a5",
-    university: [Example],
-    faculty: [Engineering],
-    chapter: (size: 16pt),
-    footer: (size: 11pt, fill: gray),
-    figure: (label: "Fig."),
-    table: (label: "Tab."),
-    page-numbers: (body: top + right),
-    outlines: (contents: (depth: 4)),
-    code: (zebraw: (lang: false)),
-  ),
-  locks: (:),
-)
-#let registry = (
-  "example-ft-2025": preset-fixture,
-  "example-ft-2024": preset-fixture
-    + (
-      meta: preset-fixture.meta + (name: "example-ft-2024", guide-year: 2024),
-      options: (margin: "digital"),
-    ),
-  "example-ft-other-2026": preset-fixture,
-)
-#let locked-preset = (
-  preset-fixture
-    + (
-      locks: (
-        paper: (reason: "Use A5 paper", page: 27),
-        "chapter.size": (reason: "Use 16 pt for chapter titles", page: 11),
-        "footer.fill": (reason: "Use gray footer text", page: 12),
-        "figure.label": (reason: "Use an abbreviated figure label", page: 13),
-        "code.zebraw.lang": (reason: "Hide code language names", page: 14),
-        "page-numbers.body": (
-          reason: "Use a header number in chapters",
-          page: 15,
-        ),
-        "outlines.contents.depth": (reason: "List four levels", page: 16),
-      ),
-    )
-)
-#let preset-with-group-lock = (
-  preset-fixture
-    + (
-      locks: (
-        chapter: (reason: "Use a fixed chapter title style", page: 11),
-      ),
-    )
-)
-#let cover-preset = (
-  preset-fixture
-    + (
-      options: (cover: (title: (size: 16pt), order: ("title", "students"))),
-      locks: (
-        "cover.title.size": (reason: "Use 16 pt for cover titles", page: 10),
-        "cover.order": (reason: "Use this cover order", page: 10),
-      ),
-    )
+#import "fixtures.typ": (
+  cover-preset, locked-preset, preset-fixture, preset-with-group-lock, registry,
 )
 
 #let fails-with(run, ..parts) = {
@@ -141,7 +74,7 @@
   "locks `cover.title.size`",
 )
 #assert.eq(
-  resolve-options(cover-preset, registry, (cover: none), unlock: (
+  resolve-options(cover-preset, registry, (cover: none), override: (
     "cover.title.size",
     "cover.order",
   )).cover,
@@ -167,7 +100,7 @@
     hidden-cover,
     registry,
     (cover: (title: (size: 16pt))),
-    unlock: (
+    override: (
       "cover",
     ),
   )
@@ -181,7 +114,7 @@
     cover-preset,
     registry,
     (cover: (order: ("students",))),
-    unlock: (
+    override: (
       "cover.order",
     ),
   )
@@ -243,9 +176,12 @@
   "example-ft-2025",
   "example-ft-other-2026",
 )
-#fails-with(() => jilid(preset: "missing", []), "No presets are bundled.")
 #fails-with(
-  () => resolve-options(preset-fixture, registry, (:), unlock: ("paper",)),
+  () => jilid(preset: "missing", []),
+  "Available presets: \"iain-curup-2023\", \"unmul-fkip-2025\"",
+)
+#fails-with(
+  () => resolve-options(preset-fixture, registry, (:), override: ("paper",)),
   "no preset lock for `paper`",
 )
 #fails-with(
@@ -253,10 +189,10 @@
   "`paper`",
   "Use A5 paper",
   "Guide page 27",
-  "unlock: (\"paper\",)",
+  "override: (\"paper\",)",
 )
 #assert.eq(
-  resolve-options(locked-preset, registry, (paper: "a4"), unlock: (
+  resolve-options(locked-preset, registry, (paper: "a4"), override: (
     "paper",
   )).paper,
   "a4",
@@ -265,14 +201,14 @@
   catch(() => jilid(
     preset: locked-preset,
     paper: "a4",
-    unlock: ("paper",),
+    override: ("paper",),
     [],
   )),
   none,
 )
 #assert.eq(resolve-options(locked-preset, registry, (paper: "a5")).paper, "a5")
 #fails-with(
-  () => resolve-options(locked-preset, registry, (:), unlock: ("margin",)),
+  () => resolve-options(locked-preset, registry, (:), override: ("margin",)),
   "no preset lock for `margin`",
 )
 #fails-with(
@@ -412,6 +348,59 @@
   "Installed version is " + installed-version,
 )
 
-#show: jilid.with(preset: preset-fixture, margin: auto)
+#let guide-options = (
+  references: (title: [Sources], leading: 0.5em, spacing: 1em),
+  page-numbers: (edge: 2cm),
+  table: (lines: "horizontal", above: 6pt, below: 8pt),
+  figure: (above: 8pt, below: 6pt),
+  outlines: (contents: (leading: 0.5em, spacing: 1em)),
+)
+#let guide-locks = (:)
+#for (grp, opts) in guide-options {
+  for (key, val) in if grp == "outlines" { opts.contents } else { opts } {
+    let path = if grp == "outlines" { "outlines.contents." } else { grp + "." }
+    guide-locks.insert(path + key, (reason: "Follow guide layout", page: 18))
+  }
+}
+#let guide-preset = (
+  preset-fixture + (options: guide-options, locks: guide-locks)
+)
+#let resolved = resolve-options(guide-preset, registry, defaults)
+#assert.eq(resolved.references, guide-options.references)
+#assert.eq(resolved.page-numbers.edge, 2cm)
+#assert.eq(resolved.table.lines, "horizontal")
+#assert.eq(resolved.figure.below, 6pt)
+#assert.eq(resolved.outlines.contents.spacing, 1em)
+#for (grp, opts) in (
+  references: (title: none, leading: 1em, spacing: 2em),
+  page-numbers: (edge: 3cm),
+  table: (lines: "none", above: 7pt, below: 9pt),
+  figure: (above: 9pt, below: 7pt),
+  outlines: (leading: 1em, spacing: 2em),
+) {
+  for (key, val) in opts {
+    let path = if grp == "outlines" { "outlines.contents." } else { grp + "." }
+    let opt = ((key, val),).to-dict()
+    let group = if grp == "outlines" { (contents: opt) } else { opt }
+    let args = ((grp, group),).to-dict()
+    fails-with(
+      () => jilid(..args, preset: guide-preset, []),
+      "locks `" + path + key + "`",
+    )
+    assert.eq(
+      catch(() => jilid(
+        ..args,
+        preset: guide-preset,
+        override: (
+          path + key,
+        ),
+        [],
+      )),
+      none,
+    )
+  }
+}
+
+#show: jilid.with(preset: guide-preset, margin: auto)
 
 = Example

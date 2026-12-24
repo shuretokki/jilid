@@ -1,3 +1,7 @@
+# campus sites that host guides can answer slowly from abroad.
+timeout = 60 # sec
+max_retries = 5
+
 remap = [
   '^https://specscore\.md/features-index-specification$ https://github.com/specscore/specscore/blob/main/spec/features/features-index/README.md',
   '^https://specscore\.md/ideas-index-specification$ https://github.com/specscore/specscore/blob/main/spec/features/ideas-index/README.md',

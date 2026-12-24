@@ -10,6 +10,7 @@
     left: none,
     center: none,
     right: none,
+    line: false,
     size: 9pt,
     weight: "bold",
     render: auto,
@@ -70,14 +71,18 @@
     upper: false,
   ),
   caption: (size: 10pt, gap: 1em, render: auto),
+  footnote: (size: auto),
   link: (font: auto, size: 0.85em, fill: blue.darken(20%), underline: true),
-  figure: (label: auto),
+  figure: (label: auto, above: auto, below: auto),
   equation: (label: auto),
   table: (
     label: auto,
     size: 10pt,
     breakable: false,
     header: (fill: none, weight: "regular"),
+    lines: "all",
+    above: auto,
+    below: auto,
   ),
   page-numbers: (
     front: bottom + center,
@@ -87,7 +92,9 @@
     front-numbering: "i",
     appendix-count: "body",
     label: auto,
+    edge: auto,
   ),
+  references: (title: auto, leading: auto, spacing: auto),
   outlines: (
     order: ("contents", "tables", "figures", "code", "appendices"),
     contents: (
@@ -96,11 +103,13 @@
       indent: "title",
       appendices: false,
       chapter: (weight: "bold"),
+      leading: auto,
+      spacing: auto,
     ),
-    tables: (title: auto),
-    figures: (title: auto),
-    code: (title: auto),
-    appendices: (title: auto),
+    tables: (title: auto, min-items: 1, leading: auto, spacing: auto),
+    figures: (title: auto, min-items: 1, leading: auto, spacing: auto),
+    code: (title: auto, min-items: 1, leading: auto, spacing: auto),
+    appendices: (title: auto, min-items: 1, leading: auto, spacing: auto),
     leader: ".",
     align-titles: "each",
   ),
@@ -125,6 +134,14 @@
   check: is-page-position,
   message: "must be none or a top or bottom alignment, e.g. `bottom + right`",
 )
+#let length-or-auto = (
+  check: v => v == auto or type(v) == length,
+  message: "must be auto or a length",
+)
+#let positive-integer = (
+  check: v => type(v) == int and v >= 1,
+  message: "must be a positive integer",
+)
 #let rules = (
   ..cover-rules,
   "cover.logo.width": (
@@ -138,8 +155,13 @@
     message: "must be auto or a whole number of 1 or more, e.g. `2`",
   ),
   "cover.render": hook,
+  "footer.line": one-of(true, false),
   "footer.render": hook,
   "caption.render": hook,
+  "footnote.size": (
+    check: v => v == auto or (type(v) == length and v.em == 0),
+    message: "must be auto or a size without em, e.g. `10pt`",
+  ),
   "chapter.label": cover-label-rule,
   "section.label": cover-label-rule,
   "appendix.label": cover-label-rule,
@@ -147,9 +169,18 @@
   "appendix.group-title": cover-label-rule,
   "code.label": cover-label-rule,
   "figure.label": cover-label-rule,
+  "figure.above": length-or-auto,
+  "figure.below": length-or-auto,
   "equation.label": cover-label-rule,
   "table.label": cover-label-rule,
+  "table.above": length-or-auto,
+  "table.below": length-or-auto,
+  "table.lines": one-of("all", "horizontal", "none"),
   "page-numbers.label": cover-label-rule,
+  "page-numbers.edge": length-or-auto,
+  "references.title": cover-label-rule,
+  "references.leading": length-or-auto,
+  "references.spacing": length-or-auto,
   "outlines.contents.title": cover-label-rule,
   "outlines.tables.title": cover-label-rule,
   "outlines.figures.title": cover-label-rule,
@@ -160,7 +191,7 @@
   "subsection.numbering": numbering-rule,
   "subsubsection.numbering": numbering-rule,
   "appendix.numbering": numbering-rule,
-  "chapter.page-break": one-of(true, false),
+  "chapter.page-break": one-of(true, false, "odd"),
   "appendix.show-number": one-of(true, false),
   "table.breakable": one-of(true, false),
   "page-numbers.front": page-position-rule,
@@ -177,10 +208,7 @@
   "page-numbers.appendix-count": one-of("body", "front"),
   "outlines.align-titles": one-of("each", "shared", none),
   "outlines.contents.appendices": one-of(true, false),
-  "outlines.contents.depth": (
-    check: v => type(v) == int and v >= 1,
-    message: "must be a positive integer",
-  ),
+  "outlines.contents.depth": positive-integer,
   "outlines.contents.indent": (
     check: v => v in ("title", auto) or type(v) in (length, relative),
     message: "must be \"title\", auto or a length, e.g. `1cm`",
@@ -190,6 +218,14 @@
     message: "must be true, false, or a dictionary of zebraw options, e.g. `(lang: false)`",
   ),
 )
+#for name in defaults.outlines.order {
+  for key in ("leading", "spacing") {
+    rules.insert("outlines." + name + "." + key, length-or-auto)
+  }
+  if name != "contents" {
+    rules.insert("outlines." + name + ".min-items", positive-integer)
+  }
+}
 
 #let text-style-paths = (
   cover-text-styles

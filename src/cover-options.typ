@@ -62,7 +62,7 @@
     underline: false,
     above: auto,
     label: auto,
-    id-label: auto,
+    id-label: none,
     id-pos: "below",
   ),
   students: (
@@ -72,7 +72,7 @@
     underline: false,
     above: auto,
     label: auto,
-    id-label: auto,
+    id-label: none,
     id-pos: "right",
     columns: auto,
   ),

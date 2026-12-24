@@ -50,6 +50,7 @@ Every text block SHALL accept `size`, `weight`, `upper`, `underline`, `above`, a
 `logo` SHALL accept `width` and `above`.
 Style settings apply to a block's value. Its label and IDs follow only `size`. A user can pass styled content as a label.
 Institution labels such as `FAKULTAS` are part of their line and take its full style.
+An institution line that is too wide SHALL break after its label. Its value starts on a new line.
 A detail pair with one empty side prints its other side.
 
 ### Space
@@ -64,7 +65,7 @@ A share SHALL keep at least 0.5 cm.
 ### Labels
 
 `course`, `lecturers`, `students`, `faculty`, `department`, and `program` SHALL accept `label`.
-`lecturers` and `students` SHALL accept `id-label` and `id-pos`, which is `"right"` or `"below"`. `students` SHALL accept `columns`.
+`lecturers` and `students` SHALL accept `id-label` and `id-pos`, which is `"right"` or `"below"`. `id-label` defaults to `none`. `students` SHALL accept `columns`.
 `auto` uses built-in words for `lang`, `none` prints no label, and any other value replaces it.
 A document in another language SHALL stop with an error that names each visible label it must set.
 `labels` SHALL no longer accept cover words.

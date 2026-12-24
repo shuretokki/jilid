@@ -1,5 +1,4 @@
 #import "config.typ": defaults, merge
-#import "cover-options.typ": cover-label-rule
 #import "validate.typ": check-args, check-replaced-options
 
 #let not-set = () => none
@@ -9,7 +8,6 @@
   margin: "digital",
   university: "",
   faculty: "",
-  bibliography-title: auto,
 )
 #let installed-version = toml("../typst.toml").package.version
 #let parse-version(s) = version(s.split(".").map(int))
@@ -101,8 +99,8 @@
   options
 }
 
-#let check-locks(locks, unlock, options, base, resolved, source) = {
-  for path in unlock {
+#let check-locks(locks, override, options, base, resolved, source) = {
+  for path in override {
     assert(path in locks, message: "jilid: no preset lock for `" + path + "`.")
   }
   for (path, lock) in locks {
@@ -118,7 +116,7 @@
       message: msg + "requires a `reason` string and a `page` number.",
     )
     assert(
-      path in unlock or option-at(base, path) == option-at(resolved, path),
+      path in override or option-at(base, path) == option-at(resolved, path),
       message: "jilid: "
         + source
         + " locks `"
@@ -127,7 +125,7 @@
         + lock.reason
         + " (Guide page "
         + str(lock.page)
-        + "). Add `unlock: ("
+        + "). Add `override: ("
         + repr(path)
         + ",)` to allow this override.",
     )
@@ -139,13 +137,13 @@
 /// - preset: A bundled name, local dictionary, or `none` for defaults.
 /// - registry: Bundled presets by name.
 /// - user: Explicit options and `not-set` markers for omitted scalar options.
-/// - unlock: Paths selected for lock overrides.
+/// - override: List option paths to bypass their preset locks.
 ///
 /// Returns option groups and scalar options.
-#let resolve-options(preset, registry, user, unlock: ()) = {
+#let resolve-options(preset, registry, user, override: ()) = {
   assert(
-    type(unlock) == array and unlock.all(path => type(path) == str),
-    message: "jilid: `unlock` must be an array of option paths.",
+    type(override) == array and override.all(path => type(path) == str),
+    message: "jilid: `override` must be an array of option paths.",
   )
   let cfg = defaults
   let scalars = scalar-defaults
@@ -168,13 +166,6 @@
       type(scalars.lang) == str,
       message: msg + "requires a string `lang`.",
     )
-    assert(
-      (cover-label-rule.check)(scalars.bibliography-title),
-      message: msg
-        + "option `bibliography-title` "
-        + cover-label-rule.message
-        + ".",
-    )
     cfg = merge(defaults, groups, source: source)
   }
 
@@ -188,11 +179,7 @@
     if val != not-set { scalars.insert(key, val) }
   }
   assert(type(scalars.lang) == str, message: "jilid: `lang` must be a string.")
-  assert(
-    (cover-label-rule.check)(scalars.bibliography-title),
-    message: "jilid: `bibliography-title` " + cover-label-rule.message + ".",
-  )
   let out = merge(cfg, user) + scalars
-  check-locks(locks, unlock, options, base, out, source)
+  check-locks(locks, override, options, base, out, source)
   out
 }

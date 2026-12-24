@@ -14,10 +14,10 @@
 
 // Put the label before the value.
 // If the value already starts with the label, skip the label.
-#let prefixed(label, value) = {
+#let prefixed(label, value, sep: [ ]) = {
   let l = upper(plain(label))
   let v = upper(plain(value))
-  if v == l or v.starts-with(l + " ") { value } else [#label #value]
+  if v == l or v.starts-with(l + " ") { value } else [#label#sep#value]
 }
 
 #let h1-title(cfg, body, appendix: false) = {

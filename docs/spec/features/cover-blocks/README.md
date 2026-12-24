@@ -50,6 +50,7 @@ Every text block SHALL accept `size`, `weight`, `upper`, `underline`, `above`, a
 `logo` SHALL accept `width` and `above`.
 Style settings apply to a block's value. Its label and IDs follow only `size`. A user can pass styled content as a label.
 Institution labels such as `FAKULTAS` are part of their line and take its full style.
+An institution line that is too wide SHALL break after its label. Its value starts on a new line.
 A detail pair with one empty side prints its other side.
 
 ### Space

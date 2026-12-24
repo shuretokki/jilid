@@ -95,10 +95,14 @@
   )))
 }
 
-#let institution-line(style, value, words, cols) = styled(
-  style,
-  if visible(words.label) { prefixed(words.label, value) } else { value },
-)
+// if a line is too wide, break after its label. A break elsewhere can leave one word alone.
+#let institution-line(style, value, words, cols) = {
+  if not visible(words.label) { return styled(style, value) }
+  let row = styled(style, prefixed(words.label, value))
+  layout(size => if measure(row).width <= size.width { row } else {
+    styled(style, prefixed(words.label, value, sep: linebreak()))
+  })
+}
 
 #let blocks = (
   title: ("titles", title-gap-cm, text-line),

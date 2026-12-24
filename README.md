@@ -283,6 +283,7 @@ Use `cover: none` to hide your cover. Use `title: []` for a cover without a titl
   Print in bold capitals.
 - `faculty`, `department`, `program`\
   Print in bold capitals and accept `label` as a prefix that takes their style.
+  A line too wide for its page breaks after its label.
 - `render`\
   Defaults to `auto`. To draw your own cover, provide a function that takes one dictionary.
   Its keys match `jilid`'s cover data arguments, including `cover-details`.

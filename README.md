@@ -181,7 +181,7 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
 ### Select a preset
 
 - `preset` defaults to `none`. Pass a bundled name or a local dictionary.
-  This release has an empty bundled registry.
+  See [bundled presets](#bundled-presets) for names.
 - `override` defaults to `()`. To change a locked option, list its path in
   `override`, such as `override: ("paper",)`. Each path must match a preset lock.
 
@@ -195,6 +195,18 @@ you pass. Option groups merge by key. Explicit defaults such as
 Typst's automatic margin. `university` and `faculty` supply cover text.
 A group dictionary equal to its full default leaves preset values in place.
 To override a preset setting, pass only that setting in its group.
+
+#### Bundled presets
+
+| Name | For | Guide |
+| --- | --- | --- |
+| `unmul-fkip-2025` | Universitas Mulawarman, Fakultas Keguruan dan Ilmu Pendidikan | [2025, in Indonesian](https://mucm.unmul.ac.id/file/loadimage/77/files/Pedoman-Tugas-Akhir.pdf) |
+
+These presets are unofficial. They follow published guides, and no university has reviewed or endorsed them.
+Check your current guide and ask your supervisor before you submit.
+A preset covers layout only. Write approval pages, statements and inner covers yourself, and add your university's logo.
+
+`unmul-fkip-2025` uses Times New Roman. In Typst's web app, upload its font files to your project. Without that font, Typst prints a warning and uses another one.
 
 #### Use a local preset
 

@@ -176,7 +176,10 @@
   "example-ft-2025",
   "example-ft-other-2026",
 )
-#fails-with(() => jilid(preset: "missing", []), "No presets are bundled.")
+#fails-with(
+  () => jilid(preset: "missing", []),
+  "Available presets: \"unmul-fkip-2025\"",
+)
 #fails-with(
   () => resolve-options(preset-fixture, registry, (:), override: ("paper",)),
   "no preset lock for `paper`",

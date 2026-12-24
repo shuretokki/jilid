@@ -15,7 +15,7 @@ You need your campus guide as a public link and a GitHub account. You do not nee
 4. **Test it.** Run `just presets` to update `presets/mod.typ` and README's [bundled presets table](../README.md#bundled-presets). Run `just test-update preset-<name>` and review each image in its `ref` folder. Run `just check`.
 5. **Open a pull request.** Link your guide and list every value you chose because your guide leaves it open or contradicts itself.
 
-If you cannot write Typst, open a feature request with a link to your guide.
+If you cannot write Typst, open a [campus preset request](https://github.com/shuretokki/jilid/issues/new/choose).
 
 ### Example
 

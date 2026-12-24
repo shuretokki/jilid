@@ -28,7 +28,7 @@ Report a security problem as described in the [security policy](./SECURITY.md), 
 ## Reporting a problem or an idea
 
 1. Search the existing issues first.
-2. Open a new issue and pick the form that fits: bug report, feature request or documentation request.
+2. Open a new issue and pick the form that fits: bug report, feature request, documentation request or campus preset request.
 3. Fill in each field. Maintainers can act faster on a report that has steps to reproduce.
 
 ## Commit messages and pull request titles

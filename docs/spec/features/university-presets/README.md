@@ -1,12 +1,12 @@
 ---
 format: https://specscore.md/feature-specification
-status: Implementing
+status: Stable
 ---
 
 # Feature: University presets
 
 > [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/university-presets?op=explore) | [Edit](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/university-presets?op=edit) | [Ask question](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/university-presets?op=ask) | [Request change](https://specscore.studio/app/github.com/shuretokki/jilid/spec/features/university-presets?op=request-change) |
-**Status:** Implementing
+**Status:** Stable
 **Source Ideas:** [Issue 3](https://github.com/shuretokki/jilid/issues/3)
 
 ## Summary
@@ -77,10 +77,10 @@ Each value SHALL hold a `reason` string and a guide `page` number.
 A lock on a path that its preset does not set SHALL stop with an error.
 
 ```typ
-options: (paper: "iso-b5", headings: (h1: (size: 14pt))),
+options: (paper: "iso-b5", chapter: (size: 14pt)),
 locks: (
   "paper": (reason: "B5 paper is required", page: 27),
-  "headings.h1.size": (reason: "Chapter titles use 14 pt", page: 11),
+  "chapter.size": (reason: "Chapter titles use 14 pt", page: 11),
 ),
 ```
 
@@ -119,8 +119,8 @@ Both are bundled, as `unmul-fkip-2025` and `iain-curup-2023`.
 
 ### Precedence
 
-- **WHEN** a preset sets `headings.h1.size` and a user sets only `headings.h1.below`.
-- **THEN** both values apply, and other heading options keep Jilid defaults.
+- **WHEN** a preset sets `chapter.size` and a user sets only `chapter.below`.
+- **THEN** both values apply, and other chapter options keep Jilid defaults.
 
 ### Explicit default
 

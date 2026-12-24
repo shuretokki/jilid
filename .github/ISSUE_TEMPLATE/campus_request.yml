@@ -1,0 +1,61 @@
+name: Campus preset request
+description: Ask for a preset that follows your campus writing guide.
+title: "Add a preset for CAMPUS NAME"
+labels: ["preset"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the existing issues before you request a campus. You can write in Indonesian or English.
+        Do not attach a guide file, a logo or a real report. A link to your guide is enough.
+        To add a preset yourself, follow
+        [University presets](https://github.com/shuretokki/jilid/blob/main/docs/presets.md).
+  - type: input
+    id: campus
+    attributes:
+      label: University
+      placeholder: Universitas Mulawarman
+    validations:
+      required: true
+  - type: input
+    id: unit
+    attributes:
+      label: Faculty or study program
+      description: Fill this in if your faculty or program has its own guide.
+    validations:
+      required: false
+  - type: input
+    id: guide
+    attributes:
+      label: Link to your guide
+      description: Use a public link on your campus site that opens without signing in.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Guide year
+      placeholder: "2025"
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Rules that matter most
+      description: List rules that your supervisor checks, with a guide page for each.
+      placeholder: |
+        Paper size, page 10: A4
+        Margins, page 10: 4 cm left and top, 3 cm right and bottom
+        Page numbers, page 13: top right
+    validations:
+      required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you check a draft against your guide?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true

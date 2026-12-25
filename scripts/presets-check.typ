@@ -28,6 +28,10 @@
     if not nonempty-string(opts.at("university", default: none)) {
       errors.push(name + ": options.university must be a nonempty string")
     }
+    let newer = meta.at("replaced-by", default: none)
+    if newer != none and (newer == name or newer not in registry) {
+      errors.push(name + ": meta.replaced-by must name another bundled preset")
+    }
     let https = type(url) == str and url.starts-with("https://")
     if not https and not (status == "unofficial" and url == none) {
       errors.push(name + ": meta.guide-url must be HTTPS or none if unofficial")
@@ -54,6 +58,8 @@
       "[" + year + ", in Indonesian](" + url + ")"
     } else { year }
     let label = "`" + entry.meta.status + "`"
+    let newer = entry.meta.at("replaced-by", default: none)
+    if newer != none { label += ", replaced by `" + newer + "`" }
     let cells = ("`" + name + "`", place, guide, label)
     rows.push("| " + cells.join(" | ") + " |")
   }

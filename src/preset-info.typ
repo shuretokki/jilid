@@ -76,7 +76,13 @@
   (auto, 1fr, auto, auto),
   table.header[*Name*][*For*][*Guide*][*Status*],
   ..for (name, entry) in registry {
-    (raw(name), place(entry.options), guide(entry.meta), entry.meta.status)
+    let newer = entry.meta.at("replaced-by", default: none)
+    (
+      raw(name),
+      place(entry.options),
+      guide(entry.meta),
+      entry.meta.status + if newer != none [, replaced by #raw(newer)],
+    )
   },
 ))
 
@@ -112,6 +118,10 @@
       (meta.guide-year, meta.guide-url) != (none, none)
     ) [ \ Guide: #guide(meta)]
     [ \ Status: #meta.status. #status-notes.at(meta.status)]
+    let newer = meta.at("replaced-by", default: none)
+    if (
+      newer != none
+    ) [ \ Replaced by #raw(newer). Ask your campus which guide you follow.]
     if blanks.len() > 0 [
 
       *Fill in yourself.* Your cover prints #blanks.map(raw).join[, ]. jilid skips any you leave out.

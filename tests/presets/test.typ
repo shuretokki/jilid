@@ -2,7 +2,9 @@
 #import "/lib.typ": jilid, preset-info, preset-list
 #import "/src/config.typ": defaults
 #import "/src/preset-info.typ": option-paths
-#import "/src/preset.typ": installed-version, load-preset, resolve-options
+#import "/src/preset.typ": (
+  installed-version, load-preset, replaced-note, resolve-options,
+)
 #import "fixtures.typ": (
   cover-preset, locked-preset, preset-fixture, preset-with-group-lock, registry,
 )
@@ -438,5 +440,17 @@
       preset-with-group-lock.options,
       preset-with-group-lock.locks,
     ),
+)
+#assert.eq(replaced-note(preset-fixture.meta), none)
+#assert.eq(
+  replaced-note(preset-fixture.meta + (replaced-by: "example-ft-2026")),
+  "jilid: preset `example-ft-2025` still works, but `example-ft-2026` replaces it",
+)
+#fails-with(
+  () => load-preset(
+    preset-fixture + (meta: preset-fixture.meta + (replaced-by: 2026)),
+    registry,
+  ),
+  "`meta.replaced-by`",
 )
 #fails-with(() => preset-info("missing"), "unknown preset", "missing")

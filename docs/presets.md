@@ -60,6 +60,7 @@ Word and Typst measure line spacing differently. These values match 12 pt Times 
 
 - Use your campus's official abbreviation in lowercase, then its guide's year.
 - A new guide gets a new file. An old preset stays available for students who started under it.
+- Name its replacement in your old preset, as in `replaced-by: "example-ft-2026"` under `meta`. Jilid then prints a brief warning, and that old preset keeps working.
 - A name without a year selects its newest year, and README recommends full names for final documents.
 
 ### What a preset may contain
@@ -89,6 +90,8 @@ Only `endorsed` means that a university knows about a preset. Every other preset
 ### Changes and releases
 
 - Presets ship with Jilid releases. Only a maintainer publishes to Typst Universe.
+- A merged preset ships in Jilid's next release. Releases have no fixed date, because Typst reviews each version before it appears on Typst Universe.
+- To use a merged preset before its release, save its file next to your report and load it as a [local preset](../README.md#use-a-local-preset).
 - A published Jilid version never changes. A report that pins its version keeps its layout.
 - A correction to an existing preset can change page layout. Its changelog entry says what changes.
 
@@ -102,3 +105,4 @@ A maintainer checks each item before merging:
 - [ ] It has no logos, personal data or copied guide text.
 - [ ] Its visual test covers a cover, front matter, a chapter, a table, a figure, a bibliography and an appendix.
 - [ ] README lists it with its status.
+- [ ] If it follows a newer guide, its older preset has `replaced-by`.

@@ -8,6 +8,7 @@
     guide-year: 2025,
     contributor: "Fixture",
     min-version: "0.2.0",
+    replaced-by: "example-2026",
   ),
   options: (
     paper: "iso-b5",
@@ -32,7 +33,7 @@
 #pagebreak()
 // a preset without locks or a guide leaves those parts out.
 #preset-info((
-  meta: local.meta + (guide-url: none, guide-year: none),
+  meta: local.meta + (guide-url: none, guide-year: none, replaced-by: none),
   options: (cover: none),
   locks: (:),
 ))

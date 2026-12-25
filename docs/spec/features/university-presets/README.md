@@ -95,6 +95,14 @@ A user can pass an imported dictionary shaped like a bundled preset.
 Local presets use identical validation, precedence, and locks.
 Jilid SHALL treat a local preset as `unofficial`, whatever status it declares.
 
+### Replaced presets
+
+A preset MAY name its replacement in `meta.replaced-by`.
+Jilid SHALL then print a brief warning that names both presets, and SHALL keep its output unchanged.
+`preset-list`, `preset-info` and README's table SHALL show that replacement.
+`just check` SHALL fail when a bundled preset names a replacement that is not bundled.
+Typst has no function for warnings. Jilid asks for a font named after its message, which Typst reports as an unknown font.
+
 ### Preset information
 
 `preset-list()` SHALL print each bundled preset's name, university, guide and status.
@@ -174,6 +182,11 @@ Both are bundled, as `unmul-fkip-2025` and `iain-curup-2023`.
 
 - **WHEN** a user prints `preset-info` for a preset with locks.
 - **THEN** each option it sets appears once, as locked or as free to change.
+
+### Replaced preset
+
+- **WHEN** a document uses a preset with `meta.replaced-by`.
+- **THEN** compilation succeeds and prints a warning that names its replacement.
 
 ### Newer preset
 

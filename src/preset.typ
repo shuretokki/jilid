@@ -72,6 +72,11 @@
   } else {
     meta.insert("status", "unofficial")
   }
+  let newer = meta.at("replaced-by", default: none)
+  assert(
+    newer == none or type(newer) == str,
+    message: msg + "requires a string `meta.replaced-by`.",
+  )
   let min = meta.min-version
   assert(
     type(min) == str and min.match(regex("^[0-9]+[.][0-9]+[.][0-9]+$")) != none,
@@ -88,6 +93,22 @@
   )
   entry + (meta: meta)
 }
+
+#let replaced-note(meta) = {
+  let newer = meta.at("replaced-by", default: none)
+  if newer != none {
+    (
+      "jilid: preset `"
+        + meta.name
+        + "` still works, but `"
+        + newer
+        + "` replaces it"
+    )
+  }
+}
+
+// typst has no warning function. An unknown font name prints one, see https://github.com/typst/typst/issues/1322
+#let warn(msg) = if msg != none { let _ = text(font: msg)[] }
 
 #let option-at(options, path) = {
   for key in path.split(".") {

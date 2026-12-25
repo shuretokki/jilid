@@ -2,15 +2,12 @@
 #import "../state.typ": section, sections
 #import "../utils.typ": styled
 
-// The number of the `n`-th item at `loc`.
-// It gives "2.3" in a chapter and "3" in the front matter.
-// `render-appendix` numbers the items in appendices.
+// `render-appendix` sets numbers inside appendices.
 #let figure-number(loc, n) = {
   let chapter = counter(heading).at(loc).first()
   if section.at(loc) == sections.main [#chapter.#n] else [#n]
 }
 
-// Rules for figures, captions, equations and code blocks.
 #let figure-rules(cfg, body) = {
   let caption = cfg.caption
   let gap = caption.remove("gap")

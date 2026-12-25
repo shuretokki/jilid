@@ -37,7 +37,7 @@
   } else { raw(repr(val)) }
 }
 
-// A locked group stays whole because its lock covers every key in it.
+// a locked group stays whole because its lock covers every key in it.
 #let option-paths(options, locks) = {
   let walk(path, val) = {
     let nested = type(val) == dictionary and path.split(".").first() in defaults

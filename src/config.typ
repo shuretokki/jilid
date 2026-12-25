@@ -123,7 +123,6 @@
   ),
 )
 
-// The values that each option accepts.
 #let numbering-rule = (
   check: v => v == none or type(v) in (str, function),
   message: "must be none, a numbering pattern or a function",
@@ -248,7 +247,6 @@
     )
 )
 
-// The margins for `margin: "print"` and `margin: "digital"`.
 #let margin-presets = (
   print: (top: 3cm, bottom: 3cm, left: 4cm, right: 3cm),
   digital: 1in,

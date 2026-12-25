@@ -1,5 +1,4 @@
-// The preset for IAIN Curup, guide year 2023.
-// The bundled font replaces Times New Roman, which test machines may lack.
+// a bundled font replaces Times New Roman, which test machines may lack.
 #import "/lib.typ": appendix, frontmatter, jilid
 #show: jilid.with(
   preset: "iain-curup-2023",

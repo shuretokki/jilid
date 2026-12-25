@@ -1,6 +1,5 @@
-// A divider page before appendices.
-// Page 2 has only a centered title and no page number.
-// The first appendix is on page 3 and has number 3.
+// page 2 must show only a centered title, without a page number.
+// the first appendix must open page 3 as number 3.
 #import "/lib.typ": appendix, jilid
 #show: jilid.with(
   cover: none,

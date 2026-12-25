@@ -1,6 +1,4 @@
-// A cover with many authors: 10 students, 3 lecturers and a long title.
-// One lecturer has no ID, and the names are long.
-// The cover must stay on one page.
+// this cover must stay on one page. one lecturer has no ID.
 #import "/lib.typ": *
 #show: jilid.with(
   title: [Sistem Informasi Manajemen Data Kegiatan Kemahasiswaan Berbasis Web dengan Modul Pelaporan Otomatis],

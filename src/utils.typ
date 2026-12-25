@@ -2,8 +2,6 @@
 
 #let filled(x) = x not in (none, "")
 
-// Turn a string or simple content into plain text.
-// jilid uses it to compare [TEXT] with "text".
 #let plain(it) = if type(it) == str { it } else if it == [ ] {
   " "
 } else if it.has("text") {
@@ -12,8 +10,13 @@
   it.children.map(plain).sum(default: "")
 } else if it.has("body") { plain(it.body) } else { "" }
 
-// Put the label before the value.
-// If the value already starts with the label, skip the label and put `sep` after those words.
+/// Put a label before a value that does not already start with it.
+///
+/// - label: Word to add, such as `FAKULTAS`.
+/// - value: Text that follows the label.
+/// - sep: Content between label and value.
+///
+/// Return labelled content, or `value` when it already has its label.
 #let prefixed(label, value, sep: [ ]) = {
   let l = upper(plain(label))
   let v = upper(plain(value))
@@ -69,8 +72,7 @@
   numbering(fmt, ..nums)
 }
 
-// Write `body` in a text style.
-// A style takes any `text` argument, plus `upper` and `underline`.
+// style: any `text` argument, plus `upper` and `underline`
 #let styled(style, body) = {
   if body == none { return none }
   let args = style
@@ -81,8 +83,6 @@
   text(..args, body)
 }
 
-// Accept only the values in the list.
-// Any other value fails.
 #let one-of(..values) = (
   check: v => v in values.pos(),
   message: "must be one of " + values.pos().map(repr).join(", "),

@@ -1,10 +1,9 @@
-// A small page, where a block that can break would split.
+// a small page makes any breakable block split.
 #import "/lib.typ": signature, signatures
 #set page(width: 12cm, height: 9cm, margin: 1cm)
 #set par(justify: true, first-line-indent: (amount: 0.63cm, all: true))
 
-// The roles have different heights, and one signature has no ID.
-// The names must line up with `align: bottom`.
+// names must line up although roles differ in height.
 #grid(
   columns: (1fr, 1fr, 1fr),
   align: bottom,
@@ -20,8 +19,7 @@
 )
 
 #v(1fr)
-// This block starts near the bottom of the page.
-// It must move to page 2 as a whole.
+// this block must move to page 2 as a whole.
 #signature(role: [Dosen Pembimbing], name: "Kept Together", id: "4")
 
 #grid(
@@ -38,8 +36,7 @@
 )
 
 #pagebreak()
-// A header across the full width and two signatures in each row.
-// The last row has one signature, in the center.
+// a single signature in the last row must be centered.
 #signatures(
   header: [Kota, 1 Januari 2026 \ Mengetahui,],
   gutter: 0.5cm,

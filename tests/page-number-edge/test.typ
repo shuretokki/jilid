@@ -1,6 +1,5 @@
 // > Compile-only.
-// `page-numbers.edge` sets how far a number sits from its page edge.
-// Footer text in the place of a bottom number goes above that number.
+// footer text in place of a bottom number must go above that number.
 #import "/lib.typ": appendix, frontmatter, jilid
 
 #let marked(n) = box(width: 12pt, height: 8pt)[

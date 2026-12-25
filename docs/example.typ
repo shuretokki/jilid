@@ -12,7 +12,7 @@
   faculty: "Teknik",
   university: "Universitas Jilid Indonesia",
   year: "2026",
-  // this university and its logo are made up. Use your own here.
+  // this university and its logo are made up. use your own here.
   logo: image("logo.svg"),
   cover: (logo: (width: 4.5cm)),
   bibliography: bibliography("refs.bib", style: "ieee"),

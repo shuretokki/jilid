@@ -1,5 +1,4 @@
-// The preset for Universitas Mulawarman, FKIP, guide year 2025.
-// The bundled font replaces Times New Roman, which test machines may lack.
+// a bundled font replaces Times New Roman, which test machines may lack.
 #import "/lib.typ": appendix, frontmatter, jilid
 #show: jilid.with(
   preset: "unmul-fkip-2025",

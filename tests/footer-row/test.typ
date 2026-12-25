@@ -1,5 +1,4 @@
-// The page number shares a row with footer text if its place is free.
-// `footer.line` draws a line above that row.
+// a page number must share a row with footer text if its place is free.
 #import "/lib.typ": jilid
 #show: jilid.with(
   paper: "a5",

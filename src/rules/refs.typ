@@ -1,11 +1,6 @@
 #import "../state.typ": page-label, section
 #import "../utils.typ": heading-number
 
-// References to headings:
-// - An unnumbered heading gives its title and page, such as "Kata Pengantar (halaman iv)".
-// - A chapter gives "BAB II".
-// - An appendix gives "Lampiran 1".
-// - A section gives "Bagian 1.2", without its closing full stop.
 #let ref-rules(cfg, body) = {
   show ref: it => {
     let el = it.element

@@ -58,7 +58,7 @@
       name
     }))
   }
-  // If there is no ID, keep an empty line so the name stays level with its neighbors.
+  // keep an empty line without an ID. Names in a row then stay level.
   lines.push(
     if not filled(id) { hide[0] } else if filled(
       id-label,
@@ -113,7 +113,6 @@
     .chunks(columns)
     .map(row => grid(columns: (1fr,) * row.len(), align: bottom, ..row))
   if filled(header) {
-    // Keep the header on the same page as the first row.
     let first = if rows.len() > 0 { rows.remove(0) }
     rows.insert(0, block(breakable: false, {
       set par(first-line-indent: 0pt, justify: false)

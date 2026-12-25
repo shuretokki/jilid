@@ -1,4 +1,4 @@
-// Body spacing is 1.5 lines of 12 pt Times New Roman. One line is 13.8 pt.
+// body spacing is 1.5 lines of 12 pt Times New Roman. One line is 13.8 pt.
 #let preset = (
   meta: (
     name: "iain-curup-2023",

@@ -1,4 +1,3 @@
-// Render hooks: a cover in a box, a footer with "Halaman n" and bold captions with a period.
 #import "/lib.typ": *
 #show: jilid.with(
   title: [Judul Laporan],

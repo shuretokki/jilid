@@ -1,9 +1,5 @@
-// Figure, table, code and equation numbers in each part:
-// "1" in the front matter, "1.1" in chapters and "L1.1" in appendices.
-// The numbers restart in each appendix.
-// Figures in the front matter and in appendices stay out of the lists.
-// Appendix titles are in capitals.
-// With `align-titles: none`, each list title comes right after its number.
+// numbers must read 1 in front matter, 1.1 in chapters and L1.1 in appendices.
+// lists must leave out figures from front matter and appendices.
 #import "/lib.typ": *
 #show: jilid.with(
   cover: none,

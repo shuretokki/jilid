@@ -1,4 +1,4 @@
-#import "@preview/jilid:0.3.0": (
+#import "@preview/jilid:0.3.1": (
   appendix, frontmatter, jilid, signature, signatures, zebraw,
 )
 

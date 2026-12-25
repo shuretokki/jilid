@@ -5,6 +5,20 @@ All notable changes to jilid are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.3.1 (2026-12-25)
+
+### Features
+
+- add an optional divider page before appendices (#49)
+- add new logo and a made-up sample university (#51)
+- print what a preset sets and locks (#52)
+- point to presets in starter template (#53)
+- warn when a newer preset replaces one (#54)
+- add Universitas Sriwijaya 2013 (#55)
+- move appendix titles and set space between titles in a row (#57)
+- add Universitas dr. Soebandi FIKES 2024 (#58)
+- draw table lines only around a header row (#59)
+
 ## 0.3.0 (2026-12-24)
 
 ### Breaking Changes

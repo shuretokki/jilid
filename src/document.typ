@@ -17,8 +17,8 @@
 
 /// Formats a report, proposal or thesis for an Indonesian university.
 ///
-/// Use it as a show rule at the top of the file.
-/// jilid makes the cover, the front matter, the lists of contents, figures and tables, the chapters, the bibliography and the appendices.
+/// Use it as a show rule before your report text.
+/// jilid makes a cover, front matter, lists of contents, figures and tables, chapters, a bibliography and appendices.
 ///
 /// = Example
 ///
@@ -38,61 +38,61 @@
 /// Pass only changed settings, such as `chapter: (size: 14pt)`.
 /// See README option sections for available keys and defaults.
 ///
-/// - title (content, str): The document title. If it is not empty, jilid makes a cover.
-/// - kind (content, str, none): The document type, such as Laporan Praktikum or Skripsi.
-/// - subtitle (content, str): A second title line under the title.
-/// - cover-details (array): Extra (label, value) rows under the title, such as `(([Mitra], [Nama Mitra]),)`.
-/// - course (content, str): The course name.
+/// - title (content, str): Document title. If it is not empty, jilid makes a cover.
+/// - kind (content, str, none): Document type, such as Laporan Praktikum or Skripsi.
+/// - subtitle (content, str): A second title line under your title.
+/// - cover-details (array): Extra (label, value) rows under your title, such as `(([Mitra], [Nama Mitra]),)`.
+/// - course (content, str): Course name.
 /// - lecturers (dictionary, array): One or more lecturers as `(name: .., id: ..)`.
 /// - students (dictionary, array): One or more students as `(name: .., id: ..)`.
-/// - program (content, str): The study program.
-/// - department (content, str): The department.
-/// - faculty (content, str): The faculty.
-/// - university (content, str): The university.
-/// - year (content, str): The year on the cover.
-/// - logo (content, none): The logo, such as `image("logo.png")`.
-/// - bibliography (content, none): The result of `bibliography(..)`. jilid puts it after the last chapter.
-/// - lang (str): The text language. `"id"` and `"en"` are built in.
-/// - paper (str): The paper size, such as `"a4"`.
+/// - program (content, str): Study program.
+/// - department (content, str): Department.
+/// - faculty (content, str): Faculty.
+/// - university (content, str): University.
+/// - year (content, str): Year on your cover.
+/// - logo (content, none): Logo, such as `image("logo.png")`.
+/// - bibliography (content, none): Result of `bibliography(..)`. jilid puts it after your last chapter.
+/// - lang (str): Text language. `"id"` and `"en"` are built in.
+/// - paper (str): Paper size, such as `"a4"`.
 /// - margin (str, length, dictionary, auto): Set `"digital"` for 1 inch on each side.
 ///   Set `"print"` for a 4 cm left margin and 3 cm elsewhere.
 ///   Set `auto` for Typst's automatic margin.
 /// - preset (none, str, dictionary): Select a bundled name or pass a local dictionary.
 /// - override (array): List option paths to bypass their preset locks.
-/// - body (content): The document. The show rule gives it to jilid.
+/// - body (content): Your document. A show rule gives it to jilid.
 /// -> content
 #let jilid(
-  /// The document title. If it is not empty, jilid makes a cover.
+  /// Document title. If it is not empty, jilid makes a cover.
   title: "",
-  /// The document type, such as Laporan Praktikum or Skripsi.
+  /// Document type, such as Laporan Praktikum or Skripsi.
   kind: none,
-  /// A second title line under the title.
+  /// A second title line under your title.
   subtitle: "",
-  /// Extra (label, value) rows under the title, such as `(([Mitra], [Nama Mitra]),)`.
+  /// Extra (label, value) rows under your title, such as `(([Mitra], [Nama Mitra]),)`.
   cover-details: (),
-  /// The course name.
+  /// Course name.
   course: "",
   /// One or more lecturers as `(name: .., id: ..)`.
   lecturers: (),
   /// One or more students as `(name: .., id: ..)`.
   students: (),
-  /// The study program.
+  /// Study program.
   program: "",
-  /// The department.
+  /// Department.
   department: "",
-  /// The faculty.
+  /// Faculty.
   faculty: not-set,
-  /// The university.
+  /// University.
   university: not-set,
-  /// The year on the cover.
+  /// Year on your cover.
   year: "",
-  /// The logo, such as `image("logo.png")`.
+  /// Logo, such as `image("logo.png")`.
   logo: none,
-  /// The result of `bibliography(..)`. jilid puts it after the last chapter.
+  /// Result of `bibliography(..)`. jilid puts it after your last chapter.
   bibliography: none,
-  /// The text language. `"id"` and `"en"` are built in.
+  /// Text language. `"id"` and `"en"` are built in.
   lang: not-set,
-  /// The paper size, such as `"a4"`.
+  /// Paper size, such as `"a4"`.
   paper: not-set,
   /// `"digital"`, `"print"` or any page margin value.
   margin: not-set,
@@ -141,7 +141,7 @@
   link: defaults.link,
   /// Set code block highlighting, labels, and text style.
   code: defaults.code,
-  /// The document. The show rule gives it to jilid.
+  /// Your document. A show rule gives it to jilid.
   body,
   ..extra-args,
 ) = {
@@ -233,7 +233,6 @@
   )
   let cover-content = if shown { cover-page(cfg, plan.entries) }
 
-  // Turn the student names into plain text for the PDF metadata.
   set document(title: title, author: students.map(s => plain(s.name)))
 
   set page(numbering: none)

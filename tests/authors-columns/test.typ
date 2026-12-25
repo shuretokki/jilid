@@ -1,5 +1,4 @@
-// The user sets 2 student columns for 5 students.
-// The IDs go under the names, and the last cell stays empty.
+// IDs must go under names, and one last cell must stay empty.
 #import "/lib.typ": *
 #show: jilid.with(
   title: [Laporan Praktikum],

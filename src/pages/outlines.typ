@@ -2,14 +2,20 @@
 #import "../utils.typ": h1-title, heading-number, styled
 #import "../rules/figures.typ": figure-number
 
-// The label that marks where the appendix headings start.
-// `matter.flow` puts it after the appendices title.
+// `matter.flow` puts this label after an appendix group title.
 #let appendices-start = <jilid-appendices-start>
 #let contents-title = <jilid-contents-title>
 
-// A list row: `prefix` and `title`, the leader and the page number, linked to `loc`.
-// With a `width`, the prefix goes in a column of that width.
-// Without a `width`, `sep` joins the prefix and the title.
+/// Draw one linked row of a list.
+///
+/// - cfg: Document options.
+/// - loc: Location that this row links to.
+/// - prefix: Number before a title, or `none`.
+/// - title: Text of this row.
+/// - width: Width of its number column. Use `none` to join number and title.
+/// - sep: Content between number and title when `width` is `none`.
+///
+/// Return a row with a leader and a page number.
 #let dotted-row(cfg, loc, prefix, title, width: none, sep: [ ]) = {
   let leader = if cfg.outlines.leader == none { h(1fr) } else {
     box(width: 1fr, inset: (x: 2pt), repeat(cfg.outlines.leader))
@@ -47,7 +53,6 @@
   } else { [#n] }
 }
 
-// The figure number in the lists, such as "Gambar 2.1".
 #let figure-prefix(f) = {
   if f.numbering == none { return none }
   let loc = f.location()
@@ -62,11 +67,12 @@
   ..items.filter(x => x != none).map(x => measure(x).width),
 )
 
-// The width of the number column in the list `name`.
-// `name` is "toc", "back" or a figure kind.
-// DAFTAR ISI gets a column unless `outlines.contents.indent` is auto.
-// With "shared", the figure, table, code and appendix lists share one width.
-// none puts the number right before the title.
+/// Measure a number column of one list in context.
+///
+/// - cfg: Document options.
+/// - name: `"toc"`, `"back"` or a figure kind.
+///
+/// Return a length, or `none` if numbers sit right before their titles.
 #let number-width(cfg, name) = {
   let mode = if name != "toc" { cfg.outlines.align-titles } else if (
     cfg.outlines.contents.indent != auto
@@ -128,19 +134,15 @@
   body
 }
 
-// DAFTAR ISI.
-// if `outlines.contents.appendices` is false, list only group title.
-// DAFTAR LAMPIRAN then lists the appendices.
 #let table-of-contents(cfg) = {
   let opts = cfg.outlines.contents
-  // The headings that DAFTAR ISI lists.
   let target() = {
     let has-appendices = query(appendices-start).len() > 0
     if has-appendices and not opts.appendices {
       selector(heading).before(appendices-start)
     } else { heading }
   }
-  // The widest number at each heading level in DAFTAR ISI, such as "BAB VIII" and "1.10.".
+  // widths: one length for each heading level, starting at level 1
   let level-widths() = {
     let hs = query(target()).filter(h => (
       h.outlined and h.numbering != none and h.level <= opts.depth
@@ -156,7 +158,6 @@
     ))
   }
 
-  // Use the same leader in rows below chapter level.
   set outline.entry(fill: if cfg.outlines.leader != none {
     repeat(gap: 0.15em, cfg.outlines.leader)
   })
@@ -177,8 +178,6 @@
       ))
     }
   }
-  // "title" starts each row under the title of the level above.
-  // A length moves each level by that length.
   show outline.entry: it => {
     let indent = opts.indent
     if it.level < 2 or indent == auto { return it }
@@ -219,7 +218,6 @@
   }
 }
 
-// DAFTAR TABEL, GAMBAR and KODE.
 #let figure-list(kind, opts) = context {
   let target = figure.where(kind: kind)
   let items = query(target).filter(f => (
@@ -232,7 +230,6 @@
   }
 }
 
-// DAFTAR LAMPIRAN.
 #let appendix-list(cfg) = context {
   if query(appendices-start).len() == 0 {
     return

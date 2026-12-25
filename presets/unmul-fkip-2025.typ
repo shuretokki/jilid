@@ -1,4 +1,4 @@
-// Guide spacing counts lines of 12 pt Times New Roman. One line is 13.8 pt.
+// guide spacing counts lines of 12 pt Times New Roman. One line is 13.8 pt.
 #let preset = (
   meta: (
     name: "unmul-fkip-2025",

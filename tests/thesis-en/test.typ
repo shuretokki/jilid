@@ -1,6 +1,3 @@
-// An English thesis on A5 paper with 4 heading levels.
-// Page numbers are at the top right, and the footer is custom.
-// Appendices use letters, and DAFTAR ISI lists them.
 #import "/lib.typ": *
 #show: jilid.with(
   title: [Sentiment Analysis of App Reviews],

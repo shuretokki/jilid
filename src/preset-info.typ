@@ -37,7 +37,7 @@
   } else { raw(repr(val)) }
 }
 
-// A locked group stays whole because its lock covers every key in it.
+// a locked group stays whole because its lock covers every key in it.
 #let option-paths(options, locks) = {
   let walk(path, val) = {
     let nested = type(val) == dictionary and path.split(".").first() in defaults
@@ -63,7 +63,7 @@
 
 /// A table of every preset that comes with jilid.
 ///
-/// Use it in a draft to find a name for the `preset` option.
+/// Use it in a draft to find a name for your `preset` option.
 ///
 /// = Example
 ///

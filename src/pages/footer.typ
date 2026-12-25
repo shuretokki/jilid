@@ -59,7 +59,7 @@
   }
 }
 
-// a bottom number joins the text row if its place there is free. Otherwise it goes below.
+// a bottom number joins a text row if its place there is free. Otherwise it goes below.
 #let default-footer(style, pos, it, row-number) = {
   let style = style
   let with-line = style.remove("line")

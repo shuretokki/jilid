@@ -2,11 +2,6 @@
 #import "../pages/breaks.typ": opening-break
 #import "../utils.typ": h1-title, heading-number, section-style, styled
 
-// The heading look in each part:
-// - Front matter: centered and never numbered.
-// - Chapters: "BAB I" above the title, centered.
-// - Appendices: "Lampiran 1. Title", on the left.
-// Each chapter restarts the figure, table, code and equation counters.
 #let heading-rules(cfg, body) = {
   let chapter = cfg.chapter
   let chapter-style = chapter
@@ -46,7 +41,6 @@
         let appendix = sec == sections.back and numbered
         let title = h1-title(cfg, it.body, appendix: appendix)
 
-        // "BAB I \ TITLE", "Lampiran 1. Title" or only the title.
         let n = if numbered { heading-number(cfg, sec, counter(heading).get()) }
         let label = if not numbered {
           title
@@ -59,7 +53,7 @@
           [#n \ #title]
         }
 
-        // the first appendix shares its page with the LAMPIRAN title, unless that title has a divider page.
+        // a first appendix shares its page with a LAMPIRAN title, unless that title has a divider page.
         let first-appendix = appendix and counter(heading).get().first() == 1
         let divider = has-divider(cfg) and sec == sections.back
         if divider or (chapter.page-break != false and not first-appendix) {

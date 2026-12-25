@@ -1,5 +1,3 @@
-// Every option at its default value.
-// The body has nested numbered and bullet lists and a web link.
 #import "/lib.typ": *
 #show: jilid
 

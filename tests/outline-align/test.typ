@@ -1,7 +1,4 @@
-// Titles in each list start at one place.
-// chapter prefixes range from BAB I to BAB X, with one title on two lines.
-// Daftar Gambar has Gambar 1.1 to 1.11, with the default `align-titles: "each"`.
-// Daftar Lampiran has Lampiran 1 to 11.
+// titles in each list must start at one place.
 #import "/lib.typ": *
 #show: jilid.with(chapter: (page-break: false))
 

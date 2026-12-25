@@ -107,7 +107,7 @@
   }
 }
 
-// typst has no warning function. An unknown font name prints one, see https://github.com/typst/typst/issues/1322
+// typst has no warning function. an unknown font name prints one, see https://github.com/typst/typst/issues/1322
 #let warn(msg) = if msg != none { let _ = text(font: msg)[] }
 
 #let option-at(options, path) = {

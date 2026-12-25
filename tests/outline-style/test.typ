@@ -1,6 +1,4 @@
-// Chapter rows in regular weight, without a leader.
-// lower-level rows align with DAFTAR ISI's left margin.
-// `align-titles: "shared"` gives Daftar Gambar and Daftar Lampiran one place for titles.
+// titles in Daftar Gambar and Daftar Lampiran must start at one place.
 #import "/lib.typ": *
 #show: jilid.with(
   outlines: (

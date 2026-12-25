@@ -26,8 +26,6 @@
   body
 }
 
-// Rules for the paragraph and list layout.
-// The front matter and the appendices get them too.
 #let para-rules(cfg, body) = {
   let p = cfg.paragraph
   set par(

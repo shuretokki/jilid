@@ -4,7 +4,7 @@ set -euo pipefail
 name=$1
 tt new "$name" >/dev/null
 printf '%s\n' \
-  '// Say what this test covers and which options it sets.' \
+  '// state what its reference image must show.' \
   '#import "/lib.typ": *' \
   '#show: jilid' \
   '' \

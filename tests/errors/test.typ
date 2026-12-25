@@ -1,6 +1,4 @@
 // > Compile-only.
-// A bad option stops with a `jilid:` message that names the problem.
-// Valid options that set only some keys compile.
 #import "/lib.typ": appendices, appendix, frontmatter, jilid, signatures
 #import "/src/config.typ": defaults
 #import "/src/labels.typ": resolve
@@ -206,7 +204,7 @@
 )
 
 
-// Valid options that set only some keys must not stop with an error.
+// valid options that set only some keys must compile.
 #assert.eq(catch(() => jilid(chapter: (size: 14pt, tracking: 0.5pt), [])), none)
 #assert.eq(catch(() => jilid(outlines: (contents: (title: [ISI])), [])), none)
 #assert.eq(catch(() => jilid(students: (name: [Budi *S*], id: "1"), [])), none)

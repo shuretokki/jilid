@@ -1,5 +1,4 @@
-// A cover with a logo and 20 students under "Disusun oleh :".
-// Automatic columns and 10pt student text keep the cover on one page.
+// this cover must stay on one page.
 #import "/lib.typ": *
 #show: jilid.with(
   title: [Sistem Informasi Manajemen Data Kegiatan Kemahasiswaan Berbasis Web],

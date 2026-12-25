@@ -1,5 +1,5 @@
 // > Compile-only.
-// Header weight reaches a first row with and without `table.header`.
+// header weight must reach a first row with and without `table.header`.
 #import "/lib.typ": jilid
 
 #let head = context assert.eq(text.weight, "bold")

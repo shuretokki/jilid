@@ -1,8 +1,4 @@
-// Several lecturers and students, with the kind above the title.
-// The cover stays a report cover, even with the kind SKRIPSI.
-// Chapters do not start on a new page.
-// The program is above the university, and the faculty line is hidden.
-// with `outlines.contents.indent: auto`, each chapter title follows its number.
+// kind SKRIPSI must still give a report cover, without a faculty line.
 #import "/lib.typ": *
 #show: jilid.with(
   title: [Laporan Praktikum Basis Data],

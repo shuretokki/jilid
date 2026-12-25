@@ -1,7 +1,4 @@
-// No cover, no DAFTAR ISI and no figures.
-// The footer text changes in the middle of the document.
-// A frontmatter page without a title has its own outline.
-// The web link uses the body font.
+// footer text must change halfway through this document.
 #import "/lib.typ": *
 #show: jilid.with(
   title: "Tanpa Sampul",

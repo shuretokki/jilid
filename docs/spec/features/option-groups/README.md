@@ -98,7 +98,8 @@ Without a group title, this setting SHALL change nothing.
 
 `table.breakable` SHALL let a table figure continue on its next page.
 `table.header` SHALL style cells in a `table.header` element, or a first row when a table has none.
-`table.lines` SHALL select all cell borders, horizontal cell borders, or no default cell borders through `"all"`, `"horizontal"`, and `"none"`.
+`table.lines` SHALL select all cell borders, horizontal cell borders, lines around a header row and at a table's end, or no default cell borders through `"all"`, `"horizontal"`, `"header"`, and `"none"`.
+Without `table.header`, a first row counts as a header row.
 A Typst `table` stroke SHALL take precedence. Cover and signature tables SHALL keep their own borders.
 `table.above` and `table.below` SHALL set space around table figures. `figure.above` and `figure.below` SHALL set space around image figures.
 

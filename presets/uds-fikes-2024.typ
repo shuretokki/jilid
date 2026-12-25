@@ -34,7 +34,7 @@
       front-numbering: "i",
       appendix-count: "body",
     ),
-    table: (size: 10pt, lines: "horizontal", above: 1.64em, below: 1.64em),
+    table: (size: 10pt, lines: "header", above: 1.64em, below: 1.64em),
     figure: (above: 47pt, below: 47pt),
     caption: (
       size: 12pt,
@@ -129,6 +129,10 @@
     ),
     "page-numbers.appendix-count": (
       reason: "Appendix pages continue body page numbers",
+      page: 48,
+    ),
+    "table.lines": (
+      reason: "Tables have lines only around a header row and at their end",
       page: 48,
     ),
     "caption.size": (reason: "Table titles are 12 pt", page: 48),

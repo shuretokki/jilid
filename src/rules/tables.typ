@@ -16,6 +16,28 @@
   if label == none { cell } else { [#cell#label] }
 }
 
+#let map-header(children, change) = children.map(c => {
+  if c.func() != table.header { return c }
+  let opts = c.fields()
+  let cells = opts.remove("children")
+  let label = opts.remove("label", default: none)
+  let head = table.header(..opts, ..change(cells))
+  if label == none { head } else { [#head#label] }
+})
+
+#let add-header-lines(children) = {
+  if children.any(c => c.func() == table.header) {
+    children = map-header(children, cells => (
+      table.hline(),
+      ..cells,
+      table.hline(),
+    ))
+  } else {
+    children = (table.hline(y: 0), table.hline(y: 1), ..children)
+  }
+  (..children, table.hline())
+}
+
 #let style-table(it, fill, style, lines) = {
   let change-stroke = lines != "all" and it.stroke == stroke()
   if fill == none and style == (:) and not change-stroke { return it }
@@ -24,23 +46,17 @@
   let _ = args.remove("label", default: none)
   if change-stroke {
     args.stroke = if lines == "horizontal" { (x: none, y: stroke()) }
+    if lines == "header" { children = add-header-lines(children) }
   }
   if fill == none and style == (:) {
     return [#table(..args, ..children)#styled-table]
   }
   if children.any(c => c.func() == table.header) {
-    children = children.map(c => {
-      if c.func() != table.header { return c }
-      let opts = c.fields()
-      let cells = opts.remove("children")
-      let label = opts.remove("label", default: none)
-      let head = table.header(..opts, ..cells.map(c => header-cell(
-        c,
-        fill,
-        style,
-      )))
-      if label == none { head } else { [#head#label] }
-    })
+    children = map-header(children, cells => cells.map(c => header-cell(
+      c,
+      fill,
+      style,
+    )))
     return [#table(..args, ..children)#styled-table]
   }
 

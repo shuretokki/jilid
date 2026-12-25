@@ -180,7 +180,7 @@
   "table.label": cover-label-rule,
   "table.above": length-or-auto,
   "table.below": length-or-auto,
-  "table.lines": one-of("all", "horizontal", "none"),
+  "table.lines": one-of("all", "horizontal", "header", "none"),
   "page-numbers.label": cover-label-rule,
   "page-numbers.edge": length-or-auto,
   "references.title": cover-label-rule,

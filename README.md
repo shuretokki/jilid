@@ -251,7 +251,6 @@ A preset covers layout only. Write approval pages, statements and inner covers y
 
 - Body text has single spacing, as page 44 says. Page 50 calls body text double spaced. For that, use `paragraph: (leading: 1.64em, spacing: 1.64em)`.
 - Table text is 10 pt, its smallest permitted size.
-- Its guide draws table lines only around a header row and at its end. Jilid also draws one between rows.
 - Space around a figure is four lines, as page 48 says. Page 47 asks for two lines above one.
 - Your cover prints "UNIVERSITAS dr. SOEBANDI" as a sample on page 60 does.
 - Its guide has another chapter order for research with human subjects, numbered A to CC. This preset covers BAB I and later.
@@ -632,7 +631,7 @@ Use this show rule to add “Halaman” before each footer number.
 - `header`, `header.fill`, `header.weight`\
   Style explicit `table.header` cells or use first-row cells in tables without an explicit header. Default values `(fill: none, weight: "regular")` keep existing styling.
 - `lines`\
-  Defaults to `"all"`. Use `"horizontal"` for horizontal cell borders or `"none"` to remove default borders.
+  Defaults to `"all"`. Use `"horizontal"` for horizontal cell borders `"header"` for lines above and below a header row and at a table's end, or `"none"` to remove default borders.
   A Typst `table` stroke takes precedence. Cover and signature tables keep their own borders.
 - `above`, `below`\
   Set space around table figures. Both default to `auto`.

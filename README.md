@@ -42,7 +42,7 @@ New projects include a sample show rule that calls `jilid`. In an existing
 project, add the following show rule to the top of your file.
 
 ```typ no-run
-#import "@preview/jilid:0.3.0": jilid, frontmatter, appendix
+#import "@preview/jilid:0.3.1": jilid, frontmatter, appendix
 
 #show: jilid.with(
   title: [Judul Laporan],
@@ -79,7 +79,7 @@ ask for Times New Roman. Install it locally or upload the font files to your
 web app project. Then set the font as shown below.
 
 ```typ
-#import "@preview/jilid:0.3.0": jilid
+#import "@preview/jilid:0.3.1": jilid
 
 #show: jilid.with(text: (font: "Times New Roman"))
 ```
@@ -88,7 +88,7 @@ web app project. Then set the font as shown below.
 
 - [zebraw](https://typst.app/universe/package/zebraw): code blocks with
   line numbers (turn off with `code: (zebraw: false)`). Jilid re-exports
-  the full API through `#import "@preview/jilid:0.3.0": zebraw`.
+  the full API through `#import "@preview/jilid:0.3.1": zebraw`.
 
 ## Document structure
 
@@ -193,7 +193,7 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
 To see what a preset does, print it in a draft:
 
 ```typ
-#import "@preview/jilid:0.3.0": preset-info, preset-list
+#import "@preview/jilid:0.3.1": preset-info, preset-list
 
 #preset-list()
 #preset-info("iain-curup-2023")
@@ -269,7 +269,7 @@ and a chapter title size of 14 pt.
     guide-url: none,
     guide-year: none,
     contributor: "Your name",
-    min-version: "0.3.0",
+    min-version: "0.3.1",
   ),
   options: (paper: "a4", chapter: (size: 14pt)),
   locks: (:),
@@ -279,7 +279,7 @@ and a chapter title size of 14 pt.
 Import this dictionary in your report and pass it to `jilid`.
 
 ```typ no-run
-#import "@preview/jilid:0.3.0": jilid
+#import "@preview/jilid:0.3.1": jilid
 #import "layout.typ": preset
 
 #show: jilid.with(preset: preset)
@@ -361,7 +361,7 @@ or `above` gaps, or increase student columns.
 In your show rule, set `cover` to move your kind above your title and style individual blocks.
 
 ```typ
-#import "@preview/jilid:0.3.0": jilid
+#import "@preview/jilid:0.3.1": jilid
 
 #show: jilid.with(
   title: [Judul Laporan],
@@ -569,7 +569,7 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
 Use this show rule to add “Halaman” before each footer number.
 
 ```typ
-#import "@preview/jilid:0.3.0": jilid
+#import "@preview/jilid:0.3.1": jilid
 #show: jilid.with(
   footer: (
     left: [Laporan Praktikum],

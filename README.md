@@ -223,6 +223,7 @@ To override a preset setting, pass only that setting in its group.
 | --- | --- | --- | --- |
 | `iain-curup-2023` | Institut Agama Islam Negeri Curup | [2023, in Indonesian](https://lpm.iaincurup.ac.id/wp-content/uploads/2024/02/1.BUKU-PEDOMAN-PENULISAN-SKRIPSI-2023.pdf) | `guide-based` |
 | `unmul-fkip-2025` | Universitas Mulawarman, Fakultas Keguruan dan Ilmu Pendidikan | [2025, in Indonesian](https://mucm.unmul.ac.id/file/loadimage/77/files/Pedoman-Tugas-Akhir.pdf) | `guide-based` |
+| `unsri-2013` | Universitas Sriwijaya | [2013, in Indonesian](https://repository.unsri.ac.id/8422/1/Pedoman%20Penulisan%20Karya%20Ilmiah%20Unsri.pdf) | `unofficial` |
 
 <!-- presets:end -->
 
@@ -238,7 +239,14 @@ A preset covers layout only. Write approval pages, statements and inner covers y
 - Cover text sizes follow a sample cover on page 51, which differs from a written rule on page 17.
 - Print your statement of purpose with `cover-details: (([], [Diajukan untuk ...]),)`.
 
-Both presets use Times New Roman. In Typst's web app, upload its font files to your project. Without that font, Typst prints a warning and uses another one.
+`unsri-2013` fills in values that its guide leaves open or states twice:
+
+- Its paper is A4. Its guide names A4 and also prints 21.5 cm as its width.
+- Table text is 11 pt. Your guide accepts 10, 11 or 12 pt.
+- Space above a section title is three lines, and one and a half lines above a smaller title.
+- Its guide puts appendix titles in a top right corner. Jilid prints them at left.
+
+All presets use Times New Roman. In Typst's web app, upload its font files to your project. Without that font, Typst prints a warning and uses another one.
 
 #### Use a local preset
 

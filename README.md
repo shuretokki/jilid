@@ -243,8 +243,6 @@ A preset covers layout only. Write approval pages, statements and inner covers y
 
 - Its paper is A4. Its guide names A4 and also prints 21.5 cm as its width.
 - Table text is 11 pt. Your guide accepts 10, 11 or 12 pt.
-- Space above a section title is three lines, and one and a half lines above a smaller title.
-- Its guide puts appendix titles in a top right corner. Jilid prints them at left.
 
 All presets use Times New Roman. In Typst's web app, upload its font files to your project. Without that font, Typst prints a warning and uses another one.
 
@@ -468,6 +466,8 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
   Defaults to `(size: 12pt, weight: "bold", upper: false)`.
 - `above`, `below`, `indent`\
   Defaults to `(above: 14pt, below: 18pt, indent: 0cm)`.
+- `after-heading`\
+  Space above when this title directly follows another title, with no text between them. Defaults to `auto`, which uses `above`.
 
 ### `subsubsection`
 
@@ -477,6 +477,8 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
   Defaults to `(size: 12pt, weight: "bold", upper: false)`.
 - `above`, `below`, `indent`\
   Defaults to `(above: 12pt, below: 18pt, indent: 0cm)`.
+- `after-heading`\
+  Space above when this title directly follows another title, with no text between them. Defaults to `auto`, which uses `above`.
 
 ### `appendix`
 
@@ -489,6 +491,8 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
   Defaults to `"1"`. Use `"A"` for lettered appendices.
 - `show-number`\
   Defaults to `true`. Use `false` to hide number prefixes in appendix titles and lists. References retain their numbers.
+- `align`\
+  Defaults to `left`. Set `right` or `center` to move appendix titles.
 - `weight`, `upper`\
   Defaults to `(weight: "regular", upper: false)` for appendix titles.
 

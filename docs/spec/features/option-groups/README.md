@@ -33,9 +33,9 @@ Default output SHALL stay identical to output before this feature, page by page.
 | `list` | `indent: 0cm`, `marker-width: 0.75cm` |
 | `chapter` | `label: auto`, `numbering: "I"`, `size: 12pt`, `weight: "bold"`, `upper: true`, `above: 24pt`, `below: 18pt`, `page-break: true` |
 | `section` | `label: auto`, `numbering: "1.1."`, `size: 12pt`, `weight: "bold"`, `upper: false`, `above: 24pt`, `below: 18pt`, `indent: 0cm` |
-| `subsection` | As `section`, without `label`, with `numbering: "1.1.1."` and `above: 14pt` |
+| `subsection` | As `section`, without `label`, with `numbering: "1.1.1."`, `above: 14pt` and `after-heading: auto` |
 | `subsubsection` | As `subsection`, with `numbering: "1.1.1.1."` and `above: 12pt`. It covers every deeper level. |
-| `appendix` | `label: auto`, `short-label: auto`, `group-title: auto`, `divider-page: false`, `numbering: "1"`, `show-number: true`, `weight: "regular"`, `upper: false` |
+| `appendix` | `label: auto`, `short-label: auto`, `group-title: auto`, `divider-page: false`, `align: left`, `numbering: "1"`, `show-number: true`, `weight: "regular"`, `upper: false` |
 | `caption` | `size: 10pt`, `gap: 1em`, `render: auto` |
 | `footnote` | `size: auto` |
 | `link` | `font: auto`, `size: 0.85em`, `fill: blue.darken(20%)`, `underline: true` |
@@ -61,6 +61,11 @@ A numbering pattern with one counting symbol SHALL number only its own level, as
 A pattern with more symbols SHALL include parent levels, as in `"1.1."`.
 A function gets all level numbers. `none` prints no number.
 Headings, `outlines`, and references SHALL show identical numbers. References leave out a closing full stop.
+
+### Titles in a row
+
+`after-heading` SHALL set space above a title that directly follows another title, with no content between them.
+`auto` uses `above`. Titles that follow other content SHALL always use `above`.
 
 ### Page numbers
 

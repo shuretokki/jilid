@@ -37,7 +37,7 @@
       after-heading: 1.06em,
       below: 1.06em,
     ),
-    appendix: (align: right),
+    appendix: (align: right, group-title: none),
     footer: (right: "Universitas Sriwijaya", size: 12pt, weight: "regular"),
     page-numbers: (
       front: bottom + center,
@@ -102,7 +102,10 @@
     "chapter.page-break": (reason: "Chapters open on a new page", page: 7),
     "section.size": (reason: "Section titles are 12 pt", page: 7),
     "subsection.size": (reason: "Subsection titles are 12 pt", page: 7),
-    "appendix.align": (reason: "Appendix titles are at the top right", page: 24),
+    "appendix.align": (
+      reason: "Appendix titles are at the top right",
+      page: 24,
+    ),
     "footer.right": (
       reason: "Footers show the university name on the right",
       page: 7,

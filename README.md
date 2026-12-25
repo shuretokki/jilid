@@ -243,6 +243,8 @@ A preset covers layout only. Write approval pages, statements and inner covers y
 
 - Its paper is A4. Its guide names A4 and also prints 21.5 cm as its width.
 - Table text is 11 pt. Your guide accepts 10, 11 or 12 pt.
+- Its footer text ends at your bibliography. Jilid also prints it on appendix pages.
+- Its guide shows chapter numbers as 1 in its rules and as I in a sample contents page. Jilid uses 1.
 
 All presets use Times New Roman. In Typst's web app, upload its font files to your project. Without that font, Typst prints a warning and uses another one.
 
@@ -468,6 +470,7 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
   Defaults to `(above: 14pt, below: 18pt, indent: 0cm)`.
 - `after-heading`\
   Space above when this title directly follows another title, with no text between them. Defaults to `auto`, which uses `above`.
+  A `block` or shape without text does not count as text.
 
 ### `subsubsection`
 
@@ -479,6 +482,7 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
   Defaults to `(above: 12pt, below: 18pt, indent: 0cm)`.
 - `after-heading`\
   Space above when this title directly follows another title, with no text between them. Defaults to `auto`, which uses `above`.
+  A `block` or shape without text does not count as text.
 
 ### `appendix`
 

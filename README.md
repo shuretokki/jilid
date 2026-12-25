@@ -190,6 +190,20 @@ keys you give change, e.g. `footer: (left: [Laporan Akhir])`.
 - `override` defaults to `()`. To change a locked option, list its path in
   `override`, such as `override: ("paper",)`. Each path must match a preset lock.
 
+To see what a preset does, print it in a draft:
+
+```typ
+#import "@preview/jilid:0.3.0": preset-info, preset-list
+
+#preset-list()
+#preset-info("iain-curup-2023")
+```
+
+- `preset-list()`\
+  description: Every bundled preset with its university, guide and status.
+- `preset-info(preset)`\
+  description: One preset's guide, status, cover details you fill in, locked options with a reason and guide page, and options you can change. It takes a bundled name or a local dictionary.
+
 A bundled name has a four-digit guide year, as in `example-ft-2025`. A name
 without its year picks its newest year in your installed Jilid version. Use
 a full name for final documents because upgrades can add newer guides.

@@ -95,6 +95,18 @@ A user can pass an imported dictionary shaped like a bundled preset.
 Local presets use identical validation, precedence, and locks.
 Jilid SHALL treat a local preset as `unofficial`, whatever status it declares.
 
+### Preset information
+
+`preset-list()` SHALL print each bundled preset's name, university, guide and status.
+`preset-info(preset)` SHALL accept a bundled name or a local dictionary, and SHALL print:
+
+- its guide and status, with what that status means
+- cover details that a user fills in, taken from its cover order
+- each locked option with its value, reason and guide page
+- each other option it sets, with its value
+
+An unknown or invalid preset SHALL stop with an error that `preset` would give.
+
 ### Compatibility
 
 A preset with a `min-version` newer than its installed Jilid version SHALL stop with an error that states both versions.
@@ -157,6 +169,11 @@ Both are bundled, as `unmul-fkip-2025` and `iain-curup-2023`.
 
 - **WHEN** a user passes a dictionary that matches a bundled preset.
 - **THEN** both documents have identical layout.
+
+### Preset information
+
+- **WHEN** a user prints `preset-info` for a preset with locks.
+- **THEN** each option it sets appears once, as locked or as free to change.
 
 ### Newer preset
 

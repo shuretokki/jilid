@@ -1,5 +1,5 @@
 #import "config.typ": defaults, margin-presets
-#import "preset.typ": not-set, resolve-options
+#import "preset.typ": load-preset, not-set, replaced-note, resolve-options, warn
 #import "../presets/mod.typ": registry
 #import "validate.typ": check-args, people
 #import "labels.typ": resolve as resolve-labels
@@ -149,6 +149,7 @@
     extra-args.pos().len() == 0,
     message: "jilid: expected one document body.",
   )
+  if preset != none { warn(replaced-note(load-preset(preset, registry).meta)) }
   let (
     lang,
     paper,

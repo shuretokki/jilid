@@ -222,6 +222,7 @@ To override a preset setting, pass only that setting in its group.
 | Name | For | Guide | Status |
 | --- | --- | --- | --- |
 | `iain-curup-2023` | Institut Agama Islam Negeri Curup | [2023, in Indonesian](https://lpm.iaincurup.ac.id/wp-content/uploads/2024/02/1.BUKU-PEDOMAN-PENULISAN-SKRIPSI-2023.pdf) | `guide-based` |
+| `uds-fikes-2024` | Universitas dr. Soebandi, Fakultas Ilmu Kesehatan | [2024, in Indonesian](https://fikes.uds.ac.id/wp-content/uploads/2025/03/PEDOMAN-SKRIPSI-2024-2025_TTD-1.pdf) | `unofficial` |
 | `unmul-fkip-2025` | Universitas Mulawarman, Fakultas Keguruan dan Ilmu Pendidikan | [2025, in Indonesian](https://mucm.unmul.ac.id/file/loadimage/77/files/Pedoman-Tugas-Akhir.pdf) | `guide-based` |
 | `unsri-2013` | Universitas Sriwijaya | [2013, in Indonesian](https://repository.unsri.ac.id/8422/1/Pedoman%20Penulisan%20Karya%20Ilmiah%20Unsri.pdf) | `unofficial` |
 
@@ -245,6 +246,15 @@ A preset covers layout only. Write approval pages, statements and inner covers y
 - Table text is 11 pt. Your guide accepts 10, 11 or 12 pt.
 - Its footer text ends at your bibliography. Jilid also prints it on appendix pages.
 - Its guide shows chapter numbers as 1 in its rules and as I in a sample contents page. Jilid uses 1.
+
+`uds-fikes-2024` fills in values that its guide leaves open or states twice:
+
+- Body text has single spacing, as page 44 says. Page 50 calls body text double spaced. For that, use `paragraph: (leading: 1.64em, spacing: 1.64em)`.
+- Table text is 10 pt, its smallest permitted size.
+- Its guide draws table lines only around a header row and at its end. Jilid also draws one between rows.
+- Space around a figure is four lines, as page 48 says. Page 47 asks for two lines above one.
+- Your cover prints "UNIVERSITAS dr. SOEBANDI" as a sample on page 60 does.
+- Its guide has another chapter order for research with human subjects, numbered A to CC. This preset covers BAB I and later.
 
 All presets use Times New Roman. In Typst's web app, upload its font files to your project. Without that font, Typst prints a warning and uses another one.
 

@@ -10,8 +10,8 @@
 
 /// A signature block, with a role, space to sign, a name and an ID.
 ///
-/// jilid keeps the block on one page.
-/// The name is bold. If there is no ID, jilid keeps an empty line in its place, so names in a row stay level.
+/// jilid keeps this block on one page.
+/// Names are bold. Without an ID, jilid keeps an empty line in its place. Names in a row then stay level.
 /// To put signatures side by side, give them to `signatures`.
 ///
 /// = Example
@@ -24,28 +24,28 @@
 /// )
 /// ```
 ///
-/// - role (content, str, none): The role above the space, such as Dosen Pembimbing.
-/// - name (content, str, none): The name under the space.
-/// - id (content, str, none): The ID under the name.
-/// - id-label (content, str, none): The word before the ID, such as NIP or NIM.
-/// - space (length): The height of the space to sign in.
-/// - underline-name (bool): If `true`, jilid underlines the name.
-/// - alignment (alignment): The horizontal alignment of the block.
+/// - role (content, str, none): Role above its signing space, such as Dosen Pembimbing.
+/// - name (content, str, none): Name under that space.
+/// - id (content, str, none): ID under that name.
+/// - id-label (content, str, none): Word before an ID, such as NIP or NIM.
+/// - space (length): Height of its signing space.
+/// - underline-name (bool): If `true`, jilid underlines this name.
+/// - alignment (alignment): Horizontal alignment of this block.
 /// -> content
 #let signature(
-  /// The role above the space, such as Dosen Pembimbing.
+  /// Role above its signing space, such as Dosen Pembimbing.
   role: none,
-  /// The name under the space.
+  /// Name under that space.
   name: none,
-  /// The ID under the name.
+  /// ID under that name.
   id: none,
-  /// The word before the ID, such as NIP or NIM.
+  /// Word before an ID, such as NIP or NIM.
   id-label: "NIP",
-  /// The height of the space to sign in.
+  /// Height of its signing space.
   space: 2cm,
-  /// If `true`, jilid underlines the name.
+  /// If `true`, jilid underlines this name.
   underline-name: false,
-  /// The horizontal alignment of the block.
+  /// Horizontal alignment of this block.
   alignment: center,
 ) = block(width: 100%, breakable: false, in-signature({
   set align(alignment)
@@ -67,11 +67,11 @@
   lines.join(linebreak())
 }))
 
-/// Signature blocks in rows, under a header that spans the full width.
+/// Signature blocks in rows, under a header that spans a full line.
 ///
-/// Each row has `columns` signatures, and the names in a row are level.
-/// If the last row has fewer signatures, jilid puts it in the center.
-/// jilid keeps the header on the same page as the first row.
+/// Each row has `columns` signatures, and names in a row are level.
+/// jilid centers a last row that has fewer signatures.
+/// jilid keeps its header on one page with a first row.
 ///
 /// = Example
 ///
@@ -83,19 +83,19 @@
 /// )
 /// ```
 ///
-/// - header (content, none): The text above the first row, such as the place, the date and "Mengetahui,".
-/// - columns (int): The number of signatures in each row.
-/// - gutter (length): The space between rows.
-/// - items (content): The `signature` blocks, in order.
+/// - header (content, none): Text above a first row, such as a place, a date and "Mengetahui,".
+/// - columns (int): Number of signatures in each row.
+/// - gutter (length): Space between rows.
+/// - items (content): `signature` blocks, in order.
 /// -> content
 #let signatures(
-  /// The text above the first row, such as the place, the date and "Mengetahui,".
+  /// Text above a first row, such as a place, a date and "Mengetahui,".
   header: none,
-  /// The number of signatures in each row.
+  /// Number of signatures in each row.
   columns: 2,
-  /// The space between rows.
+  /// Space between rows.
   gutter: 1cm,
-  /// The `signature` blocks, in order.
+  /// `signature` blocks, in order.
   ..items,
 ) = {
   assert(
@@ -124,9 +124,9 @@
   in-signature(stack(spacing: gutter, ..rows))
 }
 
-/// Changes the footer text from this page on.
+/// Changes your footer text from this page on.
 ///
-/// If you give `none`, jilid shows the `footer.left` text again.
+/// If you give `none`, jilid shows `footer.left` again.
 ///
 /// = Example
 ///
@@ -134,9 +134,9 @@
 /// #set-footer-text[Bab II Tinjauan Pustaka]
 /// ```
 ///
-/// - body (content, str, none): The new footer text.
+/// - body (content, str, none): New footer text.
 /// -> content
 #let set-footer-text(
-  /// The new footer text.
+  /// New footer text.
   body,
 ) = footer-text.update(body)

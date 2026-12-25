@@ -63,7 +63,7 @@
 
 /// A table of every preset that comes with jilid.
 ///
-/// Use it in a draft to find a name for the `preset` option.
+/// Use it in a draft to find a name for your `preset` option.
 ///
 /// = Example
 ///

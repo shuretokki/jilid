@@ -1,4 +1,4 @@
-// IDs must go under names, and the last cell must stay empty.
+// IDs must go under names, and one last cell must stay empty.
 #import "/lib.typ": *
 #show: jilid.with(
   title: [Laporan Praktikum],

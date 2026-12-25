@@ -1,5 +1,5 @@
 // page 2 must show only a centered title, without a page number.
-// the first appendix must open page 3 as number 3.
+// appendix 1 must open page 3 as number 3.
 #import "/lib.typ": appendix, jilid
 #show: jilid.with(
   cover: none,

@@ -36,7 +36,7 @@
 )
 
 #pagebreak()
-// a single signature in the last row must be centered.
+// a single signature in a last row must be centered.
 #signatures(
   header: [Kota, 1 Januari 2026 \ Mengetahui,],
   gutter: 0.5cm,

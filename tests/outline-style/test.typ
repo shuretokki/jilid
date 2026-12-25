@@ -1,4 +1,4 @@
-// Daftar Gambar and Daftar Lampiran must share one place for titles.
+// titles in Daftar Gambar and Daftar Lampiran must start at one place.
 #import "/lib.typ": *
 #show: jilid.with(
   outlines: (

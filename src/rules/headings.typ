@@ -53,7 +53,7 @@
           [#n \ #title]
         }
 
-        // the first appendix shares its page with the LAMPIRAN title, unless that title has a divider page.
+        // a first appendix shares its page with a LAMPIRAN title, unless that title has a divider page.
         let first-appendix = appendix and counter(heading).get().first() == 1
         let divider = has-divider(cfg) and sec == sections.back
         if divider or (chapter.page-break != false and not first-appendix) {

@@ -1,4 +1,4 @@
-// footer text must change in the middle of this document.
+// footer text must change halfway through this document.
 #import "/lib.typ": *
 #show: jilid.with(
   title: "Tanpa Sampul",

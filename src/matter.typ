@@ -37,10 +37,10 @@
 
 /// A front matter page, such as Kata Pengantar or Abstrak.
 ///
-/// Front matter is the pages before the table of contents.
-/// jilid puts each `frontmatter` page there, in the order you write them.
-/// You can write them anywhere in the file.
-/// For a heading inside the page, use `==` or deeper.
+/// Front matter comes before a table of contents.
+/// jilid puts each `frontmatter` page there, in your writing order.
+/// You can write them anywhere in your file.
+/// For a heading inside this page, use `==` or deeper.
 /// If you write a `=` heading inside, jilid stops with an error.
 ///
 /// = Example
@@ -57,19 +57,19 @@
 /// ]
 /// ```
 ///
-/// - title (content, str, none): The page title. jilid shows it like a chapter title, centered and without a number.
-/// - label (label, none): A label that you can refer to with `@`, such as `<abstrak>`. jilid shows the reference as the title and its page, such as "Abstrak (halaman ii)". It needs a `title`.
+/// - title (content, str, none): Page title. jilid shows it like a chapter title, centered and without a number.
+/// - label (label, none): A label that you can refer to with `@`, such as `<abstrak>`. jilid shows that reference as a title and its page, such as "Abstrak (halaman ii)". It needs a `title`.
 /// - removed (arguments): Arguments that jilid 0.2 removed: `numbering`, `start-page` and `outlined`. If you give one of them, jilid stops with an error that tells you what changed.
-/// - body (content): The text of the page.
+/// - body (content): Text of this page.
 /// -> content
 #let frontmatter(
-  /// The page title. jilid shows it like a chapter title, centered and without a number.
+  /// Page title. jilid shows it like a chapter title, centered and without a number.
   title: none,
   /// A label that you can refer to with `@`, such as `<abstrak>`. It needs a `title`.
   label: none,
   /// Arguments that jilid 0.2 removed. If you give one, jilid stops with an error.
   ..removed,
-  /// The text of the page.
+  /// Text of this page.
   body,
 ) = {
   check-removed(removed, "frontmatter")
@@ -92,11 +92,11 @@
 
 /// An appendix page, such as Lampiran 1.
 ///
-/// jilid puts every appendix after the bibliography, in the order you write them.
-/// You can write them anywhere in the file.
+/// jilid puts every appendix after your bibliography, in your writing order.
+/// You can write them anywhere in your file.
 /// jilid numbers each appendix by its place in that order.
-/// Figures, tables and equations inside get the appendix number, such as Gambar L1.2.
-/// For a heading inside the appendix, use `==` or deeper.
+/// Figures, tables and equations inside get their appendix number, such as Gambar L1.2.
+/// For a heading inside this appendix, use `==` or deeper.
 /// If you write a `=` heading inside, jilid stops with an error.
 ///
 /// = Example
@@ -109,16 +109,16 @@
 /// Lihat @kuesioner.
 /// ```
 ///
-/// - title (content, str, none): The appendix title. jilid shows it after the number, such as "Lampiran 1. Kuesioner".
+/// - title (content, str, none): Appendix title. jilid shows it after its number, such as "Lampiran 1. Kuesioner".
 /// - label (label, none): A label that you can refer to with `@`, such as `<kuesioner>`.
-/// - body (content): The text of the appendix.
+/// - body (content): Text of this appendix.
 /// -> content
 #let appendix(
-  /// The appendix title. jilid shows it after the number.
+  /// Appendix title. jilid shows it after its number.
   title: none,
   /// A label that you can refer to with `@`, such as `<kuesioner>`.
   label: none,
-  /// The text of the appendix.
+  /// Text of this appendix.
   body,
 ) = {
   assert(

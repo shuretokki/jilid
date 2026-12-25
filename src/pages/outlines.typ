@@ -2,7 +2,7 @@
 #import "../utils.typ": h1-title, heading-number, styled
 #import "../rules/figures.typ": figure-number
 
-// `matter.flow` puts this label after the appendices title.
+// `matter.flow` puts this label after an appendix group title.
 #let appendices-start = <jilid-appendices-start>
 #let contents-title = <jilid-contents-title>
 
@@ -10,9 +10,9 @@
 ///
 /// - cfg: Document options.
 /// - loc: Location that this row links to.
-/// - prefix: Number before the title, or `none`.
+/// - prefix: Number before a title, or `none`.
 /// - title: Text of this row.
-/// - width: Width of the number column. Use `none` to join number and title.
+/// - width: Width of its number column. Use `none` to join number and title.
 /// - sep: Content between number and title when `width` is `none`.
 ///
 /// Return a row with a leader and a page number.
@@ -67,7 +67,7 @@
   ..items.filter(x => x != none).map(x => measure(x).width),
 )
 
-/// Measure the number column of one list in context.
+/// Measure a number column of one list in context.
 ///
 /// - cfg: Document options.
 /// - name: `"toc"`, `"back"` or a figure kind.

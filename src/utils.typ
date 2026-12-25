@@ -13,7 +13,7 @@
 /// Put a label before a value that does not already start with it.
 ///
 /// - label: Word to add, such as `FAKULTAS`.
-/// - value: Text that follows the label.
+/// - value: Text that follows that label.
 /// - sep: Content between label and value.
 ///
 /// Return labelled content, or `value` when it already has its label.

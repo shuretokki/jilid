@@ -10,9 +10,9 @@
   students: (name: "Nama Mahasiswa", id: "1000000001"),
   program: "Teknik Informatika",
   faculty: "Teknik",
-  university: "Nama Universitas",
+  university: "Universitas Jilid Indonesia",
   year: "2026",
-  // logo.svg is a placeholder. Use your university's logo here.
+  // this university and its logo are made up. Use your own here.
   logo: image("logo.svg"),
   cover: (logo: (width: 4.5cm)),
   bibliography: bibliography("refs.bib", style: "ieee"),

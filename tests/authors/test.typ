@@ -20,7 +20,7 @@
   )),
   program: "Teknik Informatika",
   faculty: "Teknik",
-  university: "Nama Universitas",
+  university: "Universitas Jilid Indonesia",
   year: "2026",
   outlines: (order: ("tables", "figures", "code", "appendices")),
 )

@@ -52,6 +52,9 @@ respect-gitignore = true
 
 # Rule-specific configurations (uncomment and modify as needed)
 
+[MD033]
+allowed-elements = ["picture", "source", "img"]
+
 # [MD003]
 # style = "atx"  # Heading style (atx, atx_closed, setext)
 

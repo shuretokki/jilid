@@ -9,7 +9,7 @@ TYP_PATHS := (
 )
 
 # if README.md links to an asset outside these paths, include that asset too.
-PACKAGE_FILES := "LICENSE README.md typst.toml thumbnail.png lib.typ src presets template"
+PACKAGE_FILES := "LICENSE README.md typst.toml thumbnail.png lib.typ src presets template assets"
 
 # use a sparse checkout of https://github.com/typst/packages.
 PACKAGES := env("JILID_PACKAGES", "../typst-packages")

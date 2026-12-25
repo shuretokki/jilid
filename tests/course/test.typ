@@ -36,7 +36,7 @@
     program: (upper: false),
     university: (upper: false),
   ),
-  university: "Universitas Contoh",
+  university: "Universitas Jilid Indonesia",
   faculty: "Fakultas Teknik",
   program: "Program Studi Teknik Informatika",
   year: "2026",

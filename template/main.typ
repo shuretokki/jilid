@@ -12,11 +12,12 @@
   ),
   program: "Teknik Informatika",
   faculty: "Teknik",
-  university: "Universitas Negeri",
+  // Nama kampus dan logo ini fiktif. Ganti dengan nama dan logo kampus Anda.
+  university: "Universitas Jilid Indonesia",
+  logo: image("logo.svg"),
   year: "2026",
   bibliography: bibliography("refs.bib", style: "apa"),
   // Hapus tanda // di depan baris yang ingin dipakai.
-  // logo: image("logo.png"),
   // cover-details: (([Mitra], [Nama Mitra]),),
   // cover: (
   //   order: (

@@ -8,7 +8,7 @@
     (name: "Mahasiswa B", id: "1000000002"),
   ),
   faculty: "Teknik",
-  university: "Nama Universitas",
+  university: "Universitas Jilid Indonesia",
   year: "2026",
   cover: (
     render: it => align(center)[

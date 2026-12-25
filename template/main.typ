@@ -1,5 +1,5 @@
 #import "@preview/jilid:0.3.0": (
-  appendix, frontmatter, jilid, signature, signatures,
+  appendix, frontmatter, jilid, preset-list, signature, signatures,
 )
 
 #show: jilid.with(
@@ -18,6 +18,9 @@
   year: "2026",
   bibliography: bibliography("refs.bib", style: "apa"),
   // Hapus tanda // di depan baris yang ingin dipakai.
+  // Jika kampus punya preset, pakai preset itu.
+  // Tata letak laporan akan mengikuti pedoman penulisan kampus.
+  // preset: "iain-curup-2023",
   // cover-details: (([Mitra], [Nama Mitra]),),
   // cover: (
   //   order: (
@@ -34,6 +37,10 @@
   // page-numbers: (body: top + right),
   // table: (breakable: true),
 )
+
+// Hapus tanda // untuk menampilkan daftar preset yang tersedia.
+// Setelah memilih preset, hapus baris #preset-list().
+// #preset-list()
 
 // Halaman depan muncul sebelum daftar isi, sesuai urutan penulisannya.
 #frontmatter(title: [Lembar Pengesahan])[

@@ -4,7 +4,7 @@
 #let local = (
   meta: (
     name: "example-2025",
-    guide-url: "https://example.ac.id/guide.pdf",
+    guide-url: "https://example.com/guide.pdf",
     guide-year: 2025,
     contributor: "Fixture",
     min-version: "0.2.0",

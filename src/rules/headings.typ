@@ -2,6 +2,28 @@
 #import "../pages/breaks.typ": opening-break
 #import "../utils.typ": h1-title, heading-number, section-style, styled
 
+#let title-end = <jilid-title-end>
+#let body-elements = selector.or(
+  par,
+  figure,
+  table,
+  image,
+  raw,
+  list,
+  enum,
+  terms,
+  math.equation,
+  title-end,
+)
+
+/// Tell in context whether only space separates this place from a previous title.
+///
+/// Return false after a chapter title, which sets its own space.
+#let follows-title() = {
+  let last = query(body-elements.before(here())).at(-1, default: none)
+  last != none and last.func() == metadata
+}
+
 #let heading-rules(cfg, body) = {
   let chapter = cfg.chapter
   let chapter-style = chapter
@@ -14,6 +36,7 @@
     "short-label",
     "group-title",
     "divider-page",
+    "align",
     "numbering",
     "show-number",
     "upper",
@@ -67,7 +90,7 @@
           align(center, styled(chapter-style, label))
           v(1fr)
         } else {
-          align(if appendix { left } else { center })[
+          align(if appendix { cfg.appendix.align } else { center })[
             #v(chapter.above)
             #styled(chapter-style, [#label])
             #v(chapter.below)
@@ -78,12 +101,15 @@
       let style = section-style(cfg, it.level)
       let above = style.remove("above")
       let below = style.remove("below")
+      let after = style.remove("after-heading", default: auto)
       let x = style.remove("indent")
       let up = style.remove("upper")
       let _ = style.remove("numbering")
       let _ = style.remove("label", default: none)
       let title = if up { upper(it.body) } else { it.body }
-      v(above, weak: true)
+      if after == auto { v(above, weak: true) } else {
+        context v(if follows-title() { after } else { above }, weak: true)
+      }
       context {
         let n = heading-number(
           cfg,
@@ -92,7 +118,7 @@
           pattern: it.numbering,
         )
         if type(n) == str { n = n.trim() }
-        styled(style, [#h(x)#if n != none [#n ]#title])
+        styled(style, [#h(x)#if n != none [#n ]#title#metadata(none)#title-end])
       }
       v(below, weak: true)
     }

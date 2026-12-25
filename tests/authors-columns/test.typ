@@ -7,7 +7,7 @@
     name: "Mahasiswa " + str(i),
     id: "1000000" + str(i),
   )),
-  university: "Nama Universitas",
+  university: "Universitas Jilid Indonesia",
   year: "2026",
   cover: (students: (columns: 2, id-pos: "below")),
   outlines: (order: ("tables", "figures", "code", "appendices")),

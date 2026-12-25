@@ -12,7 +12,7 @@
   )),
   program: "Teknik Informatika",
   faculty: "Teknik",
-  university: "Nama Universitas",
+  university: "Universitas Jilid Indonesia",
   year: "2026",
   logo: image("/tests/assets/logo.svg"),
   cover: (

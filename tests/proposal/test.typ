@@ -9,7 +9,7 @@
   students: ((name: "Nama Mahasiswa", id: "10000000000"),),
   program: "Teknik Informatika",
   faculty: "Teknik",
-  university: "Universitas XYZ",
+  university: "Universitas Jilid Indonesia",
   year: "2026",
   logo: image("/tests/assets/logo.svg"),
   footer: (left: [Proposal Kerja Praktik 2026], style: "italic"),

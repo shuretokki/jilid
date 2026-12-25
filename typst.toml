@@ -10,7 +10,7 @@ keywords = ["Indonesia", "laporan", "proposal", "skripsi", "report", "thesis", "
 categories = ["report", "thesis"]
 disciplines = ["education"]
 compiler = "0.15.0"
-exclude = ["docs/*"]
+exclude = ["assets/*", "docs/*"]
 
 [template]
 path = "template"

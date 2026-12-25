@@ -1,5 +1,10 @@
 # jilid
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+  <img alt="Jilid's logo: a smiling book with an orange bookmark" src="assets/logo.svg" width="96">
+</picture>
+
 A Typst template for Indonesian university reports.
 
 Preview the [example report](docs/example.pdf).
@@ -49,7 +54,7 @@ project, add the following show rule to the top of your file.
   ),
   program: "Teknik Informatika",
   faculty: "Teknik",
-  university: "Universitas Negeri",
+  university: "Universitas Jilid Indonesia",
   year: "2026",
   bibliography: bibliography("refs.bib", style: "apa"),
   // logo: image("logo.png"),
@@ -699,6 +704,8 @@ checkout, see `.github/CONTRIBUTING.md` for setup and checks.
 
 Jilid is licensed under **MIT**. Files in `template/` are licensed under
 **MIT-0** and can be used without attribution. See [LICENSE](LICENSE).
+
+Universitas Jilid Indonesia and its emblems are made up for examples. Replace both in your report.
 
 Copyright © 2026 Tri Rianto Utomo
 

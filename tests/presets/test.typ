@@ -1,6 +1,7 @@
 // > Compile-only.
-#import "/lib.typ": jilid
+#import "/lib.typ": jilid, preset-info, preset-list
 #import "/src/config.typ": defaults
+#import "/src/preset-info.typ": option-paths
 #import "/src/preset.typ": installed-version, load-preset, resolve-options
 #import "fixtures.typ": (
   cover-preset, locked-preset, preset-fixture, preset-with-group-lock, registry,
@@ -404,3 +405,38 @@
 #show: jilid.with(preset: guide-preset, margin: auto)
 
 = Example
+
+#preset-list()
+#assert.eq(
+  option-paths(locked-preset.options, locked-preset.locks),
+  (
+    "lang",
+    "margin",
+    "paper",
+    "university",
+    "faculty",
+    "chapter.size",
+    "footer.size",
+    "footer.fill",
+    "figure.label",
+    "table.label",
+    "page-numbers.body",
+    "outlines.contents.depth",
+    "code.zebraw.lang",
+  ),
+)
+#assert(
+  "chapter"
+    in option-paths(
+      preset-with-group-lock.options,
+      preset-with-group-lock.locks,
+    ),
+)
+#assert(
+  "chapter.size"
+    not in option-paths(
+      preset-with-group-lock.options,
+      preset-with-group-lock.locks,
+    ),
+)
+#fails-with(() => preset-info("missing"), "unknown preset", "missing")

@@ -35,7 +35,7 @@
   // chapter: (size: 14pt),
   // margin: "print",
   // page-numbers: (body: top + right),
-  // table: (breakable: true),
+  // table: (breakable: false),
 )
 
 // Hapus tanda // untuk menampilkan daftar preset yang tersedia.

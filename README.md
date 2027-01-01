@@ -223,6 +223,7 @@ To override a preset setting, pass only that setting in its group.
 | --- | --- | --- | --- |
 | `iain-curup-2023` | Institut Agama Islam Negeri Curup | [2023, in Indonesian](https://lpm.iaincurup.ac.id/wp-content/uploads/2024/02/1.BUKU-PEDOMAN-PENULISAN-SKRIPSI-2023.pdf) | `guide-based` |
 | `uds-fikes-2024` | Universitas dr. Soebandi, Fakultas Ilmu Kesehatan | [2024, in Indonesian](https://fikes.uds.ac.id/wp-content/uploads/2025/03/PEDOMAN-SKRIPSI-2024-2025_TTD-1.pdf) | `unofficial` |
+| `umi-fikom-2025` | Universitas Muslim Indonesia, Ilmu Komputer | [2025, in Indonesian](https://fikom.umi.ac.id/wp-content/uploads/2025/09/Pedoman-Tugas-Akhir-Skripsi-dan-Non-Skripsi.pdf) | `unofficial` |
 | `unmul-fkip-2025` | Universitas Mulawarman, Fakultas Keguruan dan Ilmu Pendidikan | [2025, in Indonesian](https://mucm.unmul.ac.id/file/loadimage/77/files/Pedoman-Tugas-Akhir.pdf) | `guide-based` |
 | `unsri-2013` | Universitas Sriwijaya | [2013, in Indonesian](https://repository.unsri.ac.id/8422/1/Pedoman%20Penulisan%20Karya%20Ilmiah%20Unsri.pdf) | `unofficial` |
 
@@ -246,6 +247,13 @@ A preset covers layout only. Write approval pages, statements and inner covers y
 - Table text is 11 pt. Your guide accepts 10, 11 or 12 pt.
 - Its footer text ends at your bibliography. Jilid also prints it on appendix pages.
 - Its guide shows chapter numbers as 1 in its rules and as I in a sample contents page. Jilid uses 1.
+
+For `umi-fikom-2025`, remove sample faculty and university values and supply your program and emblem.
+
+- Use a 4.5 by 4 cm emblem. Jilid sets its width and preserves its proportions.
+- Limit titles to 20 words. Insert line breaks to form an inverted pyramid.
+- Paragraphs start 1.5 em in, an approximation of six spaces. Each student ID prints below its name.
+- Lists with two or more entries start on separate pages. Check whether your department requires a shared page.
 
 `uds-fikes-2024` fills in values that its guide leaves open or states twice:
 

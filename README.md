@@ -224,6 +224,7 @@ To override a preset setting, pass only that setting in its group.
 | `iain-curup-2023` | Institut Agama Islam Negeri Curup | [2023, in Indonesian](https://lpm.iaincurup.ac.id/wp-content/uploads/2024/02/1.BUKU-PEDOMAN-PENULISAN-SKRIPSI-2023.pdf) | `guide-based` |
 | `uds-fikes-2024` | Universitas dr. Soebandi, Fakultas Ilmu Kesehatan | [2024, in Indonesian](https://fikes.uds.ac.id/wp-content/uploads/2025/03/PEDOMAN-SKRIPSI-2024-2025_TTD-1.pdf) | `unofficial` |
 | `unmul-fkip-2025` | Universitas Mulawarman, Fakultas Keguruan dan Ilmu Pendidikan | [2025, in Indonesian](https://mucm.unmul.ac.id/file/loadimage/77/files/Pedoman-Tugas-Akhir.pdf) | `guide-based` |
+| `unsil-if-2026` | Universitas Siliwangi, Teknik | [2026, in Indonesian](https://if.unsil.ac.id/storage/documents/2026/11/24eab792-61bb-4a73-9d3f-20642568c93f.pdf) | `unofficial` |
 | `unsri-2013` | Universitas Sriwijaya | [2013, in Indonesian](https://repository.unsri.ac.id/8422/1/Pedoman%20Penulisan%20Karya%20Ilmiah%20Unsri.pdf) | `unofficial` |
 
 <!-- presets:end -->
@@ -239,6 +240,11 @@ A preset covers layout only. Write approval pages, statements and inner covers y
 - Your right margin is 3 cm. Change it with `margin`.
 - Cover text sizes follow a sample cover on page 51, which differs from a written rule on page 17.
 - Print your statement of purpose with `cover-details: (([], [Diajukan untuk ...]),)`.
+
+For `unsil-if-2026`, remove sample faculty and university values. Supply your program, document type and a square university emblem.
+
+- Cover order follows examples on pages 56 and 57. Jilid sets emblem width to 4 cm.
+- Body page numbers move to bottom center on chapter openings. Jilid keeps continuous numbers. Check chapter prefixes, bibliography numbering and appendix labels against page 24 before submission.
 
 `unsri-2013` fills in values that its guide leaves open or states twice:
 

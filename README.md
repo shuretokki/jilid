@@ -627,7 +627,7 @@ Use this show rule to add “Halaman” before each footer number.
 - `size`\
   Defaults to `10pt` inside cells. Add other [`text`][text] options to style cell text.
 - `breakable`\
-  Defaults to `false`. Use `true` to let table figures span pages.
+  Tables span pages by default. Set `false` only for tables that fit on one page.
 - `header`, `header.fill`, `header.weight`\
   Style explicit `table.header` cells or use first-row cells in tables without an explicit header. Default values `(fill: none, weight: "regular")` keep existing styling.
 - `lines`\

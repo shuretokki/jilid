@@ -82,7 +82,7 @@
   table: (
     label: auto,
     size: 10pt,
-    breakable: false,
+    breakable: true,
     header: (fill: none, weight: "regular"),
     lines: "all",
     above: auto,

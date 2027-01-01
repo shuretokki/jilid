@@ -2,14 +2,15 @@
   appendix, frontmatter, jilid, preset-list, signature, signatures,
 )
 
+#let student = (name: "Nama Mahasiswa", id: "1000000001")
+#let lecturer = (name: "Nama Dosen, S.Kom., M.Kom.", id: "10000000000000000")
+
 #show: jilid.with(
   title: [Judul Laporan],
   kind: [Laporan Kerja Praktik],
   course: "Nama Mata Kuliah",
-  lecturers: (name: "Nama Dosen, S.Kom., M.Kom.", id: "10000000000000000"),
-  students: (
-    (name: "Nama Mahasiswa", id: "1000000001"),
-  ),
+  lecturers: lecturer,
+  students: (student,),
   program: "Teknik Informatika",
   faculty: "Teknik",
   // Nama kampus dan logo ini fiktif. Ganti dengan nama dan logo kampus Anda.
@@ -49,14 +50,12 @@
     header: [Kota, 1 Januari 2026 \ Mengetahui,],
     signature(
       role: [Dosen Pembimbing],
-      name: "Nama Dosen, S.Kom., M.Kom.",
-      id: "10000000000000000",
+      ..lecturer,
     ),
     signature(
       role: [Mahasiswa],
-      name: "Nama Mahasiswa",
       id-label: "NIM",
-      id: "1000000001",
+      ..student,
     ),
   )
 ]

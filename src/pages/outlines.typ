@@ -218,14 +218,21 @@
   }
 }
 
-#let figure-list(kind, opts) = context {
+#let list-title(opts, shared) = {
+  if not shared { pagebreak(weak: true) }
+  if opts.title != none {
+    let title = heading(level: 1, numbering: none, opts.title)
+    if shared [#title <jilid-shared-list>] else { title }
+  }
+}
+
+#let figure-list(kind, opts, shared) = context {
   let target = figure.where(kind: kind)
   let items = query(target).filter(f => (
     f.outlined and (f.caption != none or f.numbering != none)
   ))
   if items.len() >= opts.min-items {
-    pagebreak(weak: true)
-    if opts.title != none { heading(level: 1, numbering: none)[#opts.title] }
+    list-title(opts, shared)
     outline-spacing(opts, outline(title: none, target: target))
   }
 }
@@ -238,8 +245,7 @@
   let opts = cfg.outlines.appendices
   if query(target).filter(h => h.outlined).len() < opts.min-items { return }
 
-  pagebreak(weak: true)
-  if opts.title != none { heading(level: 1, numbering: none)[#opts.title] }
+  list-title(opts, cfg.outlines.shared-page)
   show outline.entry: it => context dotted-row(
     cfg,
     it.element.location(),
@@ -253,13 +259,17 @@
 #let outlines(cfg) = {
   set par(leading: 0.65em)
   let kinds = (tables: table, figures: image, code: raw)
+  let shared = cfg.outlines.shared-page
+  let previous = none
   for name in cfg.outlines.order {
+    if shared and previous == "contents" { pagebreak(weak: true) }
+    previous = name
     if name == "contents" {
       table-of-contents(cfg)
     } else if name == "appendices" {
       appendix-list(cfg)
     } else {
-      figure-list(kinds.at(name), cfg.outlines.at(name))
+      figure-list(kinds.at(name), cfg.outlines.at(name), shared)
     }
   }
 }

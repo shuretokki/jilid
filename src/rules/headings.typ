@@ -79,7 +79,13 @@
         // a first appendix shares its page with a LAMPIRAN title, unless that title has a divider page.
         let first-appendix = appendix and counter(heading).get().first() == 1
         let divider = has-divider(cfg) and sec == sections.back
-        if divider or (chapter.page-break != false and not first-appendix) {
+        let shared = it.at("label", default: none) == <jilid-shared-list>
+        if (
+          divider
+            or (
+              chapter.page-break != false and not first-appendix and not shared
+            )
+        ) {
           if sec == sections.main { opening-break(cfg) } else {
             pagebreak(weak: true)
           }

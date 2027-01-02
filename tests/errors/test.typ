@@ -139,6 +139,8 @@
   "`above`",
   cover: (logo: (size: 15pt)),
 )
+#fails-with("`cover.title.max-words`", cover: (title: (max-words: 0)))
+#fails-with("`cover.title.pyramid`", cover: (title: (pyramid: 1)))
 #fails-with("`cover.title.above` must be", cover: (title: (above: 50%)))
 #fails-with("`cover.lecturers.id-pos` must be", cover: (
   lecturers: (id-pos: true),

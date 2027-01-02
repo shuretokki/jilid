@@ -20,6 +20,7 @@
     subsubsection: (numbering: "a."),
     page-numbers: (edge: 1.5cm),
     outlines: (
+      shared-page: true,
       tables: (min-items: 2),
       figures: (min-items: 2),
       appendices: (min-items: 2),
@@ -35,9 +36,9 @@
         strong[MAKASSAR],
         "year",
       ),
-      title: (size: 14pt),
-      logo: (width: 4.5cm),
-      students: (label: [Oleh:], id-pos: "below", upper: true),
+      title: (size: 14pt, max-words: 20, pyramid: true),
+      logo: (width: 4.5cm, height: 4cm),
+      students: (label: [Oleh:], id-pos: "above", columns: 2, upper: true),
     ),
   ),
   locks: (
@@ -47,6 +48,8 @@
     "text.size": (reason: "Use 12 pt body text", page: 5),
     "cover.title.size": (reason: "Use a 14 pt title", page: 6),
     "chapter.numbering": (reason: "Use Roman chapter numbers", page: 8),
+    "cover.title.max-words": (reason: "Limit titles to 20 words", page: 6),
+    "cover.logo.height": (reason: "Use a 4 cm high emblem", page: 6),
     "cover.logo.width": (reason: "Use a 4.5 cm wide emblem", page: 6),
     "page-numbers.edge": (
       reason: "Print page numbers 1.5 cm from bottom edge",

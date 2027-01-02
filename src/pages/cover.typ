@@ -17,6 +17,53 @@
 
 #let text-line(style, value, words, cols) = styled(style, value)
 
+#let cover-title(style, value, words, cols) = {
+  let limit = style.remove("max-words")
+  let pyramid = style.remove("pyramid")
+  if limit == auto and not pyramid { return styled(style, value) }
+  let title-text(it) = {
+    if type(it) == str { return it }
+    if it.func() == text { return it.text }
+    if it.func() in (space, linebreak, parbreak) { return " " }
+    if it.has("children") { return it.children.map(title-text).join("") }
+    if it.has("body") { return title-text(it.body) }
+    panic("jilid: use plain text for a measured cover title")
+  }
+  let parts = title-text(value).trim().split(regex("\\s+"))
+  if limit != auto {
+    assert(
+      parts.len() <= limit,
+      message: "jilid: cover title exceeds " + str(limit) + " words",
+    )
+  }
+  if not pyramid { return styled(style, value) }
+  layout(size => {
+    let lines = ()
+    let width = size.width
+    let line = ""
+    for word in parts {
+      let next = if line == "" { word } else { line + " " + word }
+      if measure(styled(style, next)).width <= width {
+        line = next
+      } else {
+        if line != "" {
+          let row = styled(style, line)
+          lines.push(row)
+          width = measure(row).width
+        }
+        assert(
+          measure(styled(style, word)).width <= width,
+          message: "jilid: shorten this word or disable cover.title.pyramid: "
+            + word,
+        )
+        line = word
+      }
+    }
+    lines.push(styled(style, line))
+    lines.join(linebreak())
+  })
+}
+
 #let details(style, rows, words, cols) = stack(
   spacing: detail-gap-cm,
   ..rows.map(((label, value)) => (
@@ -31,6 +78,7 @@
 
 #let logo(style, value, words, cols) = {
   set image(width: style.width)
+  set image(height: style.height, fit: "contain") if style.height != auto
   value
 }
 
@@ -77,6 +125,7 @@
     let pair = if i < people.len() {
       person-name-and-id(style, people.at(i), words.id-label)
     } else { (none, none) }
+    if words.id-pos == "above" { pair = pair.rev() }
     if beside { pair.map(x => if x == none { [] } else { x }) } else {
       [#pair.filter(visible).join(linebreak())]
     }
@@ -105,7 +154,7 @@
 }
 
 #let blocks = (
-  title: ("titles", title-gap-cm, text-line),
+  title: ("titles", title-gap-cm, cover-title),
   kind: ("titles", title-gap-cm, text-line),
   subtitle: ("titles", detail-gap-cm, text-line),
   cover-details: ("titles", detail-gap-cm, details),

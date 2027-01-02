@@ -42,4 +42,13 @@
 
 #figure(rect(width: 4cm, height: 2cm), caption: [Judul Gambar])
 
+#figure(
+  table(
+    columns: 2,
+    lorem(5), lorem(5),
+  ),
+  caption: [Data],
+)
+#figure(rect(width: 4cm, height: 2cm), caption: [Diagram])
+
 #appendix(title: [Instrumen Penelitian])[#lorem(20)]

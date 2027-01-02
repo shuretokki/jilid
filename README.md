@@ -251,9 +251,9 @@ A preset covers layout only. Write approval pages, statements and inner covers y
 For `umi-fikom-2025`, remove sample faculty and university values and supply your program and emblem.
 
 - Use a 4.5 by 4 cm emblem. Jilid sets its width and preserves its proportions.
-- Limit titles to 20 words. Insert line breaks to form an inverted pyramid.
-- Paragraphs start 1.5 em in, an approximation of six spaces. Each student ID prints below its name.
-- Lists with two or more entries start on separate pages. Check whether your department requires a shared page.
+- Plain titles wrap into an inverted pyramid. Titles over 20 words stop compilation.
+- Paragraphs start 1.5 em in, an approximation of six spaces. Student IDs print above names in two columns.
+- Lists with two or more entries share pages after your contents.
 
 `uds-fikes-2024` fills in values that its guide leaves open or states twice:
 
@@ -315,10 +315,12 @@ Use `cover: none` to hide your cover. Use `title: []` for a cover without a titl
   Jilid skips empty blocks. A detail row with one empty side prints its other side.
 - `title`, `subtitle`\
   Default to 18 pt, bold, and uppercase.
+- `title.max-words`, `title.pyramid`\
+  Set a positive word limit or use `auto` for no limit. Set `pyramid: true` to reflow plain text into centered lines of nonincreasing width. Use `false` for rich titles and manual line breaks.
 - `kind`, `cover-details`\
   Default to 14 pt, bold, and uppercase for their values.
-- `logo`\
-  Accepts `width`, which defaults to `8cm`. An image with its own width keeps that width.
+- `logo`, `logo.height`\
+  Accepts `width` (default `8cm`) and `height` (default `auto`). A fixed height fits your emblem inside this box. An image with its own width keeps that width.
 - `course`\
   Prints its value in bold and accepts `label`.
 - `lecturers`\
@@ -326,7 +328,7 @@ Use `cover: none` to hide your cover. Use `title: []` for a cover without a titl
   `id-pos` defaults to `"below"`. Set it to `"right"` for IDs beside names.
 - `students`\
   Prints names in regular weight and accepts `label`, `id-label`, `id-pos`, and `columns`.
-  `id-pos` defaults to `"right"`. Set it to `"below"` for IDs under names.
+  `id-pos` defaults to `"right"`. Set `"above"` or `"below"` to stack IDs and names.
   `columns: auto` tries one, two, and three columns in order. Set a positive integer to select a column count.
 - `university`, `year`\
   Print in bold capitals.
@@ -541,6 +543,8 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
 
 - `order`\
   Replace `("contents", "tables", "figures", "code", "appendices")` to reorder or omit lists. Jilid skips empty lists.
+- `shared-page`\
+  Set `true` to group consecutive lists after contents. Defaults to `false` for separate pages.
 - `contents`, `tables`, `figures`, `code`, `appendices`\
   Set options for each list, for example `outlines: (contents: (title: [ISI]))`.
 - `contents.title`, `tables.title`, `figures.title`, `code.title`, `appendices.title`\

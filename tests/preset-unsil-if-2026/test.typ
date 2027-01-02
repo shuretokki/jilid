@@ -42,4 +42,10 @@
 
 #figure(rect(width: 4cm, height: 2cm), caption: [Judul Gambar])
 
+= Results
+
+#lorem(30)
+
 #appendix(title: [Instrumen Penelitian])[#lorem(20)]
+
+#appendix(title: [Data])[#lorem(20)]

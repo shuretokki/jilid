@@ -244,7 +244,7 @@ A preset covers layout only. Write approval pages, statements and inner covers y
 For `unsil-if-2026`, remove sample faculty and university values. Supply your program, document type and a square university emblem.
 
 - Cover order follows examples on pages 56 and 57. Jilid sets emblem width to 4 cm.
-- Body page numbers move to bottom center on chapter openings. Jilid keeps continuous numbers. Check chapter prefixes, bibliography numbering and appendix labels against page 24 before submission.
+- Chapter openings use bottom center. Other body pages and appendices use upper right. Bibliography numbers restart at 1.
 
 `unsri-2013` fills in values that its guide leaves open or states twice:
 
@@ -434,6 +434,8 @@ Groups that style text accept extra named [`text`][text] settings such as `track
   Defaults to `auto` and follows `body` on other appendix pages. A position or `none` applies to every appendix page except your appendix group's first page.
 - `front-numbering`\
   Defaults to `"i"`. Supply a Typst numbering pattern or a function that receives one page number.
+- `by-chapter`\
+  Defaults to `false`. Set `true` for chapter pages `I-1`, `II-1` and appendix pages `L1-1`, `L2-1`. Bibliography pages restart at 1. This takes precedence over `appendix-count` for numbered appendices.
 - `appendix-count`\
   Defaults to `"body"`. Set `"front"` to continue front matter numbering in appendices.
 - `label`\

@@ -1,6 +1,6 @@
 #import "../state.typ": (
-  appendix-group-start, bibliography-start, footer-text, has-divider,
-  page-format, section, sections,
+  appendix-group-start, bibliography-start, chapter-starts, footer-text,
+  has-divider, page-label, section, sections,
 )
 #import "../utils.typ": styled
 #import "breaks.typ": is-blank
@@ -26,6 +26,9 @@
   if sec == sections.back and has-divider(cfg) and starts-group() {
     return none
   }
+  if sec == sections.back and opts.by-chapter and opts.appendix != auto {
+    return opts.appendix
+  }
   let pos = if sec == sections.back and opts.appendix != auto {
     opts.appendix
   } else { opts.body }
@@ -42,7 +45,7 @@
 
 #let page-number(cfg, sec, size: auto) = text(
   size: if size == auto { cfg.text.size } else { size },
-  numbering(page-format(cfg, sec), counter(page).get().first()),
+  page-label(cfg, here(), sec: sec),
 )
 
 #let page-header(cfg) = context {
@@ -51,6 +54,10 @@
   let pos = number-position(cfg, sec)
   if pos != none and pos.y == top {
     let x = if pos.x == none { center } else { pos.x }
+    if cfg.page-numbers.by-chapter and sec == sections.back {
+      let n = chapter-starts(sec, here().page()).len()
+      if n > 0 and x == right { place(top + left, [#cfg.appendix.label #n]) }
+    }
     let num = page-number(cfg, sec)
     let edge = cfg.page-numbers.edge
     if edge == auto { align(x, num) } else {

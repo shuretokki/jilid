@@ -18,7 +18,12 @@
     section: (numbering: "1.1"),
     subsection: (numbering: "1.1.1"),
     subsubsection: (numbering: "a."),
-    page-numbers: (body: top + right, chapter-start: bottom + center),
+    page-numbers: (
+      by-chapter: true,
+      body: top + right,
+      chapter-start: bottom + center,
+      appendix: top + right,
+    ),
     references: (leading: 0.49em, spacing: 1.64em),
     cover: (
       order: (

@@ -223,6 +223,7 @@ To override a preset setting, pass only that setting in its group.
 | --- | --- | --- | --- |
 | `iain-curup-2023` | Institut Agama Islam Negeri Curup | [2023, in Indonesian](https://lpm.iaincurup.ac.id/wp-content/uploads/2024/02/1.BUKU-PEDOMAN-PENULISAN-SKRIPSI-2023.pdf) | `guide-based` |
 | `uds-fikes-2024` | Universitas dr. Soebandi, Fakultas Ilmu Kesehatan | [2024, in Indonesian](https://fikes.uds.ac.id/wp-content/uploads/2025/03/PEDOMAN-SKRIPSI-2024-2025_TTD-1.pdf) | `unofficial` |
+| `umi-fikom-2025` | Universitas Muslim Indonesia, Ilmu Komputer | [2025, in Indonesian](https://fikom.umi.ac.id/wp-content/uploads/2025/09/Pedoman-Tugas-Akhir-Skripsi-dan-Non-Skripsi.pdf) | `unofficial` |
 | `unmul-fkip-2025` | Universitas Mulawarman, Fakultas Keguruan dan Ilmu Pendidikan | [2025, in Indonesian](https://mucm.unmul.ac.id/file/loadimage/77/files/Pedoman-Tugas-Akhir.pdf) | `guide-based` |
 | `unsri-2013` | Universitas Sriwijaya | [2013, in Indonesian](https://repository.unsri.ac.id/8422/1/Pedoman%20Penulisan%20Karya%20Ilmiah%20Unsri.pdf) | `unofficial` |
 
@@ -246,6 +247,13 @@ A preset covers layout only. Write approval pages, statements and inner covers y
 - Table text is 11 pt. Your guide accepts 10, 11 or 12 pt.
 - Its footer text ends at your bibliography. Jilid also prints it on appendix pages.
 - Its guide shows chapter numbers as 1 in its rules and as I in a sample contents page. Jilid uses 1.
+
+For `umi-fikom-2025`, remove sample faculty and university values and supply your program and emblem.
+
+- Use a 4.5 by 4 cm emblem. Jilid sets its width and preserves its proportions.
+- Plain titles wrap into an inverted pyramid. Titles over 20 words stop compilation.
+- Paragraphs start 1.5 em in, an approximation of six spaces. Student IDs print above names in two columns.
+- Lists with two or more entries share pages after your contents.
 
 `uds-fikes-2024` fills in values that its guide leaves open or states twice:
 
@@ -307,10 +315,12 @@ Use `cover: none` to hide your cover. Use `title: []` for a cover without a titl
   Jilid skips empty blocks. A detail row with one empty side prints its other side.
 - `title`, `subtitle`\
   Default to 18 pt, bold, and uppercase.
+- `title.max-words`, `title.pyramid`\
+  Set a positive word limit or use `auto` for no limit. Set `pyramid: true` to reflow plain text into centered lines of nonincreasing width. Use `false` for rich titles and manual line breaks.
 - `kind`, `cover-details`\
   Default to 14 pt, bold, and uppercase for their values.
-- `logo`\
-  Accepts `width`, which defaults to `8cm`. An image with its own width keeps that width.
+- `logo`, `logo.height`\
+  Accepts `width` (default `8cm`) and `height` (default `auto`). A fixed height fits your emblem inside this box. An image with its own width keeps that width.
 - `course`\
   Prints its value in bold and accepts `label`.
 - `lecturers`\
@@ -318,7 +328,7 @@ Use `cover: none` to hide your cover. Use `title: []` for a cover without a titl
   `id-pos` defaults to `"below"`. Set it to `"right"` for IDs beside names.
 - `students`\
   Prints names in regular weight and accepts `label`, `id-label`, `id-pos`, and `columns`.
-  `id-pos` defaults to `"right"`. Set it to `"below"` for IDs under names.
+  `id-pos` defaults to `"right"`. Set `"above"` or `"below"` to stack IDs and names.
   `columns: auto` tries one, two, and three columns in order. Set a positive integer to select a column count.
 - `university`, `year`\
   Print in bold capitals.
@@ -533,6 +543,8 @@ Use `chapter: (label: "BAGIAN", numbering: "1", size: 14pt)` for BAGIAN 1 above 
 
 - `order`\
   Replace `("contents", "tables", "figures", "code", "appendices")` to reorder or omit lists. Jilid skips empty lists.
+- `shared-page`\
+  Set `true` to group consecutive lists after contents. Defaults to `false` for separate pages.
 - `contents`, `tables`, `figures`, `code`, `appendices`\
   Set options for each list, for example `outlines: (contents: (title: [ISI]))`.
 - `contents.title`, `tables.title`, `figures.title`, `code.title`, `appendices.title`\

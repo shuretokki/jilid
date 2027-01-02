@@ -100,6 +100,7 @@
   ),
   references: (title: auto, leading: auto, spacing: auto),
   outlines: (
+    shared-page: false,
     order: ("contents", "tables", "figures", "code", "appendices"),
     contents: (
       title: auto,
@@ -147,12 +148,18 @@
 )
 #let rules = (
   ..cover-rules,
+  "cover.logo.height": length-or-auto,
   "cover.logo.width": (
     check: v => v == auto or type(v) in (length, relative, ratio),
     message: "must be auto or an image width",
   ),
   "cover.lecturers.id-pos": cover-id-position-rule,
-  "cover.students.id-pos": cover-id-position-rule,
+  "cover.students.id-pos": one-of("above", "right", "below"),
+  "cover.title.pyramid": one-of(true, false),
+  "cover.title.max-words": (
+    check: v => v == auto or (type(v) == int and v > 0),
+    message: "must be auto or a positive word count",
+  ),
   "cover.students.columns": (
     check: v => v == auto or (type(v) == int and v >= 1),
     message: "must be auto or a whole number of 1 or more, e.g. `2`",
@@ -213,6 +220,7 @@
     message: "must be a numbering pattern or a function",
   ),
   "page-numbers.appendix-count": one-of("body", "front"),
+  "outlines.shared-page": one-of(true, false),
   "outlines.align-titles": one-of("each", "shared", none),
   "outlines.contents.appendices": one-of(true, false),
   "outlines.contents.depth": positive-integer,

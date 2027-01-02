@@ -19,6 +19,8 @@
 #let cover-defaults = (
   order: cover-order,
   title: (
+    max-words: auto,
+    pyramid: false,
     size: 18pt,
     weight: "bold",
     upper: true,
@@ -46,7 +48,7 @@
     underline: false,
     above: auto,
   ),
-  logo: (width: 8cm, above: auto),
+  logo: (height: auto, width: 8cm, above: auto),
   course: (
     size: 1em,
     weight: "bold",
